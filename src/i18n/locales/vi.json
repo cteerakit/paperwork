@@ -626,6 +626,22 @@
       "improved": "Cải thiện"
     },
     "entries": {
+      "moreLanguages": {
+        "title": "Thêm năm ngôn ngữ",
+        "items": {
+          "languages": "Paperwork hỗ trợ thêm tiếng Bồ Đào Nha (Brazil), tiếng Indonesia, tiếng Pháp, tiếng Đức và tiếng Hàn, tổng cộng 11 ngôn ngữ.",
+          "guides": "Mỗi trang công cụ có thêm phần câu hỏi thường gặp ngắn ở cuối trang, với các bước và câu trả lời được dịch sang mọi ngôn ngữ.",
+          "icon": "Biểu tượng ứng dụng màu xanh ngọc lục bảo mới cho ứng dụng đã cài đặt, thẻ trình duyệt và bản xem trước liên kết.",
+          "updates": "Nút Cập nhật ngay chuyển sang phiên bản mới một cách ổn định, kể cả ngay sau khi cài đặt ứng dụng hoặc tải lại hoàn toàn trang."
+        }
+      },
+      "feedbackForm": {
+        "title": "Biểu mẫu phản hồi mới",
+        "items": {
+          "feedback": "Nút Phản hồi ở đầu trang mở biểu mẫu phản hồi mới. Biểu mẫu chỉ tải khi bạn mở và không bao giờ nhận tệp PDF của bạn.",
+          "links": "Liên kết tài trợ và mạng xã hội ở chân trang."
+        }
+      },
       "annotateClear": {
         "title": "Xóa chú thích",
         "items": {

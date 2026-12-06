@@ -636,6 +636,22 @@
       "improved": "Amélioré"
     },
     "entries": {
+      "moreLanguages": {
+        "title": "Cinq nouvelles langues",
+        "items": {
+          "languages": "Utilisez Paperwork en portugais (Brésil), indonésien, français, allemand et coréen, soit 11 langues au total.",
+          "guides": "Chaque page d’outil se termine désormais par une courte FAQ, et ses étapes et réponses sont traduites dans chaque langue.",
+          "icon": "Une nouvelle icône vert émeraude pour l’app installée, les onglets du navigateur et les aperçus de liens.",
+          "updates": "Mettre à jour passe de façon fiable à la nouvelle version, même juste après l’installation de l’app ou une actualisation forcée."
+        }
+      },
+      "feedbackForm": {
+        "title": "Nouveau formulaire d’avis",
+        "items": {
+          "feedback": "Votre avis, dans l’en-tête, ouvre un nouveau formulaire. Il ne se charge qu’à l’ouverture et ne reçoit jamais vos PDF.",
+          "links": "Des liens pour soutenir le projet et vers les réseaux sociaux en bas de page."
+        }
+      },
       "annotateClear": {
         "title": "Effacer les annotations",
         "items": {

@@ -636,6 +636,22 @@
       "improved": "Improved"
     },
     "entries": {
+      "moreLanguages": {
+        "title": "Five more languages",
+        "items": {
+          "languages": "Use Paperwork in Portuguese (Brazil), Indonesian, French, German and Korean, for 11 languages in all.",
+          "guides": "Every tool page now ends with a short FAQ, and its steps and answers are translated into each language.",
+          "icon": "A fresh emerald app icon for the installed app, browser tabs and link previews.",
+          "updates": "Update now reliably switches to the new version, even right after you install the app or do a hard refresh."
+        }
+      },
+      "feedbackForm": {
+        "title": "New feedback form",
+        "items": {
+          "feedback": "Feedback in the header opens a new feedback form. It loads only when you open it and never receives your PDFs.",
+          "links": "Sponsor and social links in the footer."
+        }
+      },
       "annotateClear": {
         "title": "Clear annotations",
         "items": {

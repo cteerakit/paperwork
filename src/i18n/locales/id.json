@@ -626,6 +626,22 @@
       "improved": "Ditingkatkan"
     },
     "entries": {
+      "moreLanguages": {
+        "title": "Lima bahasa baru",
+        "items": {
+          "languages": "Gunakan Paperwork dalam bahasa Portugis (Brasil), Indonesia, Prancis, Jerman, dan Korea, sehingga totalnya 11 bahasa.",
+          "guides": "Setiap halaman alat kini diakhiri dengan FAQ singkat, dan langkah serta jawabannya diterjemahkan ke setiap bahasa.",
+          "icon": "Ikon aplikasi baru berwarna hijau zamrud untuk aplikasi yang terpasang, tab browser, dan pratinjau tautan.",
+          "updates": "Perbarui sekarang kini andal beralih ke versi baru, bahkan tepat setelah Anda memasang aplikasi atau memuat ulang halaman sepenuhnya."
+        }
+      },
+      "feedbackForm": {
+        "title": "Formulir masukan baru",
+        "items": {
+          "feedback": "Masukan di header membuka formulir masukan baru. Formulir hanya dimuat saat Anda membukanya dan tidak pernah menerima PDF Anda.",
+          "links": "Tautan dukungan dan media sosial di footer."
+        }
+      },
       "annotateClear": {
         "title": "Bersihkan anotasi",
         "items": {

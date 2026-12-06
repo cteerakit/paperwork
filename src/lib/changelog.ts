@@ -12,6 +12,24 @@ export interface ChangelogEntry {
 /** Newest first. Add new releases at the top, with copy in every locale. */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "moreLanguages",
+    date: "2026-12-06",
+    items: [
+      { key: "languages", type: "new" },
+      { key: "guides", type: "new" },
+      { key: "icon", type: "improved" },
+      { key: "updates", type: "improved" },
+    ],
+  },
+  {
+    id: "feedbackForm",
+    date: "2026-11-10",
+    items: [
+      { key: "feedback", type: "improved" },
+      { key: "links", type: "new" },
+    ],
+  },
+  {
     id: "annotateClear",
     date: "2026-11-01",
     items: [{ key: "clear", type: "new" }],
