@@ -16,6 +16,7 @@ import { toolLoaders } from "@/tools/loaders"
 import { PageMetadata } from "@/components/PageMetadata"
 import { ScrollToTop } from "@/components/ScrollToTop"
 import { PwaUpdate } from "@/components/PwaUpdate"
+import { InstallPrompt } from "@/components/InstallPrompt"
 import { changeLanguage } from "@/i18n/loadLocale"
 import { splitLanguage } from "@/i18n/languages"
 
@@ -45,7 +46,11 @@ export function App() {
     <div className="flex min-h-svh flex-col pr-(--safe-right) pl-(--safe-left)">
       <PageMetadata />
       <LaunchHandler />
-      <PwaUpdate />
+      {/* Notices stack in one corner so the update and install offers never cover each other. */}
+      <div className="pointer-events-none fixed right-4 bottom-[calc(1rem+var(--safe-bottom))] left-4 z-50 flex flex-col gap-2 *:pointer-events-auto sm:left-auto sm:w-sm">
+        <PwaUpdate />
+        <InstallPrompt />
+      </div>
       <AppHeader />
       <main className="flex-1">
         <Suspense

@@ -6,6 +6,18 @@
     "later": "稍后",
     "error": "无法更新，请重试。"
   },
+  "install": {
+    "title": "安装 Paperwork",
+    "description": "将 Paperwork 添加到你的设备。它会在独立窗口中打开，并可离线使用。",
+    "install": "安装",
+    "noThanks": "不用了",
+    "gotIt": "知道了",
+    "dismiss": "关闭",
+    "share": "共享",
+    "iosBefore": "要安装应用，请轻点",
+    "iosAfter": "，然后选择“添加到主屏幕”。",
+    "macSafari": "要安装应用，请在菜单栏中选择“文件”>“添加到程序坞”。"
+  },
   "seo": {
     "howTo": "如何使用这个 PDF 工具",
     "limitations": "开始之前",
@@ -626,6 +638,12 @@
       "improved": "改进"
     },
     "entries": {
+      "installPrompt": {
+        "title": "安装应用",
+        "items": {
+          "install": "Paperwork 现在会提示你将其作为应用安装到手机或电脑上。关闭提示后将不再询问。"
+        }
+      },
       "moreLanguages": {
         "title": "新增五种语言",
         "items": {

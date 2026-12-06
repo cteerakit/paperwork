@@ -6,6 +6,18 @@
     "later": "Để sau",
     "error": "Không thể cập nhật. Vui lòng thử lại."
   },
+  "install": {
+    "title": "Cài đặt Paperwork",
+    "description": "Thêm Paperwork vào thiết bị của bạn. Ứng dụng mở trong cửa sổ riêng và hoạt động ngoại tuyến.",
+    "install": "Cài đặt",
+    "noThanks": "Không, cảm ơn",
+    "gotIt": "Đã hiểu",
+    "dismiss": "Đóng",
+    "share": "Chia sẻ",
+    "iosBefore": "Để cài đặt ứng dụng, hãy chạm vào",
+    "iosAfter": "rồi chọn Thêm vào MH chính.",
+    "macSafari": "Để cài đặt ứng dụng, chọn Tệp > Thêm vào Dock trên thanh menu."
+  },
   "seo": {
     "howTo": "Cách sử dụng công cụ PDF này",
     "limitations": "Trước khi bắt đầu",
@@ -626,6 +638,12 @@
       "improved": "Cải thiện"
     },
     "entries": {
+      "installPrompt": {
+        "title": "Cài đặt ứng dụng",
+        "items": {
+          "install": "Paperwork giờ đề nghị cài đặt thành ứng dụng trên điện thoại hoặc máy tính của bạn. Nếu bạn đóng đề nghị, nó sẽ không hỏi lại."
+        }
+      },
       "moreLanguages": {
         "title": "Thêm năm ngôn ngữ",
         "items": {

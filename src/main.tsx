@@ -11,6 +11,10 @@ import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { discardSharedFiles } from "@/lib/sharedFiles"
 import { pruneSessions } from "@/lib/storage"
+import { listenForInstallPrompt } from "@/lib/installPrompt"
+
+// Before anything awaits: the browser may offer installing as soon as the page loads.
+listenForInstallPrompt()
 
 // Wait for the language's strings so the first screen isn't drawn in English.
 await i18nReady

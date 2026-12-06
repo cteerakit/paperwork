@@ -12,6 +12,11 @@ export interface ChangelogEntry {
 /** Newest first. Add new releases at the top, with copy in every locale. */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "installPrompt",
+    date: "2026-12-06",
+    items: [{ key: "install", type: "new" }],
+  },
+  {
     id: "moreLanguages",
     date: "2026-12-06",
     items: [

@@ -6,6 +6,18 @@
     "later": "Nanti",
     "error": "Tidak dapat memperbarui. Silakan coba lagi."
   },
+  "install": {
+    "title": "Pasang Paperwork",
+    "description": "Tambahkan Paperwork ke perangkat Anda. Aplikasi terbuka di jendelanya sendiri dan berfungsi offline.",
+    "install": "Pasang",
+    "noThanks": "Tidak, terima kasih",
+    "gotIt": "Mengerti",
+    "dismiss": "Tutup",
+    "share": "Bagikan",
+    "iosBefore": "Untuk memasang aplikasi, ketuk",
+    "iosAfter": "lalu Tambah ke Layar Utama.",
+    "macSafari": "Untuk memasang aplikasi, pilih File > Tambahkan ke Dock di bar menu."
+  },
   "seo": {
     "howTo": "Cara menggunakan alat PDF ini",
     "limitations": "Sebelum memulai",
@@ -626,6 +638,12 @@
       "improved": "Ditingkatkan"
     },
     "entries": {
+      "installPrompt": {
+        "title": "Pasang aplikasinya",
+        "items": {
+          "install": "Paperwork kini menawarkan untuk dipasang sebagai aplikasi di ponsel atau komputer Anda. Jika Anda menutup tawaran itu, Paperwork tidak akan bertanya lagi."
+        }
+      },
       "moreLanguages": {
         "title": "Lima bahasa baru",
         "items": {

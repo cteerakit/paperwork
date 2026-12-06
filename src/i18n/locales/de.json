@@ -6,6 +6,18 @@
     "later": "Später",
     "error": "Update fehlgeschlagen. Bitte versuche es erneut."
   },
+  "install": {
+    "title": "Paperwork installieren",
+    "description": "Füge Paperwork zu deinem Gerät hinzu. Es öffnet sich in einem eigenen Fenster und funktioniert offline.",
+    "install": "Installieren",
+    "noThanks": "Nein danke",
+    "gotIt": "Verstanden",
+    "dismiss": "Schließen",
+    "share": "Teilen",
+    "iosBefore": "Um die App zu installieren, tippe auf",
+    "iosAfter": "und dann auf Zum Home-Bildschirm.",
+    "macSafari": "Um die App zu installieren, wähle in der Menüleiste Ablage > Zum Dock hinzufügen."
+  },
   "seo": {
     "howTo": "So verwendest du dieses PDF-Tool",
     "limitations": "Bevor du loslegst",
@@ -636,6 +648,12 @@
       "improved": "Verbessert"
     },
     "entries": {
+      "installPrompt": {
+        "title": "App installieren",
+        "items": {
+          "install": "Paperwork bietet jetzt an, sich als App auf deinem Smartphone oder Computer zu installieren. Schließt du das Angebot, fragt es nicht mehr."
+        }
+      },
       "moreLanguages": {
         "title": "Fünf weitere Sprachen",
         "items": {

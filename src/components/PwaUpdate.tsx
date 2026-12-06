@@ -82,7 +82,7 @@ export function PwaUpdate() {
   return (
     <aside
       role="status"
-      className="fixed right-4 bottom-[calc(1rem+var(--safe-bottom))] left-4 z-50 rounded-xl border bg-background p-4 shadow-lg sm:left-auto sm:max-w-sm"
+      className="rounded-xl border bg-background p-4 shadow-lg"
     >
       <p className="font-semibold">{t("pwa.title")}</p>
       <p className="mt-1 text-sm text-muted-foreground">

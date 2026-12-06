@@ -6,6 +6,18 @@
     "later": "後で",
     "error": "更新できませんでした。もう一度お試しください。"
   },
+  "install": {
+    "title": "Paperwork をインストール",
+    "description": "Paperwork をデバイスに追加しましょう。専用のウィンドウで開き、オフラインでも使えます。",
+    "install": "インストール",
+    "noThanks": "今はしない",
+    "gotIt": "OK",
+    "dismiss": "閉じる",
+    "share": "共有",
+    "iosBefore": "アプリをインストールするには、",
+    "iosAfter": "をタップしてから「ホーム画面に追加」を選びます。",
+    "macSafari": "アプリをインストールするには、メニューバーで「ファイル」>「Dockに追加」を選びます。"
+  },
   "seo": {
     "howTo": "この PDF ツールの使い方",
     "limitations": "ご利用の前に",
@@ -626,6 +638,12 @@
       "improved": "改善"
     },
     "entries": {
+      "installPrompt": {
+        "title": "アプリをインストール",
+        "items": {
+          "install": "Paperwork をスマートフォンやパソコンにアプリとしてインストールできるよう案内するようになりました。案内を閉じると、再び表示されません。"
+        }
+      },
       "moreLanguages": {
         "title": "5つの言語を追加",
         "items": {
