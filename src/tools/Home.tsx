@@ -1,5 +1,4 @@
 import { ShieldCheck } from "lucide-react"
-import { useEffect } from "react"
 import { useTranslation } from "react-i18next"
 import { Link } from "@/lib/routing"
 import { TOOLS } from "./registry"
@@ -7,15 +6,6 @@ import { preloadTool } from "./loaders"
 
 export function Home() {
   const { t } = useTranslation()
-  useEffect(() => {
-    const warmTools = () => TOOLS.forEach(({ id }) => preloadTool(id))
-    if ("requestIdleCallback" in window) {
-      const idle = window.requestIdleCallback(warmTools, { timeout: 2000 })
-      return () => window.cancelIdleCallback(idle)
-    }
-    const timer = setTimeout(warmTools, 1000)
-    return () => clearTimeout(timer)
-  }, [])
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
       <div className="mx-auto max-w-2xl text-center">

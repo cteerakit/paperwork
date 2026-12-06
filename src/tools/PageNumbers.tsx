@@ -8,7 +8,6 @@ import { FileDropzone } from "@/components/FileDropzone"
 import { ResultActions } from "@/components/ResultActions"
 import { PagePreview } from "@/components/PagePreview"
 import { Spinner } from "@/components/Spinner"
-import { ToolLayout } from "@/components/ToolLayout"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { usePdfFile, useTask } from "@/hooks/usePdfFile"
@@ -23,20 +22,16 @@ const POSITIONS: Position[] = ["top-left", "top-center", "top-right", "bottom-le
 
 export default function PageNumbers() {
   const { pdf, loading, open, reset } = usePdfFile()
-  return (
-    <ToolLayout tool="pageNumbers">
-      {!pdf ? (
-        loading ? (
-          <div className="grid h-64 place-items-center">
-            <Spinner />
-          </div>
-        ) : (
-          <FileDropzone onFiles={([f]) => open(f)} />
-        )
-      ) : (
-        <Settings pdf={pdf} onClose={reset} />
-      )}
-    </ToolLayout>
+  return !pdf ? (
+    loading ? (
+      <div className="grid h-64 place-items-center">
+        <Spinner />
+      </div>
+    ) : (
+      <FileDropzone onFiles={([f]) => open(f)} />
+    )
+  ) : (
+    <Settings pdf={pdf} onClose={reset} />
   )
 }
 

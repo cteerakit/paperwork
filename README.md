@@ -62,6 +62,16 @@ another language or their browser prefers one, in which case it moves to that la
 the first render. Link to plain paths with `Link` and `useNavigate` from `src/lib/routing.tsx`, which
 add the current prefix; ESLint rejects the react-router versions.
 
+## Landing pages, comparisons and guides
+
+`src/content` holds the English-only articles: `articles.ts` lists them with their titles and
+descriptions, and `landing.ts`, `comparisons.ts` and `guides.ts` hold the text, which loads when an
+article opens. They live at unprefixed URLs, always open in English, and aren't part of the mobile
+apps. Landing pages show the tool itself above the text. Every tool needs a guide (tests check).
+
+Claims about other services must come from the pages listed in a comparison's `sources`. Update
+`CHECKED` after re-reading them, and update the Paperwork column when a tool is added.
+
 ## Cloudflare Workers deployment
 
 The `paperwork` Worker belongs to the Personal Cloudflare account, selected in
@@ -105,7 +115,9 @@ in its Sitemaps report. Use URL Inspection to check the home page and a tool
 page; monitor Page Indexing for unexpected exclusions or soft 404s. Search
 Console verification and submission are account actions performed separately.
 
-The shared 1200 × 630 preview image is `public/og.png`. To regenerate it after
+The build draws a 1200 × 630 preview image for each tool in each language
+(`/og/th/merge.png`) and for each article, using `scripts/social-image.ts`. Other
+pages share `public/og.png`. To regenerate it after
 changing the artwork in `scripts/generate-social-image.mjs`, run:
 
 ```sh

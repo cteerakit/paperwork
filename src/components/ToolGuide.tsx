@@ -1,25 +1,15 @@
 import { useTranslation } from "react-i18next"
-import { Link } from "@/lib/routing"
+import { ArticleLinks } from "@/components/ArticleLinks"
+import { RELATED_TOOLS, RelatedTools } from "@/components/RelatedTools"
+import { ARTICLES } from "@/content/articles"
+import { DEFAULT_LANGUAGE } from "@/i18n/languages"
+import { useRouteLanguage } from "@/lib/routing"
 import { toolGuide } from "@/lib/toolGuide"
-import { TOOLS, type ToolInfo } from "@/tools/registry"
-
-const related = {
-  merge: ["split", "organize", "compress"],
-  split: ["merge", "organize", "redact"],
-  compress: ["merge", "split", "organize"],
-  toImages: ["split", "compress", "organize"],
-  fromImages: ["merge", "compress", "organize"],
-  sign: ["annotate", "watermark", "security"],
-  annotate: ["sign", "redact", "watermark"],
-  organize: ["merge", "split", "pageNumbers"],
-  security: ["redact", "sign", "watermark"],
-  redact: ["security", "annotate", "split"],
-  watermark: ["sign", "annotate", "pageNumbers"],
-  pageNumbers: ["organize", "merge", "watermark"],
-} satisfies Record<ToolInfo["id"], ToolInfo["id"][]>
+import type { ToolInfo } from "@/tools/registry"
 
 export function ToolGuide({ tool }: { tool: ToolInfo["id"] }) {
   const { t } = useTranslation()
+  const { language } = useRouteLanguage()
   const { steps, faq } = toolGuide(tool, (key) => t(key))
   return (
     <section className="mx-auto mt-12 max-w-3xl space-y-6 border-t pt-8 text-sm leading-7">
@@ -52,23 +42,13 @@ export function ToolGuide({ tool }: { tool: ToolInfo["id"] }) {
         <h2 className="text-lg font-semibold">{t("seo.privacyTitle")}</h2>
         <p className="mt-2 text-muted-foreground">{t("seo.privacy")}</p>
       </div>
-      <nav aria-label={t("seo.related")}>
-        <h2 className="text-lg font-semibold">{t("seo.related")}</h2>
-        <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
-          {TOOLS.filter(({ id }) =>
-            related[tool].some((other) => other === id)
-          ).map(({ id, path }) => (
-            <li key={id}>
-              <Link
-                to={path}
-                className="underline underline-offset-4 hover:text-muted-foreground"
-              >
-                {t(`tools.${id}.title`)}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <RelatedTools tools={RELATED_TOOLS[tool]} />
+      {!__NATIVE_APP__ && language === DEFAULT_LANGUAGE && (
+        <ArticleLinks
+          title="Guides for this tool"
+          articles={ARTICLES.filter((article) => article.tool === tool)}
+        />
+      )}
     </section>
   )
 }

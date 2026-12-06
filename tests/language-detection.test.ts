@@ -57,6 +57,15 @@ describe("initial language selection", () => {
     expect(i18n.resolvedLanguage).toBe(expected)
   })
 
+  it.each(["/jpg-to-pdf", "/guides/merge-pdf", "/guides/"])(
+    "opens the English-only %s in English without changing the saved language",
+    async (pathname) => {
+      const { i18n, localStorage } = await openSite(["th-TH"], "ja", pathname)
+      expect(i18n.resolvedLanguage).toBe("en")
+      expect(localStorage.getItem("paperwork.lang")).toBe("ja")
+    }
+  )
+
   it("keeps a saved choice ahead of browser preferences", async () => {
     const { i18n } = await openSite(["th-TH"], "en")
     expect(i18n.resolvedLanguage).toBe("en")
@@ -89,8 +98,8 @@ describe("initial language selection", () => {
   })
 
   it("remembers a manual language change for the next visit", async () => {
-    const { i18n, localStorage } = await openSite(["en-US"])
-    await i18n.changeLanguage("th")
+    const { localStorage, changeLanguage } = await openSite(["en-US"])
+    await changeLanguage("th")
     expect(localStorage.getItem("paperwork.lang")).toBe("th")
     expect(document.documentElement.lang).toBe("th")
   })

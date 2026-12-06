@@ -1,4 +1,4 @@
-import { PDFDocument, type PDFPage, type PDFRef } from "pdf-lib"
+import { PDFArray, PDFDict, PDFDocument, PDFName, type PDFPage, type PDFRef } from "pdf-lib"
 import { rotatePage } from "./geometry"
 import { loadPdf, savePdf, type PdfBytes } from "./load"
 import { readOutline, writeOutline, type OutlineNode } from "./outline"
@@ -58,6 +58,63 @@ export async function buildFromPages(bytes: PdfBytes, specs: PageSpec[], extra: 
   })
   copyInfo(sources[0], out)
   return savePdf(out)
+}
+
+/**
+ * Turns each page by its entry in `rotations` (clockwise degrees, multiples of 90). Pages are changed
+ * in place rather than copied, so bookmarks, links and form fields are kept.
+ */
+export async function rotatePages(bytes: PdfBytes, rotations: number[]): Promise<Uint8Array> {
+  const doc = await loadPdf(bytes)
+  doc.getPages().forEach((page, i) => {
+    if (rotations[i]) rotatePage(page, rotations[i])
+  })
+  return savePdf(doc)
+}
+
+/** Builds a PDF from only the given 0-based pages, with the bookmarks that point at them. */
+export async function keepPages(bytes: PdfBytes, indices: number[]): Promise<Uint8Array> {
+  const source = await loadPdf(bytes)
+  emptyOtherPages(source, indices)
+  const out = await PDFDocument.create()
+  const pages = await out.copyPages(source, indices)
+  const mapped = new Map<string, PDFRef>()
+  pages.forEach((page, i) => {
+    mapped.set(source.getPage(indices[i]).ref.tag, page.ref)
+    out.addPage(page)
+  })
+  writeOutline(out, readOutline(source, out, mapped))
+  copyInfo(source, out)
+  return savePdf(out)
+}
+
+/**
+ * Clears the content of every page not in `keep`. Copying a page also copies whatever it refers to,
+ * so without this a link to a left-out page would carry that page's content into the new file.
+ */
+function emptyOtherPages(doc: PDFDocument, keep: number[]) {
+  const annotationsOf = (page: PDFPage) => {
+    const list = page.node.lookup(PDFName.of("Annots"))
+    if (!(list instanceof PDFArray)) return []
+    return list.asArray().map((item) => doc.context.lookup(item))
+  }
+  const pages = doc.getPages()
+  const kept = new Set(keep.map((index) => pages[index].node))
+  const keptAnnotations = new Set(keep.flatMap((index) => annotationsOf(pages[index])))
+  for (const page of pages) {
+    if (kept.has(page.node)) continue
+    // Form fields are also reachable through their parent field, so clear them too.
+    for (const annotation of annotationsOf(page)) {
+      if (annotation instanceof PDFDict && !keptAnnotations.has(annotation)) {
+        annotation.keys().forEach((key) => annotation.delete(key))
+      }
+    }
+    for (const key of page.node.keys()) {
+      if (key !== PDFName.of("Type") && key !== PDFName.of("Parent")) page.node.delete(key)
+    }
+    // Set rather than deleted, because a page without its own resources inherits its parent's.
+    page.node.set(PDFName.of("Resources"), doc.context.obj({}))
+  }
 }
 
 export interface MergeSource {

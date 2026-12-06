@@ -9,12 +9,67 @@ export interface ChangelogEntry {
   items: { key: string; type: ChangeType }[]
 }
 
+export interface ChangelogDay {
+  /** ISO date (UTC) the releases shipped. */
+  date: string
+  entries: ChangelogEntry[]
+}
+
+/** Group changelog entries that share a date, preserving order. */
+export function groupChangelogByDate(
+  entries: readonly ChangelogEntry[] = CHANGELOG
+): ChangelogDay[] {
+  const days: ChangelogDay[] = []
+  const byDate = new Map<string, ChangelogDay>()
+
+  for (const entry of entries) {
+    const existing = byDate.get(entry.date)
+    if (existing) {
+      existing.entries.push(entry)
+    } else {
+      const day: ChangelogDay = { date: entry.date, entries: [entry] }
+      byDate.set(entry.date, day)
+      days.push(day)
+    }
+  }
+
+  return days
+}
+
 /** Newest first. Add new releases at the top, with copy in every locale. */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "pageTools",
+    date: "2026-12-07",
+    items: [
+      { key: "rotate", type: "new" },
+      { key: "delete", type: "new" },
+      { key: "extract", type: "new" },
+    ],
+  },
+  {
+    id: "guides",
+    date: "2026-12-07",
+    items: [
+      { key: "guides", type: "new" },
+      { key: "related", type: "improved" },
+      { key: "previews", type: "improved" },
+      { key: "speed", type: "improved" },
+      { key: "updates", type: "improved" },
+    ],
+  },
+  {
+    id: "statistics",
+    date: "2026-12-06",
+    items: [{ key: "statistics", type: "improved" }],
+  },
+  {
     id: "installPrompt",
     date: "2026-12-06",
-    items: [{ key: "install", type: "new" }],
+    items: [
+      { key: "install", type: "new" },
+      { key: "timing", type: "improved" },
+    ],
   },
   {
     id: "moreLanguages",

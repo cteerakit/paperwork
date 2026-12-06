@@ -157,6 +157,54 @@
           "a4": "Nein. Paperwork erstellt ein neues PDF zum Herunterladen, und deine Originaldatei bleibt unverändert."
         }
       },
+      "rotate": {
+        "step1": "Wähle das PDF, das du drehen möchtest.",
+        "step2": "Drehe alle Seiten nach links oder rechts, oder klicke auf die gewünschten Seiten und drehe nur diese.",
+        "step3": "Speichere das gedrehte PDF und lade es herunter.",
+        "limitation": "Seiten lassen sich in 90-Grad-Schritten drehen, ein leicht schiefer Scan kann also nicht begradigt werden. Beim Drehen eines digital signierten PDFs wird die Signatur ungültig.",
+        "faq": {
+          "q1": "Wie drehe ich ein PDF und speichere es dauerhaft?",
+          "a1": "Wähle dein PDF, drehe die Seiten und speichere. Die Drehung wird in der heruntergeladenen Datei gespeichert, sodass sie auch in anderen Apps richtig herum geöffnet wird.",
+          "q2": "Kann ich nur eine Seite drehen?",
+          "a2": "Ja. Nutze die Pfeile auf der Seite oder klicke auf mehrere Seiten, um sie gemeinsam zu drehen. Die übrigen Seiten bleiben unverändert.",
+          "q3": "Verliert ein PDF beim Drehen an Qualität?",
+          "a3": "Nein. Nur die Ausrichtung der Seiten ändert sich. Text bleibt markierbar, Lesezeichen und Formularfelder bleiben erhalten.",
+          "q4": "Werden meine Dateien beim Drehen hochgeladen?",
+          "a4": "Nein. Das Drehen passiert in deinem Browser, und dein PDF verlässt nie dein Gerät. Nach dem ersten Besuch funktioniert es auch offline."
+        }
+      },
+      "deletePages": {
+        "step1": "Wähle das PDF, aus dem du Seiten entfernen möchtest.",
+        "step2": "Klicke auf die zu löschenden Seiten oder gib ihre Nummern ein, zum Beispiel 1-3, 5.",
+        "step3": "Lösche die Seiten und lade das neue PDF herunter.",
+        "limitation": "Mindestens eine Seite muss im Dokument bleiben. Ausfüllbare Formularfelder funktionieren im neuen PDF möglicherweise nicht mehr.",
+        "faq": {
+          "q1": "Wie lösche ich eine Seite aus einem PDF?",
+          "a1": "Öffne das PDF, klicke auf die Seite, die du entfernen möchtest, und lösche sie. Das neue PDF wird ohne diese Seite heruntergeladen.",
+          "q2": "Kann ich mehrere Seiten auf einmal löschen?",
+          "a2": "Ja. Klicke auf jede Seite oder gib Seitenzahlen und Bereiche wie 2, 5-8 ein. Mit 10- löschst du alles ab Seite 10 bis zum Ende.",
+          "q3": "Ändert das Löschen von Seiten meine Originaldatei?",
+          "a3": "Nein. Paperwork erstellt ein neues PDF ohne diese Seiten, und deine Originaldatei bleibt unverändert. Behalte sie, falls du eine Seite doch noch brauchst.",
+          "q4": "Werden meine Dateien beim Löschen von Seiten hochgeladen?",
+          "a4": "Nein. Die Seiten werden in deinem Browser gelöscht, und dein PDF verlässt nie dein Gerät. Nach dem ersten Besuch funktioniert es auch offline."
+        }
+      },
+      "extractPages": {
+        "step1": "Wähle das PDF, aus dem du Seiten entnehmen möchtest.",
+        "step2": "Klicke auf die gewünschten Seiten oder gib ihre Nummern ein, zum Beispiel 1-3, 5.",
+        "step3": "Extrahiere die Seiten und lade sie als ein PDF herunter.",
+        "limitation": "Die Seiten behalten ihre ursprüngliche Reihenfolge. Ausfüllbare Formularfelder funktionieren im neuen PDF möglicherweise nicht mehr.",
+        "faq": {
+          "q1": "Wie extrahiere ich Seiten aus einem PDF?",
+          "a1": "Öffne das PDF, klicke auf die gewünschten Seiten oder gib ihre Nummern ein, zum Beispiel 2-4, 7, und extrahiere sie. Sie werden als ein neues PDF heruntergeladen.",
+          "q2": "Kann ich jede Seite als eigene Datei speichern?",
+          "a2": "Ja, mit „PDF teilen“. Wähle dort „Jede Seite“, um für jede Seite eine eigene Datei zu erstellen.",
+          "q3": "Verlieren Seiten beim Extrahieren an Qualität?",
+          "a3": "Nein. Die Seiten werden unverändert kopiert, Text bleibt markierbar und Bilder behalten ihre ursprüngliche Qualität.",
+          "q4": "Werden meine Dateien beim Extrahieren hochgeladen?",
+          "a4": "Nein. Die Seiten werden in deinem Browser extrahiert, und dein PDF verlässt nie dein Gerät. Nach dem ersten Besuch funktioniert es auch offline."
+        }
+      },
       "security": {
         "step1": "Wähle Entsperren, Schützen oder Versteckte Informationen entfernen und dann dein PDF.",
         "step2": "Gib bei Bedarf das aktuelle Passwort ein. Um eine Datei zu schützen, gib ein neues Passwort ein und bestätige es.",
@@ -280,6 +328,7 @@
     "allPages": "Alle Seiten",
     "pagesList": "Seiten {{pages}}",
     "rangeHint": "Leer lassen für alle Seiten, oder z. B. 1-3, 5, 8- eingeben",
+    "pickPagesHint": "Klicke auf Seiten oder gib z. B. 1-3, 5, 8- ein",
     "selectAll": "Alle auswählen",
     "selectNone": "Auswahl aufheben",
     "selectPage": "Seite {{n}} auswählen",
@@ -379,6 +428,25 @@
       "insertBlank": "Leere Seite einfügen",
       "insertPdf": "PDF einfügen…",
       "blankPage": "leer"
+    },
+    "rotate": {
+      "title": "PDF drehen",
+      "description": "Seiten richtig herum drehen.",
+      "hint": "Drehe alle Seiten auf einmal oder klicke zuerst auf Seiten, um nur diese zu drehen."
+    },
+    "deletePages": {
+      "title": "PDF-Seiten löschen",
+      "description": "Nicht benötigte Seiten entfernen.",
+      "pages": "Zu löschende Seiten",
+      "action_one": "{{count}} Seite löschen",
+      "action_other": "{{count}} Seiten löschen"
+    },
+    "extractPages": {
+      "title": "PDF-Seiten extrahieren",
+      "description": "Ausgewählte Seiten als neues PDF speichern.",
+      "pages": "Zu extrahierende Seiten",
+      "action_one": "{{count}} Seite extrahieren",
+      "action_other": "{{count}} Seiten extrahieren"
     },
     "toImages": {
       "title": "PDF in Bilder",
@@ -648,10 +716,35 @@
       "improved": "Verbessert"
     },
     "entries": {
+      "pageTools": {
+        "title": "Seiten drehen, löschen und extrahieren",
+        "items": {
+          "rotate": "„PDF drehen“ dreht eine Seite, mehrere Seiten oder das ganze Dokument.",
+          "delete": "„PDF-Seiten löschen“ entfernt die Seiten, die du anklickst oder eingibst.",
+          "extract": "„PDF-Seiten extrahieren“ speichert ausgewählte Seiten als neues PDF."
+        }
+      },
+      "guides": {
+        "title": "PDF-Anleitungen und schnellere Seiten",
+        "items": {
+          "guides": "Neue Anleitungen auf der Website zeigen, wie du jedes Tool unter Windows, Mac, iPhone und Android nutzt, und vergleichen Paperwork mit anderen PDF-Diensten. Vorerst auf Englisch.",
+          "related": "Bei den verwandten Tools am Ende jeder Werkzeugseite steht jetzt, was sie jeweils können.",
+          "previews": "Links zu einem Tool zeigen jetzt eine Vorschau mit dessen Namen, in der Sprache des Links.",
+          "speed": "Seiten laden schneller, und das Layout bleibt ruhig, während ein Tool lädt.",
+          "updates": "„Jetzt aktualisieren“ wartet länger, wenn eine neue Version langsam startet, statt zu früh einen Fehler zu zeigen."
+        }
+      },
+      "statistics": {
+        "title": "Statistik ohne Cookies",
+        "items": {
+          "statistics": "Die Nutzungsstatistik kommt jetzt ohne Google Analytics und ohne Cookies aus. Paperwork zählt nun, wie oft seine Tools genutzt werden, erhält aber nie deine Dateien oder deren Namen."
+        }
+      },
       "installPrompt": {
         "title": "App installieren",
         "items": {
-          "install": "Paperwork bietet jetzt an, sich als App auf deinem Smartphone oder Computer zu installieren. Schließt du das Angebot, fragt es nicht mehr."
+          "install": "Paperwork bietet jetzt an, sich als App auf deinem Smartphone oder Computer zu installieren. Schließt du das Angebot, fragt es nicht mehr.",
+          "timing": "Das Installationsangebot erscheint jetzt erst, wenn du zwei Aufgaben abgeschlossen hast."
         }
       },
       "moreLanguages": {
@@ -824,6 +917,18 @@
     "organize": {
       "title": "PDF-Seiten ordnen — Paperwork",
       "description": "PDF-Seiten direkt im Browser sortieren, drehen und entfernen. Kostenlos, ohne Anmeldung, und deine Dateien bleiben auf deinem Gerät."
+    },
+    "rotate": {
+      "title": "PDF drehen und speichern — Paperwork",
+      "description": "Einzelne Seiten oder ein ganzes PDF direkt im Browser drehen und so speichern. Kostenlos, ohne Anmeldung, und deine Dateien bleiben auf deinem Gerät."
+    },
+    "deletePages": {
+      "title": "Seiten aus PDF löschen — Paperwork",
+      "description": "Überflüssige Seiten direkt im Browser aus einem PDF entfernen: Seiten anklicken, löschen, den Rest herunterladen. Kostenlos, ohne Anmeldung und ohne Upload."
+    },
+    "extractPages": {
+      "title": "Seiten aus PDF extrahieren — Paperwork",
+      "description": "Wähle die benötigten Seiten und speichere sie direkt im Browser als neues PDF. Kostenlos, ohne Anmeldung, und deine Dateien bleiben auf deinem Gerät."
     },
     "security": {
       "title": "PDF entsperren und schützen — Paperwork",

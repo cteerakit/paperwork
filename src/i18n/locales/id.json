@@ -157,6 +157,54 @@
           "a4": "Tidak. Paperwork membuat PDF baru untuk Anda unduh, dan file asli Anda tetap seperti semula."
         }
       },
+      "rotate": {
+        "step1": "Pilih PDF yang ingin Anda putar.",
+        "step2": "Putar semua halaman ke kiri atau ke kanan, atau klik halaman yang diinginkan dan putar halaman itu saja.",
+        "step3": "Simpan dan unduh PDF yang sudah diputar.",
+        "limitation": "Halaman diputar per 90 derajat, jadi hasil pindai yang sedikit miring tidak bisa diluruskan. Memutar PDF bertanda tangan digital membuat tanda tangannya tidak valid.",
+        "faq": {
+          "q1": "Bagaimana cara memutar PDF dan menyimpannya?",
+          "a1": "Pilih PDF Anda, putar halamannya, lalu simpan. Putaran tersimpan di file yang diunduh, sehingga file juga terbuka dengan arah yang benar di aplikasi lain.",
+          "q2": "Bisakah saya memutar satu halaman saja?",
+          "a2": "Bisa. Gunakan panah pada halaman itu, atau klik beberapa halaman untuk memutarnya bersama. Halaman lain tetap seperti semula.",
+          "q3": "Apakah memutar PDF menurunkan kualitasnya?",
+          "a3": "Tidak. Hanya arah halaman yang berubah. Teks tetap bisa dipilih, dan bookmark serta kolom formulir dipertahankan.",
+          "q4": "Apakah file saya diunggah saat memutar PDF?",
+          "a4": "Tidak. Pemutaran terjadi di browser Anda dan PDF tidak pernah meninggalkan perangkat Anda. Setelah kunjungan pertama, alat ini juga bisa digunakan offline."
+        }
+      },
+      "deletePages": {
+        "step1": "Pilih PDF yang halamannya ingin Anda hapus.",
+        "step2": "Klik halaman yang ingin dihapus, atau masukkan nomornya, misalnya 1-3, 5.",
+        "step3": "Hapus halaman tersebut dan unduh PDF barunya.",
+        "limitation": "Setidaknya satu halaman harus tetap ada di dokumen. Kolom formulir yang bisa diisi mungkin tidak berfungsi lagi di PDF baru.",
+        "faq": {
+          "q1": "Bagaimana cara menghapus halaman dari PDF?",
+          "a1": "Buka PDF, klik halaman yang ingin dibuang, lalu hapus. PDF baru diunduh tanpa halaman itu.",
+          "q2": "Bisakah saya menghapus beberapa halaman sekaligus?",
+          "a2": "Bisa. Klik setiap halaman, atau masukkan nomor dan rentang halaman seperti 2, 5-8. Masukkan 10- untuk menghapus dari halaman 10 sampai akhir.",
+          "q3": "Apakah menghapus halaman mengubah file asli saya?",
+          "a3": "Tidak. Paperwork membuat PDF baru tanpa halaman tersebut, dan file asli Anda tetap seperti semula. Simpan file itu kalau-kalau Anda memerlukan halamannya lagi.",
+          "q4": "Apakah file saya diunggah saat menghapus halaman?",
+          "a4": "Tidak. Halaman dihapus di browser Anda dan PDF tidak pernah meninggalkan perangkat Anda. Setelah kunjungan pertama, alat ini juga bisa digunakan offline."
+        }
+      },
+      "extractPages": {
+        "step1": "Pilih PDF yang halamannya ingin Anda ambil.",
+        "step2": "Klik halaman yang ingin diekstrak, atau masukkan nomornya, misalnya 1-3, 5.",
+        "step3": "Ekstrak halaman tersebut dan unduh sebagai satu PDF.",
+        "limitation": "Urutan halaman tetap seperti aslinya. Kolom formulir yang bisa diisi mungkin tidak berfungsi lagi di PDF baru.",
+        "faq": {
+          "q1": "Bagaimana cara mengekstrak halaman dari PDF?",
+          "a1": "Buka PDF, klik halaman yang Anda inginkan atau masukkan nomornya, misalnya 2-4, 7, lalu ekstrak. Semuanya diunduh sebagai satu PDF baru.",
+          "q2": "Bisakah saya menyimpan setiap halaman sebagai file terpisah?",
+          "a2": "Bisa, dengan Pisahkan PDF. Pilih “Setiap halaman” di sana untuk membuat satu file per halaman.",
+          "q3": "Apakah mengekstrak halaman menurunkan kualitasnya?",
+          "a3": "Tidak. Halaman disalin apa adanya, jadi teks tetap bisa dipilih dan gambar tetap berkualitas asli.",
+          "q4": "Apakah file saya diunggah saat mengekstrak halaman?",
+          "a4": "Tidak. Halaman diekstrak di browser Anda dan PDF tidak pernah meninggalkan perangkat Anda. Setelah kunjungan pertama, alat ini juga bisa digunakan offline."
+        }
+      },
       "security": {
         "step1": "Pilih buka kunci, lindungi, atau hapus informasi tersembunyi, lalu pilih PDF Anda.",
         "step2": "Masukkan kata sandi saat ini jika diperlukan. Untuk melindungi file, masukkan dan konfirmasi kata sandi baru.",
@@ -279,6 +327,7 @@
     "allPages": "Semua halaman",
     "pagesList": "Halaman {{pages}}",
     "rangeHint": "Kosongkan untuk semua halaman, atau masukkan misalnya 1-3, 5, 8-",
+    "pickPagesHint": "Klik halaman, atau masukkan misalnya 1-3, 5, 8-",
     "selectAll": "Pilih semua",
     "selectNone": "Batalkan pilihan",
     "selectPage": "Pilih halaman {{n}}",
@@ -375,6 +424,23 @@
       "insertBlank": "Sisipkan halaman kosong",
       "insertPdf": "Sisipkan PDF…",
       "blankPage": "kosong"
+    },
+    "rotate": {
+      "title": "Putar PDF",
+      "description": "Putar halaman ke arah yang benar.",
+      "hint": "Putar semua halaman sekaligus, atau klik halaman tertentu dulu untuk memutar halaman itu saja."
+    },
+    "deletePages": {
+      "title": "Hapus halaman PDF",
+      "description": "Buang halaman yang tidak Anda perlukan.",
+      "pages": "Halaman yang dihapus",
+      "action_other": "Hapus {{count}} halaman"
+    },
+    "extractPages": {
+      "title": "Ekstrak halaman PDF",
+      "description": "Simpan halaman pilihan Anda sebagai PDF baru.",
+      "pages": "Halaman yang diekstrak",
+      "action_other": "Ekstrak {{count}} halaman"
     },
     "toImages": {
       "title": "PDF ke gambar",
@@ -638,10 +704,35 @@
       "improved": "Ditingkatkan"
     },
     "entries": {
+      "pageTools": {
+        "title": "Putar, hapus, dan ekstrak halaman",
+        "items": {
+          "rotate": "Putar PDF memutar satu halaman, beberapa halaman, atau seluruh dokumen.",
+          "delete": "Hapus halaman PDF membuang halaman yang Anda klik atau ketik.",
+          "extract": "Ekstrak halaman PDF menyimpan halaman pilihan Anda sebagai PDF baru."
+        }
+      },
+      "guides": {
+        "title": "Panduan PDF dan halaman lebih cepat",
+        "items": {
+          "guides": "Panduan baru di situs web menjelaskan cara memakai setiap alat di Windows, Mac, iPhone, dan Android, serta membandingkan Paperwork dengan layanan PDF lain. Untuk saat ini dalam bahasa Inggris.",
+          "related": "Alat terkait di akhir setiap halaman alat kini menjelaskan kegunaan masing-masing.",
+          "previews": "Tautan ke suatu alat kini menampilkan pratinjau dengan nama alat itu, dalam bahasa tautannya.",
+          "speed": "Halaman dimuat lebih cepat, dan tata letak tetap stabil saat alat dimuat.",
+          "updates": "Perbarui sekarang menunggu lebih lama jika versi baru lambat dimulai, alih-alih terlalu cepat menampilkan kesalahan."
+        }
+      },
+      "statistics": {
+        "title": "Statistik tanpa cookie",
+        "items": {
+          "statistics": "Statistik penggunaan tidak lagi memakai Google Analytics atau cookie. Paperwork kini menghitung seberapa sering alatnya digunakan, tetapi tidak pernah menerima file Anda atau namanya."
+        }
+      },
       "installPrompt": {
         "title": "Pasang aplikasinya",
         "items": {
-          "install": "Paperwork kini menawarkan untuk dipasang sebagai aplikasi di ponsel atau komputer Anda. Jika Anda menutup tawaran itu, Paperwork tidak akan bertanya lagi."
+          "install": "Paperwork kini menawarkan untuk dipasang sebagai aplikasi di ponsel atau komputer Anda. Jika Anda menutup tawaran itu, Paperwork tidak akan bertanya lagi.",
+          "timing": "Tawaran pemasangan kini menunggu sampai Anda menyelesaikan dua tugas."
         }
       },
       "moreLanguages": {
@@ -814,6 +905,18 @@
     "organize": {
       "title": "Atur halaman PDF — Paperwork",
       "description": "Urutkan ulang, putar, dan hapus halaman PDF langsung di browser. Gratis, tanpa daftar, dan file tetap di perangkat Anda."
+    },
+    "rotate": {
+      "title": "Putar PDF dan simpan — Paperwork",
+      "description": "Putar satu halaman atau seluruh PDF lalu simpan, langsung di browser. Gratis, tanpa daftar, dan file tetap di perangkat Anda."
+    },
+    "deletePages": {
+      "title": "Hapus halaman dari PDF — Paperwork",
+      "description": "Hapus halaman PDF langsung di browser: klik halaman yang tidak perlu, lalu unduh sisanya. Gratis, tanpa daftar, dan tanpa unggah."
+    },
+    "extractPages": {
+      "title": "Ekstrak halaman dari PDF — Paperwork",
+      "description": "Pilih halaman yang Anda perlukan dan simpan sebagai PDF baru, langsung di browser. Gratis, tanpa daftar, dan file tetap di perangkat Anda."
     },
     "security": {
       "title": "Buka kunci dan lindungi PDF — Paperwork",

@@ -7,20 +7,27 @@ import {
   localizedPath,
   type LanguageCode,
 } from "../src/i18n/languages.ts"
+import type { ArticleBody } from "../src/content/articles.ts"
 import {
+  ARTICLE_PAGES,
+  hasOwnImage,
   isIndexable,
   NOT_FOUND_PAGE,
   OPEN_PAGE,
+  pageLanguages,
   pageLinks,
   pageText,
   pageUrl,
   SITE_URL,
   SOCIAL_PAGES,
+  socialImage,
   socialPage,
   socialTags,
   structuredDataJson,
   translator,
+  type PublicPage,
 } from "../src/lib/social.ts"
+import { drawPageImage, type PageImage } from "./social-image.ts"
 
 type Messages = Parameters<typeof pageText>[1]
 
@@ -35,9 +42,10 @@ const escapeHtml = (value: string) =>
 export function metadata(
   path: string,
   language: LanguageCode = DEFAULT_LANGUAGE,
-  messages: Messages = en
+  messages: Messages = en,
+  body?: ArticleBody
 ) {
-  const page = socialPage(path)
+  const page = socialPage(path, language)
   const text = pageText(page, messages)
   return [
     `<title>${escapeHtml(text.title)}</title>`,
@@ -47,7 +55,7 @@ export function metadata(
     ),
     ...(isIndexable(page)
       ? [
-          `<script id="structured-data" type="application/ld+json">${structuredDataJson(page, language, translator(messages))}</script>`,
+          `<script id="structured-data" type="application/ld+json">${structuredDataJson(page, language, translator(messages), body)}</script>`,
         ]
       : []),
     ...socialTags(page, language, text).map(
@@ -56,6 +64,39 @@ export function metadata(
     ),
   ].join("\n    ")
 }
+
+const ARTICLE_SUBTITLES = {
+  hub: "Step-by-step help for everyday PDF jobs.",
+  landing: "Free, with no account. Works right in your browser.",
+  comparison: "What each does better, with sources.",
+  guide: "On Windows, Mac, iPhone and Android.",
+}
+
+/** What a page's link preview image says: the tool's name in the page's language, or the article's. */
+function imageText(
+  page: PublicPage,
+  language: LanguageCode,
+  messages: object
+): Omit<PageImage, "icon"> {
+  const t = translator(messages)
+  return {
+    ...("article" in page
+      ? {
+          title: page.article.name,
+          subtitle: ARTICLE_SUBTITLES[page.article.kind],
+        }
+      : {
+          title: t(`tools.${page.key}.title`),
+          subtitle: t(`tools.${page.key}.description`),
+        }),
+    badge: t("common.privacy"),
+    language,
+  }
+}
+
+/** Shown on images of articles that aren't about one tool. */
+const CHECK_ICON =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'
 
 /** Where a page's HTML is written: "/" → index.html, "/th/merge" → th/merge/index.html. */
 const fileName = (url: string) =>
@@ -101,17 +142,20 @@ export function socialMetadata(): Plugin {
         const render = async (
           path: string,
           language: LanguageCode,
-          content: unknown
+          content: unknown,
+          body?: ArticleBody
         ) => {
           if (typeof content !== "string")
             this.error("Static page rendering did not produce HTML.")
           return template
             .replace('<html lang="en">', `<html lang="${language}">`)
-            .replace(metadata("/"), metadata(path, language, messages[language]))
+            .replace(metadata("/"), () =>
+              metadata(path, language, messages[language], body)
+            )
             .replace('<div id="root"></div>', () => `<div id="root">${content}</div>`)
         }
         try {
-          const { renderPage, MESSAGES } = await server.ssrLoadModule(
+          const { renderPage, loadArticle, toolIcon, MESSAGES } = await server.ssrLoadModule(
             "/src/entry-static.tsx"
           )
           if (typeof renderPage !== "function")
@@ -119,15 +163,29 @@ export function socialMetadata(): Plugin {
           for (const { code } of LANGUAGES)
             if (!MESSAGES?.[code]) this.error(`Missing strings for ${code}.`)
           messages = MESSAGES
-          for (const { code: language } of LANGUAGES) {
-            for (const page of [...SOCIAL_PAGES, OPEN_PAGE]) {
+          for (const page of [...SOCIAL_PAGES, ...ARTICLE_PAGES, OPEN_PAGE]) {
+            const body: ArticleBody | undefined =
+              "article" in page ? await loadArticle(page.article) : undefined
+            for (const { code: language } of pageLanguages(page)) {
               // The open page depends on files only the browser has, so it ships as an empty shell.
               const content: unknown =
                 page === OPEN_PAGE ? "" : await renderPage(page.path, language)
-              const source = await render(page.path, language, content)
+              const source = await render(page.path, language, content, body)
               const url = localizedPath(page.path, language)
               if (url === "/") index.source = source
               else this.emitFile({ type: "asset", fileName: fileName(url), source })
+
+              if (hasOwnImage(page)) {
+                const tool = "article" in page ? page.article.tool : page.key
+                this.emitFile({
+                  type: "asset",
+                  fileName: socialImage(page, language).url.slice(SITE_URL.length + 1),
+                  source: await drawPageImage({
+                    ...imageText(page, language, MESSAGES[language]),
+                    icon: tool ? toolIcon(tool, "#ffffff") : CHECK_ICON,
+                  }),
+                })
+              }
             }
           }
           // One 404 page serves every unknown URL; the app then shows it in the visitor's language.
@@ -143,8 +201,8 @@ export function socialMetadata(): Plugin {
         } finally {
           await server.close()
         }
-        const urls = LANGUAGES.flatMap(({ code }) =>
-          SOCIAL_PAGES.map((page) => pageUrl(page, code))
+        const urls = [...SOCIAL_PAGES, ...ARTICLE_PAGES].flatMap((page) =>
+          pageLanguages(page).map(({ code }) => pageUrl(page, code))
         )
         this.emitFile({
           type: "asset",

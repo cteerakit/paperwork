@@ -7,7 +7,7 @@ import { defineConfig } from "vitest/config"
 import { cloudflare } from "@cloudflare/vite-plugin"
 import { VitePWA } from "vite-plugin-pwa"
 import { socialMetadata } from "./scripts/social-metadata.ts"
-import { SOCIAL_PAGES } from "./src/lib/social.ts"
+import { ARTICLE_PAGES, pageLanguages, SOCIAL_PAGES } from "./src/lib/social.ts"
 import { LANGUAGES, localizedPath } from "./src/i18n/languages.ts"
 
 /** Website-only files in public/ that the apps don't ship: hosting headers, PWA icons, social image. */
@@ -104,21 +104,32 @@ export default defineConfig(({ mode }) => {
               ],
             },
             workbox: {
+              // Bundle Workbox into sw.js so message listeners and importScripts run synchronously at top level.
+              inlineWorkboxRuntime: true,
               globPatterns: [
                 "**/*.{js,css,html,wasm,woff,woff2,ttf,bcmap,pfb,icc}",
               ],
-              // Search engine verification file; no use offline.
-              globIgnores: ["**/node_modules/**/*", "naver*.html"],
+              // Prerendered subpage HTML is for SEO/first-paint; offline navigations use root index.html.
+              // Keeping those ~200 files out of precache avoids slow sequential cache cleanup on update.
+              globIgnores: [
+                "**/node_modules/**/*",
+                "naver*.html",
+                "404.html",
+                "*/**/*.html",
+              ],
               maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
               navigateFallbackDenylist: [/^\/api(?:\/|$)/],
               // Answers the share target's POST to /open (see public/share-target-sw.js).
               importScripts: ["share-target-sw.js"],
-              // Every page in every language (/merge, /th/merge, /th).
-              navigateFallbackAllowlist: LANGUAGES.flatMap(({ code }) =>
-                [...SOCIAL_PAGES.map(({ path }) => path), "/open"].map((path) =>
-                  localizedPath(path, code)
-                )
-              ).map(
+              // Every page in each of its languages (/merge, /th/merge, /th, /jpg-to-pdf).
+              navigateFallbackAllowlist: [
+                ...[...SOCIAL_PAGES, ...ARTICLE_PAGES].flatMap((page) =>
+                  pageLanguages(page).map(({ code }) =>
+                    localizedPath(page.path, code)
+                  )
+                ),
+                ...LANGUAGES.map(({ code }) => localizedPath("/open", code)),
+              ].map(
                 (path) =>
                   new RegExp(`^${path === "/" ? "/" : `${path}/?`}(?:\\?.*)?$`)
               ),

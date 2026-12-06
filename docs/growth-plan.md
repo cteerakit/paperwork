@@ -13,13 +13,13 @@ Every item below either closes their lead or pushes our edge.
 
 | Phase | Done | Total |
 | --- | --- | --- |
-| 0. Measure | 4 | 9 |
-| 1. Win search | 0 | 16 |
-| 2. Close the tool gap | 0 | 13 |
+| 0. Measure | 6 | 9 |
+| 1. Win search | 8 | 16 |
+| 2. Close the tool gap | 2 | 13 |
 | 3. Distribution | 0 | 14 |
 | 4. Retention & virality | 1 | 9 |
 | 5. Mobile stores | 0 | 7 |
-| **Total** | **5** | **68** |
+| **Total** | **17** | **68** |
 
 ### North-star metrics (fill in monthly)
 
@@ -32,29 +32,29 @@ Every item below either closes their lead or pushes our edge.
 ## Phase 0 — Measure (week 1). You can't grow what you don't count
 
 - [x] `[me]` Verify paperwork.tools in Google Search Console and Bing Webmaster Tools; submit the sitemap
-- [ ] `[me]` Register with Yandex Webmaster and Naver Search Advisor (ko) — cheap wins for our locales
+- [x] `[me]` Register with Yandex Webmaster and Naver Search Advisor (ko) — cheap wins for our locales. Naver sitemap submitted; Yandex sitemap still to submit (their tool was under maintenance 2026-12-07)
 - [x] `[both]` Pick privacy-friendly analytics — Cloudflare Web Analytics only (cookieless, injected at the edge). GA4/Zaraz dropped 2026-12-06: Zaraz's GA4 sets a 1-year cookie even with Consent Mode denied
 - [x] `[claude]` Add cookieless custom events via our Worker + Workers Analytics Engine: `tool_opened`, `file_added`, `task_completed`, `download`, per tool and language (no file names or contents). Dataset is set up; counting starts with the next deploy. See [analytics.md](analytics.md)
 - [x] `[claude]` Track install (PWA `appinstalled`) and share-target/open-with launches
 - [ ] `[me]` Record the baseline row in the metrics table above
-- [ ] `[claude]` Run a Lighthouse/Core Web Vitals pass on home + every tool page; fix anything under 90
+- [x] `[claude]` Run a Lighthouse/Core Web Vitals pass on home + every tool page; fix anything under 90 (2026-12-07: all 17 pages now 95–100 Performance, 100 Accessibility/Best Practices/SEO, ~1.0s LCP)
 - [ ] `[me]` Pull iLovePDF's top keywords per tool (Ahrefs/Semrush free tier or Search Console of competitors via Similarweb) into a sheet
 - [ ] `[me]` Set a monthly 30-minute review on your calendar to fill the metrics table
 
 ## Phase 1 — Win search (weeks 1–8). Where ~70% of PDF-tool traffic comes from
 
 Keyword pages
-- [ ] `[claude]` Add intent landing pages that map to existing tools: "compress PDF to 100KB / 1MB / for email", "merge PDF without uploading", "sign PDF free no account", "remove password from PDF", "JPG to PDF", "PDF to PNG"
-- [ ] `[claude]` Add "PDF tools offline" and "private PDF editor" pages — keywords iLovePDF can't honestly target
-- [ ] `[claude]` Write "Paperwork vs iLovePDF / Smallpdf / Adobe Acrobat online" comparison pages (factual, dated)
-- [ ] `[claude]` Add a "How to …" guide per tool (Windows/Mac/iPhone/Android variants) with HowTo + FAQ structured data
+- [x] `[claude]` Add intent landing pages that map to existing tools: "compress PDF to 100KB / 1MB / for email", "merge PDF without uploading", "sign PDF free no account", "remove password from PDF", "JPG to PDF", "PDF to PNG"
+- [x] `[claude]` Add "PDF tools offline" and "private PDF editor" pages — keywords iLovePDF can't honestly target
+- [x] `[claude]` Write "Paperwork vs iLovePDF / Smallpdf / Adobe Acrobat online" comparison pages (factual, dated)
+- [x] `[claude]` Add a "How to …" guide per tool (Windows/Mac/iPhone/Android variants) with HowTo + FAQ structured data
 - [ ] `[me]` Review every comparison claim for accuracy before it ships
 
 Technical SEO
-- [ ] `[claude]` Audit structured data: `SoftwareApplication`, `FAQPage`, `HowTo`, `BreadcrumbList` on every tool page in every language
-- [ ] `[claude]` Internal linking: "related tools" block on each tool page and each guide
-- [ ] `[claude]` Extend `pnpm check:seo` to catch missing hreflang pairs, duplicate titles and thin pages
-- [ ] `[claude]` Per-tool OG images (tool name + language) instead of one shared `og.png`
+- [x] `[claude]` Audit structured data: `SoftwareApplication`, `FAQPage`, `HowTo`, `BreadcrumbList` on every tool page in every language
+- [x] `[claude]` Internal linking: "related tools" block on each tool page and each guide
+- [x] `[claude]` Extend `pnpm check:seo` to catch missing hreflang pairs, duplicate titles and thin pages
+- [x] `[claude]` Per-tool OG images (tool name + language) instead of one shared `og.png`
 - [ ] `[me]` Watch Search Console coverage weekly for 4 weeks; send me any "crawled – not indexed" URLs
 
 Languages (iLovePDF has 25+; each language is a new search market)
@@ -72,8 +72,8 @@ Backlinks
 Highest search volume first:
 - [ ] `[claude]` PDF to Word (DOCX)
 - [ ] `[claude]` Word / Excel / PowerPoint to PDF
-- [ ] `[claude]` Rotate PDF (standalone page — huge volume even if Organize does it)
-- [ ] `[claude]` Delete pages / Extract pages (standalone pages)
+- [x] `[claude]` Rotate PDF (standalone page — huge volume even if Organize does it)
+- [x] `[claude]` Delete pages / Extract pages (standalone pages)
 - [ ] `[claude]` Edit PDF text
 - [ ] `[claude]` OCR PDF (searchable PDF, Tesseract in WASM)
 - [ ] `[claude]` PDF to JPG/PNG already exists → add PDF to text, PDF to Excel

@@ -2,30 +2,38 @@ import i18n from "i18next"
 import LanguageDetector from "i18next-browser-languagedetector"
 import { initReactI18next } from "react-i18next"
 import en from "./locales/en.json"
-import th from "./locales/th.json"
 
-import { LANGUAGES, splitLanguage, type LanguageCode } from "./languages"
+import { findArticle } from "../content/articles"
+import { DEFAULT_LANGUAGE, LANGUAGES, splitLanguage, type LanguageCode } from "./languages"
 import { changeLanguage as changeLanguageOf, loadLocale } from "./loadLocale"
 
 export { LANGUAGES, type LanguageCode }
 
-/** Reads the language prefix of the URL (/th/merge). Unprefixed URLs leave the choice to the next detectors. */
+/** Reads the language prefix of the URL (/th/merge). Articles are always in English; other unprefixed URLs leave the choice to the next detectors. */
 const detector = new LanguageDetector()
 detector.addDetector({
   name: "urlPrefix",
   lookup: () => {
     const pathname = globalThis.location?.pathname
     if (!pathname) return undefined
+    if (findArticle(pathname)) return DEFAULT_LANGUAGE
     const { language, path } = splitLanguage(pathname)
     return path === pathname ? undefined : language
   },
 })
 
+// Reading an English-only article says nothing about the language someone prefers, so don't save it.
+const cacheUserLanguage = detector.cacheUserLanguage.bind(detector)
+detector.cacheUserLanguage = (language, caches) => {
+  if (!findArticle(globalThis.location?.pathname ?? ""))
+    cacheUserLanguage(language, caches)
+}
+
 void i18n
   .use(detector)
   .use(initReactI18next)
   .init({
-    resources: { en: { translation: en }, th: { translation: th } },
+    resources: { en: { translation: en } },
     fallbackLng: "en",
     supportedLngs: LANGUAGES.map((l) => l.code),
     // "th-TH" from the browser should match "th".

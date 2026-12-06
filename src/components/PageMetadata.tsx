@@ -1,5 +1,7 @@
 import { useEffect } from "react"
 import { useTranslation } from "react-i18next"
+import type { ArticleBody } from "@/content/articles"
+import { loadArticle } from "@/content/load"
 import { useRouteLanguage } from "@/lib/routing"
 import {
   isIndexable,
@@ -14,10 +16,11 @@ export function PageMetadata() {
   const { language, path } = useRouteLanguage()
   const { t, i18n } = useTranslation()
   useEffect(() => {
-    const page = socialPage(path)
+    let active = true
+    const page = socialPage(path, language)
     // The strings follow the URL; until a language's strings load, the page keeps English text.
     const text =
-      i18n.resolvedLanguage === language
+      page.key && i18n.resolvedLanguage === language
         ? pageText(page, {
             meta: {
               [page.key]: {
@@ -45,11 +48,16 @@ export function PageMetadata() {
     if (!isIndexable(page)) structuredData?.remove()
     // Until the language's strings load, keep the prerendered data, which is already in that language.
     else if (i18n.resolvedLanguage === language) {
-      const script = structuredData ?? document.createElement("script")
-      script.id = "structured-data"
-      script.setAttribute("type", "application/ld+json")
-      script.textContent = structuredDataJson(page, language, (key) => t(key))
-      if (!structuredData) document.head.appendChild(script)
+      const write = (body?: ArticleBody) => {
+        if (!active) return
+        const script = structuredData ?? document.createElement("script")
+        script.id = "structured-data"
+        script.setAttribute("type", "application/ld+json")
+        script.textContent = structuredDataJson(page, language, (key) => t(key), body)
+        if (!structuredData) document.head.appendChild(script)
+      }
+      if ("article" in page) void loadArticle(page.article).then(write, () => {})
+      else write()
     }
 
     for (const tag of socialTags(page, language, text)) {
@@ -60,6 +68,9 @@ export function PageMetadata() {
       meta.setAttribute(attribute, key)
       meta.setAttribute("content", tag.content)
       if (!existing) document.head.appendChild(meta)
+    }
+    return () => {
+      active = false
     }
   }, [path, language, t, i18n.resolvedLanguage])
   return null

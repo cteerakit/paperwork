@@ -7,7 +7,6 @@ import { ResultActions } from "@/components/ResultActions"
 import { RedactionPage } from "@/components/RedactionPage"
 import { RedactionSearch } from "@/components/RedactionSearch"
 import { Spinner } from "@/components/Spinner"
-import { ToolLayout } from "@/components/ToolLayout"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
@@ -21,16 +20,12 @@ import type { LoadedPdf } from "@/lib/render/pdfjs"
 
 export default function Redact() {
   const { pdf, loading, open, reset } = usePdfFile()
-  return (
-    <ToolLayout tool="redact">
-      {pdf ? (
-        <Editor key={pdf.id} pdf={pdf} onClose={reset} />
-      ) : loading ? (
-        <Spinner />
-      ) : (
-        <FileDropzone onFiles={([file]) => open(file)} />
-      )}
-    </ToolLayout>
+  return pdf ? (
+    <Editor key={pdf.id} pdf={pdf} onClose={reset} />
+  ) : loading ? (
+    <Spinner />
+  ) : (
+    <FileDropzone onFiles={([file]) => open(file)} />
   )
 }
 

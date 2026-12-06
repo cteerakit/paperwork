@@ -11,11 +11,14 @@ import {
   useNavigate as useRouterNavigate,
   type NavigateOptions,
 } from "react-router"
+import { findArticle } from "@/content/articles"
 import {
+  DEFAULT_LANGUAGE,
   localizedPath,
   splitLanguage,
   type LanguageCode,
 } from "@/i18n/languages"
+import { TOOLS } from "@/tools/registry"
 
 /** The language in the URL and the path the routes know. */
 export function useRouteLanguage() {
@@ -43,6 +46,13 @@ export function useNavigate() {
   )
 }
 
+/** The closest page in a language. Articles exist only in English; elsewhere it's the tool they cover. */
+export function translatedPath(path: string, language: LanguageCode) {
+  const article = language === DEFAULT_LANGUAGE ? undefined : findArticle(path)
+  if (!article) return path
+  return TOOLS.find(({ id }) => id === article.tool)?.path ?? "/"
+}
+
 /**
  * Moves the current page to another language's URL. The app follows the URL, so the strings
  * change with it; the routes stay the same, so an open document is kept.
@@ -53,7 +63,7 @@ export function useSwitchLanguage() {
   return useCallback(
     (language: LanguageCode) =>
       navigate(
-        `${localizedPath(splitLanguage(pathname).path, language)}${search}${hash}`,
+        `${localizedPath(translatedPath(splitLanguage(pathname).path, language), language)}${search}${hash}`,
         { replace: true, state }
       ),
     [navigate, pathname, search, hash, state]

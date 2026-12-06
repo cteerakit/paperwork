@@ -18,7 +18,6 @@ import { FileDropzone } from "@/components/FileDropzone"
 import { ResultActions } from "@/components/ResultActions"
 import { PageThumbnail } from "@/components/PageThumbnail"
 import { Spinner } from "@/components/Spinner"
-import { ToolLayout } from "@/components/ToolLayout"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/Checkbox"
 import { usePdfFile, useTask } from "@/hooks/usePdfFile"
@@ -56,7 +55,7 @@ export default function Organize() {
   }
 
   return (
-    <ToolLayout tool="organize">
+    <>
       {!pdf ? (
         loading ? <Loading /> : <FileDropzone onFiles={onFiles} />
       ) : (
@@ -71,7 +70,7 @@ export default function Organize() {
         />
       )}
       {pdf && <p className="mt-4 text-center text-xs text-muted-foreground">{t("tools.organize.hint")}</p>}
-    </ToolLayout>
+    </>
   )
 }
 

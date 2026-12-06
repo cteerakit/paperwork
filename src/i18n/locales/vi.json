@@ -157,6 +157,54 @@
           "a4": "Không. Paperwork tạo một PDF mới để bạn tải xuống, còn tệp gốc vẫn giữ nguyên."
         }
       },
+      "rotate": {
+        "step1": "Chọn tệp PDF bạn muốn xoay.",
+        "step2": "Xoay tất cả các trang sang trái hoặc phải, hoặc nhấp vào các trang cần xoay để chỉ xoay những trang đó.",
+        "step3": "Lưu và tải về tệp PDF đã xoay.",
+        "limitation": "Trang được xoay theo từng bước 90 độ, nên không thể chỉnh thẳng bản quét hơi lệch. Xoay tệp PDF có chữ ký số sẽ làm chữ ký đó mất hiệu lực.",
+        "faq": {
+          "q1": "Làm sao để xoay PDF và lưu lại?",
+          "a1": "Chọn tệp PDF, xoay các trang rồi lưu. Chiều xoay được lưu trong tệp tải về, nên tệp cũng mở đúng chiều trong các ứng dụng khác.",
+          "q2": "Có thể chỉ xoay một trang không?",
+          "a2": "Có. Dùng các mũi tên trên trang đó, hoặc nhấp vào nhiều trang để xoay cùng lúc. Các trang khác vẫn giữ nguyên.",
+          "q3": "Xoay PDF có làm giảm chất lượng không?",
+          "a3": "Không. Chỉ có chiều của trang thay đổi. Văn bản vẫn chọn được, dấu trang và các trường biểu mẫu được giữ lại.",
+          "q4": "Tệp có bị tải lên khi xoay PDF không?",
+          "a4": "Không. Việc xoay diễn ra trong trình duyệt và PDF không rời khỏi thiết bị của bạn. Sau lần truy cập đầu tiên, công cụ còn dùng được khi không có mạng."
+        }
+      },
+      "deletePages": {
+        "step1": "Chọn tệp PDF bạn muốn xóa bớt trang.",
+        "step2": "Nhấp vào các trang cần xóa, hoặc nhập số trang, ví dụ 1-3, 5.",
+        "step3": "Xóa các trang và tải về tệp PDF mới.",
+        "limitation": "Tài liệu phải còn ít nhất một trang. Các trường biểu mẫu điền được có thể không còn hoạt động trong tệp PDF mới.",
+        "faq": {
+          "q1": "Làm sao để xóa một trang khỏi PDF?",
+          "a1": "Mở tệp PDF, nhấp vào trang muốn bỏ rồi xóa. Tệp PDF mới được tải về không còn trang đó.",
+          "q2": "Có thể xóa nhiều trang cùng lúc không?",
+          "a2": "Có. Nhấp vào từng trang, hoặc nhập số trang và khoảng trang như 2, 5-8. Nhập 10- để xóa từ trang 10 đến hết.",
+          "q3": "Xóa trang có làm thay đổi tệp gốc không?",
+          "a3": "Không. Paperwork tạo một tệp PDF mới không có các trang đó, còn tệp gốc vẫn giữ nguyên. Hãy giữ lại tệp gốc phòng khi bạn cần lại một trang.",
+          "q4": "Tệp có bị tải lên khi xóa trang không?",
+          "a4": "Không. Việc xóa trang diễn ra trong trình duyệt và PDF không rời khỏi thiết bị của bạn. Sau lần truy cập đầu tiên, công cụ còn dùng được khi không có mạng."
+        }
+      },
+      "extractPages": {
+        "step1": "Chọn tệp PDF bạn muốn lấy trang.",
+        "step2": "Nhấp vào các trang cần trích xuất, hoặc nhập số trang, ví dụ 1-3, 5.",
+        "step3": "Trích xuất các trang và tải về thành một tệp PDF.",
+        "limitation": "Các trang giữ nguyên thứ tự ban đầu. Các trường biểu mẫu điền được có thể không còn hoạt động trong tệp PDF mới.",
+        "faq": {
+          "q1": "Làm sao để trích xuất trang từ PDF?",
+          "a1": "Mở tệp PDF, nhấp vào các trang bạn cần hoặc nhập số trang, ví dụ 2-4, 7, rồi trích xuất. Các trang được tải về thành một tệp PDF mới.",
+          "q2": "Có thể lưu mỗi trang thành một tệp riêng không?",
+          "a2": "Có, bằng công cụ Tách PDF. Chọn “Từng trang” ở đó để tạo một tệp cho mỗi trang.",
+          "q3": "Trích xuất trang có làm giảm chất lượng không?",
+          "a3": "Không. Các trang được sao chép nguyên vẹn, nên văn bản vẫn chọn được và hình ảnh giữ nguyên chất lượng gốc.",
+          "q4": "Tệp có bị tải lên khi trích xuất trang không?",
+          "a4": "Không. Việc trích xuất diễn ra trong trình duyệt và PDF không rời khỏi thiết bị của bạn. Sau lần truy cập đầu tiên, công cụ còn dùng được khi không có mạng."
+        }
+      },
       "security": {
         "step1": "Chọn mở khóa, bảo vệ hoặc xóa thông tin ẩn, rồi chọn tệp PDF của bạn.",
         "step2": "Nhập mật khẩu hiện tại khi cần. Để bảo vệ tệp, hãy nhập và xác nhận mật khẩu mới.",
@@ -279,6 +327,7 @@
     "allPages": "Tất cả các trang",
     "pagesList": "Trang {{pages}}",
     "rangeHint": "Để trống để chọn tất cả các trang, hoặc nhập ví dụ 1-3, 5, 8-",
+    "pickPagesHint": "Nhấp vào các trang, hoặc nhập ví dụ 1-3, 5, 8-",
     "selectAll": "Chọn tất cả",
     "selectNone": "Bỏ chọn",
     "selectPage": "Chọn trang {{n}}",
@@ -375,6 +424,23 @@
       "insertBlank": "Chèn trang trống",
       "insertPdf": "Chèn PDF…",
       "blankPage": "trống"
+    },
+    "rotate": {
+      "title": "Xoay PDF",
+      "description": "Xoay các trang về đúng chiều.",
+      "hint": "Xoay tất cả các trang cùng lúc, hoặc nhấp chọn trang trước để chỉ xoay những trang đó."
+    },
+    "deletePages": {
+      "title": "Xóa trang PDF",
+      "description": "Bỏ những trang bạn không cần.",
+      "pages": "Các trang cần xóa",
+      "action_other": "Xóa {{count}} trang"
+    },
+    "extractPages": {
+      "title": "Trích xuất trang PDF",
+      "description": "Lưu các trang bạn chọn thành tệp PDF mới.",
+      "pages": "Các trang cần trích xuất",
+      "action_other": "Trích xuất {{count}} trang"
     },
     "toImages": {
       "title": "PDF sang ảnh",
@@ -638,10 +704,35 @@
       "improved": "Cải thiện"
     },
     "entries": {
+      "pageTools": {
+        "title": "Xoay, xóa và trích xuất trang",
+        "items": {
+          "rotate": "Xoay PDF giúp xoay một trang, nhiều trang hoặc cả tài liệu.",
+          "delete": "Xóa trang PDF bỏ những trang bạn nhấp vào hoặc nhập số.",
+          "extract": "Trích xuất trang PDF lưu các trang bạn chọn thành tệp PDF mới."
+        }
+      },
+      "guides": {
+        "title": "Hướng dẫn PDF và trang tải nhanh hơn",
+        "items": {
+          "guides": "Các hướng dẫn mới trên trang web chỉ cách dùng từng công cụ trên Windows, Mac, iPhone và Android, đồng thời so sánh Paperwork với các dịch vụ PDF khác. Hiện chỉ có tiếng Anh.",
+          "related": "Các công cụ liên quan ở cuối mỗi trang công cụ giờ có mô tả công dụng.",
+          "previews": "Liên kết đến một công cụ giờ hiển thị bản xem trước có tên công cụ đó, theo ngôn ngữ của liên kết.",
+          "speed": "Các trang tải nhanh hơn và bố cục giữ ổn định trong khi công cụ đang tải.",
+          "updates": "Nút Cập nhật ngay chờ lâu hơn khi phiên bản mới khởi động chậm, thay vì báo lỗi quá sớm."
+        }
+      },
+      "statistics": {
+        "title": "Thống kê không dùng cookie",
+        "items": {
+          "statistics": "Thống kê sử dụng không còn dùng Google Analytics hay cookie. Paperwork giờ đếm số lần các công cụ được dùng, nhưng không bao giờ nhận tệp hay tên tệp của bạn."
+        }
+      },
       "installPrompt": {
         "title": "Cài đặt ứng dụng",
         "items": {
-          "install": "Paperwork giờ đề nghị cài đặt thành ứng dụng trên điện thoại hoặc máy tính của bạn. Nếu bạn đóng đề nghị, nó sẽ không hỏi lại."
+          "install": "Paperwork giờ đề nghị cài đặt thành ứng dụng trên điện thoại hoặc máy tính của bạn. Nếu bạn đóng đề nghị, nó sẽ không hỏi lại.",
+          "timing": "Đề nghị cài đặt giờ chỉ xuất hiện sau khi bạn hoàn thành hai tác vụ."
         }
       },
       "moreLanguages": {
@@ -814,6 +905,18 @@
     "organize": {
       "title": "Sắp xếp trang PDF — Paperwork",
       "description": "Sắp xếp lại, xoay và xóa trang PDF ngay trong trình duyệt. Miễn phí, không cần đăng ký, tệp ở nguyên trên thiết bị."
+    },
+    "rotate": {
+      "title": "Xoay PDF và lưu lại — Paperwork",
+      "description": "Xoay một trang hoặc cả tệp PDF rồi lưu lại ngay trong trình duyệt. Miễn phí, không cần đăng ký, tệp ở nguyên trên thiết bị."
+    },
+    "deletePages": {
+      "title": "Xóa trang khỏi tệp PDF — Paperwork",
+      "description": "Nhấp vào các trang không cần để xóa khỏi PDF và tải về phần còn lại, ngay trong trình duyệt. Miễn phí, không cần đăng ký, không tải lên."
+    },
+    "extractPages": {
+      "title": "Trích xuất trang từ PDF — Paperwork",
+      "description": "Chọn các trang bạn cần và lưu thành tệp PDF mới ngay trong trình duyệt. Miễn phí, không cần đăng ký, tệp ở nguyên trên thiết bị."
     },
     "security": {
       "title": "Mở khóa và bảo vệ PDF — Paperwork",

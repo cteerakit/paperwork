@@ -1,14 +1,18 @@
 import { createInstance } from "i18next"
-import { renderToStaticMarkup } from "react-dom/server"
+import { renderToStaticMarkup, renderToString } from "react-dom/server"
 import { I18nextProvider } from "react-i18next"
 import { StaticRouter } from "react-router"
 import { AppFooter } from "@/components/AppFooter"
 import { AppHeader } from "@/components/AppHeader"
 import { ThemeProvider } from "@/components/theme-provider"
-import { ToolLayout } from "@/components/ToolLayout"
-import { localizedPath, type LanguageCode } from "@/i18n/languages"
+import { ToolLayout, ToolWorkspacePlaceholder } from "@/components/ToolLayout"
+import { TooltipProvider } from "@/components/ui/tooltip"
+import { findArticle } from "@/content/articles"
+import { loadArticle } from "@/content/load"
+import { DEFAULT_LANGUAGE, localizedPath, type LanguageCode } from "@/i18n/languages"
 import { MESSAGES } from "@/i18n/messages"
 import { About } from "@/pages/About"
+import { Article } from "@/pages/Article"
 import { Changelog } from "@/pages/Changelog"
 import { NotFound } from "@/pages/NotFound"
 import { Pricing } from "@/pages/Pricing"
@@ -18,6 +22,16 @@ import { TOOLS } from "@/tools/registry"
 
 /** Every language's strings, for the build's <head> tags. */
 export { MESSAGES }
+
+/** An article's text, for its structured data. */
+export { loadArticle }
+
+/** A tool's icon as an SVG file, for link preview images. */
+export function toolIcon(id: string, color: string) {
+  const Icon = TOOLS.find((tool) => tool.id === id)?.icon
+  if (!Icon) throw new Error(`Unknown tool: ${id}`)
+  return renderToStaticMarkup(<Icon size={256} color={color} />)
+}
 
 /** Renders an app path ("/merge") as it appears at its URL in `language` ("/th/merge"). */
 export async function renderPage(path: string, language: LanguageCode = "en") {
@@ -31,6 +45,8 @@ export async function renderPage(path: string, language: LanguageCode = "en") {
     interpolation: { escapeValue: false },
   })
   const tool = TOOLS.find((tool) => tool.path === path)
+  const article = language === DEFAULT_LANGUAGE ? findArticle(path) : undefined
+  if (article) await loadArticle(article)
   const content =
     path === "/" ? (
       <Home />
@@ -44,24 +60,26 @@ export async function renderPage(path: string, language: LanguageCode = "en") {
       <Privacy />
     ) : tool ? (
       <ToolLayout tool={tool.id}>
-        <p className="rounded-xl border bg-card p-8 text-center text-muted-foreground">
-          {i18n.t("seo.workspacePlaceholder")}
-        </p>
+        <ToolWorkspacePlaceholder />
       </ToolLayout>
+    ) : article ? (
+      <Article article={article} />
     ) : (
       <NotFound />
     )
 
-  return renderToStaticMarkup(
+  return renderToString(
     <I18nextProvider i18n={i18n}>
       <ThemeProvider>
-        <StaticRouter location={localizedPath(path, language)}>
-          <div className="flex min-h-svh flex-col">
-            <AppHeader />
-            <main className="flex-1">{content}</main>
-            <AppFooter />
-          </div>
-        </StaticRouter>
+        <TooltipProvider>
+          <StaticRouter location={localizedPath(path, language)}>
+            <div className="flex min-h-svh flex-col pr-(--safe-right) pl-(--safe-left)">
+              <AppHeader />
+              <main className="flex-1">{content}</main>
+              <AppFooter />
+            </div>
+          </StaticRouter>
+        </TooltipProvider>
       </ThemeProvider>
     </I18nextProvider>
   )

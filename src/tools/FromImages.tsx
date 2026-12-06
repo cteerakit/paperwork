@@ -15,7 +15,6 @@ import { Field } from "@/components/fields"
 import { FileDropzone } from "@/components/FileDropzone"
 import { ResultActions } from "@/components/ResultActions"
 import { Spinner } from "@/components/Spinner"
-import { ToolLayout } from "@/components/ToolLayout"
 import { Button } from "@/components/ui/button"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { useTask } from "@/hooks/usePdfFile"
@@ -99,11 +98,9 @@ export default function FromImages() {
       toast.success(t("common.done"))
     })
 
-  return (
-    <ToolLayout tool="fromImages">
-      {images.length === 0 && loading === 0 ? (
-        <FileDropzone multiple accept="images" onFiles={add} />
-      ) : (
+  return images.length === 0 && loading === 0 ? (
+    <FileDropzone multiple accept="images" onFiles={add} />
+  ) : (
         <div className="mx-auto grid max-w-3xl gap-3">
           <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
             <SortableContext items={images.map((i) => i.id)} strategy={verticalListSortingStrategy}>
@@ -168,8 +165,6 @@ export default function FromImages() {
           </div>
           {output && <ResultActions result={output} tool="fromImages" />}
         </div>
-      )}
-    </ToolLayout>
   )
 }
 

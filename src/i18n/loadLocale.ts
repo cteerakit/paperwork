@@ -1,11 +1,11 @@
 import type { i18n as I18n } from "i18next"
 import type { LanguageCode } from "./languages"
 
-/** English and Thai ship with the app; the rest load when first needed, to keep the first download small. */
+/** English ships with the app as the fallback; every other language loads when first needed. */
 const LAZY_LOCALES: Record<string, () => Promise<unknown>> = Object.fromEntries(
   Object.entries(import.meta.glob("./locales/*.json", { import: "default" }))
     .map(([file, load]) => [file.slice("./locales/".length, -".json".length), load] as const)
-    .filter(([code]) => code !== "en" && code !== "th")
+    .filter(([code]) => code !== "en")
 )
 
 /** Adds a language's strings to `i18n` if they aren't loaded yet. Has no side effects on import, so it is safe to prerender. */

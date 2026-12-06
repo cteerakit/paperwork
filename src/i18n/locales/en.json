@@ -157,6 +157,54 @@
           "a4": "No. Paperwork creates a new PDF for you to download, and your original file stays as it was."
         }
       },
+      "rotate": {
+        "step1": "Choose the PDF you want to rotate.",
+        "step2": "Rotate every page left or right, or click the pages you want and rotate only those.",
+        "step3": "Save and download the rotated PDF.",
+        "limitation": "Pages turn in steps of 90 degrees, so a slightly crooked scan can’t be straightened. Rotating a digitally signed PDF invalidates its signature.",
+        "faq": {
+          "q1": "How do I rotate a PDF and save it that way?",
+          "a1": "Choose your PDF, rotate the pages and save. The rotation is stored in the downloaded file, so it opens the right way up in other apps too.",
+          "q2": "Can I rotate just one page?",
+          "a2": "Yes. Use the arrows on that page, or click several pages to rotate them together. The other pages stay as they are.",
+          "q3": "Does rotating a PDF reduce its quality?",
+          "a3": "No. Only the direction of the pages changes. Text stays selectable, and bookmarks and form fields are kept.",
+          "q4": "Are my files uploaded when I rotate a PDF?",
+          "a4": "No. Rotating happens in your browser and your PDF never leaves your device. After your first visit, it also works offline."
+        }
+      },
+      "deletePages": {
+        "step1": "Choose the PDF you want to remove pages from.",
+        "step2": "Click the pages to delete, or enter their numbers, such as 1-3, 5.",
+        "step3": "Delete the pages and download the new PDF.",
+        "limitation": "At least one page must stay in the document. Fillable form fields may stop working in the new PDF.",
+        "faq": {
+          "q1": "How do I delete a page from a PDF?",
+          "a1": "Open the PDF, click the page you want to remove, then delete it. The new PDF downloads without that page.",
+          "q2": "Can I delete several pages at once?",
+          "a2": "Yes. Click each page, or enter page numbers and ranges such as 2, 5-8. Enter 10- to delete everything from page 10 to the end.",
+          "q3": "Does deleting pages change my original file?",
+          "a3": "No. Paperwork creates a new PDF without those pages, and your original file stays as it was. Keep it in case you need a page back.",
+          "q4": "Are my files uploaded when I delete pages?",
+          "a4": "No. Pages are deleted in your browser and your PDF never leaves your device. After your first visit, it also works offline."
+        }
+      },
+      "extractPages": {
+        "step1": "Choose the PDF you want to take pages from.",
+        "step2": "Click the pages to extract, or enter their numbers, such as 1-3, 5.",
+        "step3": "Extract the pages and download them as one PDF.",
+        "limitation": "The pages keep their original order. Fillable form fields may stop working in the new PDF.",
+        "faq": {
+          "q1": "How do I extract pages from a PDF?",
+          "a1": "Open the PDF, click the pages you want or enter their numbers, such as 2-4, 7, then extract them. They download as one new PDF.",
+          "q2": "Can I save each page as a separate file?",
+          "a2": "Yes, with Split PDF. Choose “Every page” there to make one file for each page.",
+          "q3": "Does extracting pages reduce their quality?",
+          "a3": "No. Pages are copied as they are, so text stays selectable and images keep their original quality.",
+          "q4": "Are my files uploaded when I extract pages?",
+          "a4": "No. Pages are extracted in your browser and your PDF never leaves your device. After your first visit, it also works offline."
+        }
+      },
       "security": {
         "step1": "Choose unlock, protect or remove hidden information, then select your PDF.",
         "step2": "Enter the current password when required. To protect a file, enter and confirm a new password.",
@@ -280,6 +328,7 @@
     "allPages": "All pages",
     "pagesList": "Pages {{pages}}",
     "rangeHint": "Leave empty for all pages, or enter e.g. 1-3, 5, 8-",
+    "pickPagesHint": "Click pages, or enter e.g. 1-3, 5, 8-",
     "selectAll": "Select all",
     "selectNone": "Select none",
     "selectPage": "Select page {{n}}",
@@ -379,6 +428,25 @@
       "insertBlank": "Insert blank page",
       "insertPdf": "Insert PDF…",
       "blankPage": "blank"
+    },
+    "rotate": {
+      "title": "Rotate PDF",
+      "description": "Turn pages the right way up.",
+      "hint": "Rotate every page at once, or click pages first to rotate only those."
+    },
+    "deletePages": {
+      "title": "Delete PDF pages",
+      "description": "Remove the pages you don’t need.",
+      "pages": "Pages to delete",
+      "action_one": "Delete {{count}} page",
+      "action_other": "Delete {{count}} pages"
+    },
+    "extractPages": {
+      "title": "Extract PDF pages",
+      "description": "Save the pages you choose as a new PDF.",
+      "pages": "Pages to extract",
+      "action_one": "Extract {{count}} page",
+      "action_other": "Extract {{count}} pages"
     },
     "toImages": {
       "title": "PDF to images",
@@ -648,10 +716,35 @@
       "improved": "Improved"
     },
     "entries": {
+      "pageTools": {
+        "title": "Rotate, delete and extract pages",
+        "items": {
+          "rotate": "Rotate PDF turns one page, several pages or the whole document.",
+          "delete": "Delete PDF pages removes the pages you click or type.",
+          "extract": "Extract PDF pages saves the pages you choose as a new PDF."
+        }
+      },
+      "guides": {
+        "title": "PDF guides and faster pages",
+        "items": {
+          "guides": "New guides on the website show how to use each tool on Windows, Mac, iPhone and Android, and compare Paperwork with other PDF services. In English for now.",
+          "related": "Related tools at the end of each tool page now show what each one does.",
+          "previews": "Links to a tool now show a preview with its name, in the language of the link.",
+          "speed": "Pages load faster, and the layout stays steady while a tool loads.",
+          "updates": "Update now allows more time when a new version is slow to start, instead of showing an error too early."
+        }
+      },
+      "statistics": {
+        "title": "Statistics without cookies",
+        "items": {
+          "statistics": "Usage statistics no longer use Google Analytics or cookies. Paperwork now counts how often its tools are used, but never receives your files or their names."
+        }
+      },
       "installPrompt": {
         "title": "Install the app",
         "items": {
-          "install": "Paperwork now offers to install itself as an app on your phone or computer. Dismiss the offer and it won’t ask again."
+          "install": "Paperwork now offers to install itself as an app on your phone or computer. Dismiss the offer and it won’t ask again.",
+          "timing": "The offer to install now waits until you’ve finished two tasks."
         }
       },
       "moreLanguages": {
@@ -824,6 +917,18 @@
     "organize": {
       "title": "Organize PDF pages — Paperwork",
       "description": "Reorder, rotate and remove PDF pages right in your browser. Free, no sign-up, and your files stay on your device."
+    },
+    "rotate": {
+      "title": "Rotate PDF pages and save — Paperwork",
+      "description": "Rotate one page or a whole PDF and save it that way, right in your browser. Free, no sign-up, and your files stay on your device."
+    },
+    "deletePages": {
+      "title": "Delete pages from a PDF — Paperwork",
+      "description": "Remove unwanted pages from a PDF right in your browser. Click the pages to delete and download the rest. Free, no sign-up, and no uploads."
+    },
+    "extractPages": {
+      "title": "Extract pages from a PDF — Paperwork",
+      "description": "Pick the pages you need and save them as a new PDF, right in your browser. Free, no sign-up, and your files stay on your device."
     },
     "security": {
       "title": "Unlock & protect PDFs — Paperwork",

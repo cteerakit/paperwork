@@ -2,12 +2,15 @@ import {
   LockKeyhole,
   Combine,
   FileImage,
+  FileOutput,
+  FileX,
   ScanLine,
   Highlighter,
   Images,
   LayoutGrid,
   ListOrdered,
   Minimize2,
+  RotateCw,
   Scissors,
   Signature,
   Stamp,
@@ -20,6 +23,9 @@ export interface ToolInfo {
     | "security"
     | "redact"
     | "organize"
+    | "rotate"
+    | "deletePages"
+    | "extractPages"
     | "merge"
     | "split"
     | "compress"
@@ -55,6 +61,24 @@ export const TOOLS: ToolInfo[] = [
     path: "/compress",
     icon: Minimize2,
     accent: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
+  },
+  {
+    id: "rotate",
+    path: "/rotate",
+    icon: RotateCw,
+    accent: "bg-blue-500/15 text-blue-600 dark:text-blue-400",
+  },
+  {
+    id: "deletePages",
+    path: "/delete-pages",
+    icon: FileX,
+    accent: "bg-pink-500/15 text-pink-600 dark:text-pink-400",
+  },
+  {
+    id: "extractPages",
+    path: "/extract-pages",
+    icon: FileOutput,
+    accent: "bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-400",
   },
   {
     id: "toImages",

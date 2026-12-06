@@ -6,7 +6,6 @@ import { FileBar } from "@/components/FileBar"
 import { FileDropzone } from "@/components/FileDropzone"
 import { ResultActions } from "@/components/ResultActions"
 import { Spinner } from "@/components/Spinner"
-import { ToolLayout } from "@/components/ToolLayout"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
@@ -63,17 +62,15 @@ export default function Compress() {
 
   const saved = result ? 1 - result.bytes.length / pdf!.bytes.length : 0
 
-  return (
-    <ToolLayout tool="compress">
-      {!pdf ? (
-        loading ? (
-          <div className="grid h-64 place-items-center">
-            <Spinner />
-          </div>
-        ) : (
-          <FileDropzone onFiles={([f]) => open(f)} />
-        )
-      ) : (
+  return !pdf ? (
+    loading ? (
+      <div className="grid h-64 place-items-center">
+        <Spinner />
+      </div>
+    ) : (
+      <FileDropzone onFiles={([f]) => open(f)} />
+    )
+  ) : (
         <div className="mx-auto grid max-w-2xl gap-5">
           <FileBar pdf={pdf} onClose={busy ? () => {} : close} />
 
@@ -167,8 +164,6 @@ export default function Compress() {
             </Button>
           )}
         </div>
-      )}
-    </ToolLayout>
   )
 }
 

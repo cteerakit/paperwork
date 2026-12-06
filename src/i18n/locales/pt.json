@@ -157,6 +157,54 @@
           "a4": "Não. O Paperwork cria um novo PDF para você baixar, e seu arquivo original continua como estava."
         }
       },
+      "rotate": {
+        "step1": "Escolha o PDF que você quer girar.",
+        "step2": "Gire todas as páginas para a esquerda ou para a direita, ou clique nas páginas que quiser e gire só essas.",
+        "step3": "Salve e baixe o PDF girado.",
+        "limitation": "As páginas giram em passos de 90 graus, então não dá para endireitar uma digitalização levemente torta. Girar um PDF assinado digitalmente invalida a assinatura.",
+        "faq": {
+          "q1": "Como giro um PDF e salvo assim?",
+          "a1": "Escolha seu PDF, gire as páginas e salve. A rotação fica gravada no arquivo baixado, então ele também abre na posição certa em outros aplicativos.",
+          "q2": "Posso girar só uma página?",
+          "a2": "Sim. Use as setas daquela página ou clique em várias páginas para girar todas juntas. As outras páginas continuam como estão.",
+          "q3": "Girar um PDF reduz a qualidade?",
+          "a3": "Não. Só a orientação das páginas muda. O texto continua selecionável, e os marcadores e campos de formulário são mantidos.",
+          "q4": "Meus arquivos são enviados quando giro um PDF?",
+          "a4": "Não. A rotação acontece no seu navegador e o PDF nunca sai do seu dispositivo. Depois da primeira visita, também funciona off-line."
+        }
+      },
+      "deletePages": {
+        "step1": "Escolha o PDF do qual você quer remover páginas.",
+        "step2": "Clique nas páginas que quer excluir ou digite os números, como 1-3, 5.",
+        "step3": "Exclua as páginas e baixe o novo PDF.",
+        "limitation": "Pelo menos uma página precisa ficar no documento. Campos de formulário preenchíveis podem deixar de funcionar no novo PDF.",
+        "faq": {
+          "q1": "Como excluo uma página de um PDF?",
+          "a1": "Abra o PDF, clique na página que quer remover e exclua. O novo PDF é baixado sem essa página.",
+          "q2": "Posso excluir várias páginas de uma vez?",
+          "a2": "Sim. Clique em cada página ou digite números e intervalos como 2, 5-8. Digite 10- para excluir tudo da página 10 até o fim.",
+          "q3": "Excluir páginas altera meu arquivo original?",
+          "a3": "Não. O Paperwork cria um novo PDF sem essas páginas, e seu arquivo original continua como estava. Guarde-o caso precise de alguma página de volta.",
+          "q4": "Meus arquivos são enviados quando excluo páginas?",
+          "a4": "Não. As páginas são excluídas no seu navegador e o PDF nunca sai do seu dispositivo. Depois da primeira visita, também funciona off-line."
+        }
+      },
+      "extractPages": {
+        "step1": "Escolha o PDF do qual você quer tirar páginas.",
+        "step2": "Clique nas páginas que quer extrair ou digite os números, como 1-3, 5.",
+        "step3": "Extraia as páginas e baixe tudo em um único PDF.",
+        "limitation": "As páginas mantêm a ordem original. Campos de formulário preenchíveis podem deixar de funcionar no novo PDF.",
+        "faq": {
+          "q1": "Como extraio páginas de um PDF?",
+          "a1": "Abra o PDF, clique nas páginas que quer ou digite os números, como 2-4, 7, e extraia. Elas são baixadas em um único PDF novo.",
+          "q2": "Posso salvar cada página em um arquivo separado?",
+          "a2": "Sim, com Dividir PDF. Escolha “Cada página” para criar um arquivo por página.",
+          "q3": "Extrair páginas reduz a qualidade?",
+          "a3": "Não. As páginas são copiadas como estão, então o texto continua selecionável e as imagens mantêm a qualidade original.",
+          "q4": "Meus arquivos são enviados quando extraio páginas?",
+          "a4": "Não. As páginas são extraídas no seu navegador e o PDF nunca sai do seu dispositivo. Depois da primeira visita, também funciona off-line."
+        }
+      },
       "security": {
         "step1": "Escolha desbloquear, proteger ou remover informações ocultas e selecione seu PDF.",
         "step2": "Digite a senha atual quando necessário. Para proteger um arquivo, digite e confirme uma nova senha.",
@@ -280,6 +328,7 @@
     "allPages": "Todas as páginas",
     "pagesList": "Páginas {{pages}}",
     "rangeHint": "Deixe vazio para todas as páginas ou digite, por exemplo, 1-3, 5, 8-",
+    "pickPagesHint": "Clique nas páginas ou digite, por exemplo, 1-3, 5, 8-",
     "selectAll": "Selecionar tudo",
     "selectNone": "Desmarcar tudo",
     "selectPage": "Selecionar página {{n}}",
@@ -379,6 +428,25 @@
       "insertBlank": "Inserir página em branco",
       "insertPdf": "Inserir PDF…",
       "blankPage": "em branco"
+    },
+    "rotate": {
+      "title": "Girar PDF",
+      "description": "Deixe as páginas na posição certa.",
+      "hint": "Gire todas as páginas de uma vez ou clique antes em algumas para girar só essas."
+    },
+    "deletePages": {
+      "title": "Excluir páginas de PDF",
+      "description": "Remova as páginas de que você não precisa.",
+      "pages": "Páginas a excluir",
+      "action_one": "Excluir {{count}} página",
+      "action_other": "Excluir {{count}} páginas"
+    },
+    "extractPages": {
+      "title": "Extrair páginas de PDF",
+      "description": "Salve as páginas escolhidas em um novo PDF.",
+      "pages": "Páginas a extrair",
+      "action_one": "Extrair {{count}} página",
+      "action_other": "Extrair {{count}} páginas"
     },
     "toImages": {
       "title": "PDF para imagens",
@@ -648,10 +716,35 @@
       "improved": "Melhorado"
     },
     "entries": {
+      "pageTools": {
+        "title": "Girar, excluir e extrair páginas",
+        "items": {
+          "rotate": "Girar PDF gira uma página, várias páginas ou o documento inteiro.",
+          "delete": "Excluir páginas de PDF remove as páginas em que você clica ou que digita.",
+          "extract": "Extrair páginas de PDF salva as páginas escolhidas em um novo PDF."
+        }
+      },
+      "guides": {
+        "title": "Guias de PDF e páginas mais rápidas",
+        "items": {
+          "guides": "Novos guias no site mostram como usar cada ferramenta no Windows, Mac, iPhone e Android e comparam o Paperwork com outros serviços de PDF. Por enquanto, em inglês.",
+          "related": "As ferramentas relacionadas no fim de cada página agora mostram o que cada uma faz.",
+          "previews": "Links para uma ferramenta agora mostram uma prévia com o nome dela, no idioma do link.",
+          "speed": "As páginas carregam mais rápido, e o layout fica estável enquanto uma ferramenta carrega.",
+          "updates": "Atualizar agora espera mais quando uma nova versão demora a iniciar, em vez de mostrar um erro cedo demais."
+        }
+      },
+      "statistics": {
+        "title": "Estatísticas sem cookies",
+        "items": {
+          "statistics": "As estatísticas de uso não usam mais o Google Analytics nem cookies. O Paperwork agora conta quantas vezes as ferramentas são usadas, mas nunca recebe seus arquivos nem os nomes deles."
+        }
+      },
       "installPrompt": {
         "title": "Instale o app",
         "items": {
-          "install": "O Paperwork agora oferece a instalação como app no seu celular ou computador. Se você fechar a oferta, ela não aparece de novo."
+          "install": "O Paperwork agora oferece a instalação como app no seu celular ou computador. Se você fechar a oferta, ela não aparece de novo.",
+          "timing": "A oferta de instalação agora espera você concluir duas tarefas."
         }
       },
       "moreLanguages": {
@@ -824,6 +917,18 @@
     "organize": {
       "title": "Organizar páginas de PDF — Paperwork",
       "description": "Reordene, gire e remova páginas de PDF direto no navegador. Grátis, sem cadastro, e seus arquivos ficam no seu dispositivo."
+    },
+    "rotate": {
+      "title": "Girar PDF e salvar — Paperwork",
+      "description": "Gire uma página ou o PDF inteiro e salve assim, direto no navegador. Grátis, sem cadastro, e seus arquivos ficam no seu dispositivo."
+    },
+    "deletePages": {
+      "title": "Excluir páginas de um PDF — Paperwork",
+      "description": "Remova páginas de um PDF direto no navegador: clique nas que quer excluir e baixe o restante. Grátis, sem cadastro e sem upload."
+    },
+    "extractPages": {
+      "title": "Extrair páginas de um PDF — Paperwork",
+      "description": "Escolha as páginas de que precisa e salve em um novo PDF, direto no navegador. Grátis, sem cadastro, e seus arquivos ficam no seu dispositivo."
     },
     "security": {
       "title": "Desbloquear e proteger PDF — Paperwork",

@@ -11,7 +11,7 @@ import { FileBar } from "@/components/FileBar"
 import { FileDropzone } from "@/components/FileDropzone"
 import { ResultActions } from "@/components/ResultActions"
 import { Spinner } from "@/components/Spinner"
-import { ToolLayout } from "@/components/ToolLayout"
+import { useToolWide } from "@/components/ToolLayout"
 import { Button } from "@/components/ui/button"
 import { usePdfFile, useTask } from "@/hooks/usePdfFile"
 import { useResult } from "@/hooks/useResult"
@@ -25,20 +25,17 @@ const TOOLS: ToolId[] = ["select", "text", "highlight", "pen", "rect", "ellipse"
 
 export default function Annotate() {
   const { pdf, loading, open, reset } = usePdfFile()
-  return (
-    <ToolLayout tool="annotate" wide={Boolean(pdf)}>
-      {!pdf ? (
-        loading ? (
-          <div className="grid h-64 place-items-center">
-            <Spinner />
-          </div>
-        ) : (
-          <FileDropzone onFiles={([f]) => open(f)} />
-        )
-      ) : (
-        <Editor key={pdf.id} pdf={pdf} onClose={reset} />
-      )}
-    </ToolLayout>
+  useToolWide(Boolean(pdf))
+  return !pdf ? (
+    loading ? (
+      <div className="grid h-64 place-items-center">
+        <Spinner />
+      </div>
+    ) : (
+      <FileDropzone onFiles={([f]) => open(f)} />
+    )
+  ) : (
+    <Editor key={pdf.id} pdf={pdf} onClose={reset} />
   )
 }
 

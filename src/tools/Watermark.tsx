@@ -16,7 +16,7 @@ import { FileDropzone } from "@/components/FileDropzone"
 import { ResultActions } from "@/components/ResultActions"
 import { PagePreview } from "@/components/PagePreview"
 import { Spinner } from "@/components/Spinner"
-import { ToolLayout } from "@/components/ToolLayout"
+import { useToolWide } from "@/components/ToolLayout"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
@@ -246,38 +246,35 @@ function WatermarkValue({
 export default function Watermark() {
   const { t } = useTranslation()
   const { pdf, loading, open, reset } = usePdfFile()
-  return (
-    <ToolLayout tool="watermark" wide={Boolean(pdf)}>
-      {!pdf ? (
-        loading ? (
-          <div className="grid h-64 place-items-center">
-            <Spinner />
-          </div>
-        ) : (
-          <FileDropzone onFiles={([f]) => open(f)} />
-        )
-      ) : (
-        <div className="grid gap-4">
-          <FileBar pdf={pdf} onClose={reset} />
-          <Tabs defaultValue="text">
-            <TabsList>
-              <TabsTrigger value="text">
-                {t("tools.watermark.textTab")}
-              </TabsTrigger>
-              <TabsTrigger value="image">
-                {t("tools.watermark.imageTab")}
-              </TabsTrigger>
-            </TabsList>
-            <TabsContent value="text" className="pt-3">
-              <TextWatermark pdf={pdf} />
-            </TabsContent>
-            <TabsContent value="image" className="pt-3">
-              <ImageWatermark key={pdf.id} pdf={pdf} />
-            </TabsContent>
-          </Tabs>
-        </div>
-      )}
-    </ToolLayout>
+  useToolWide(Boolean(pdf))
+  return !pdf ? (
+    loading ? (
+      <div className="grid h-64 place-items-center">
+        <Spinner />
+      </div>
+    ) : (
+      <FileDropzone onFiles={([f]) => open(f)} />
+    )
+  ) : (
+    <div className="grid gap-4">
+      <FileBar pdf={pdf} onClose={reset} />
+      <Tabs defaultValue="text">
+        <TabsList>
+          <TabsTrigger value="text">
+            {t("tools.watermark.textTab")}
+          </TabsTrigger>
+          <TabsTrigger value="image">
+            {t("tools.watermark.imageTab")}
+          </TabsTrigger>
+        </TabsList>
+        <TabsContent value="text" className="pt-3">
+          <TextWatermark pdf={pdf} />
+        </TabsContent>
+        <TabsContent value="image" className="pt-3">
+          <ImageWatermark key={pdf.id} pdf={pdf} />
+        </TabsContent>
+      </Tabs>
+    </div>
   )
 }
 

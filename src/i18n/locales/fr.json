@@ -157,6 +157,54 @@
           "a4": "Non. Paperwork crée un nouveau PDF à télécharger, et votre fichier d’origine reste tel quel."
         }
       },
+      "rotate": {
+        "step1": "Choisissez le PDF à faire pivoter.",
+        "step2": "Faites pivoter toutes les pages à gauche ou à droite, ou cliquez sur les pages voulues pour ne faire pivoter que celles-ci.",
+        "step3": "Enregistrez et téléchargez le PDF pivoté.",
+        "limitation": "Les pages pivotent par pas de 90 degrés : un scan légèrement de travers ne peut pas être redressé. Faire pivoter un PDF signé numériquement invalide sa signature.",
+        "faq": {
+          "q1": "Comment faire pivoter un PDF et l’enregistrer ainsi ?",
+          "a1": "Choisissez votre PDF, faites pivoter les pages et enregistrez. La rotation est conservée dans le fichier téléchargé, qui s’ouvre donc dans le bon sens dans les autres applications aussi.",
+          "q2": "Puis-je faire pivoter une seule page ?",
+          "a2": "Oui. Utilisez les flèches de cette page, ou cliquez sur plusieurs pages pour les faire pivoter ensemble. Les autres pages ne changent pas.",
+          "q3": "Faire pivoter un PDF réduit-il sa qualité ?",
+          "a3": "Non. Seule l’orientation des pages change. Le texte reste sélectionnable, et les signets et champs de formulaire sont conservés.",
+          "q4": "Mes fichiers sont-ils envoyés en ligne quand je fais pivoter un PDF ?",
+          "a4": "Non. La rotation se fait dans votre navigateur et votre PDF ne quitte jamais votre appareil. Après votre première visite, cela fonctionne aussi hors ligne."
+        }
+      },
+      "deletePages": {
+        "step1": "Choisissez le PDF dont vous voulez retirer des pages.",
+        "step2": "Cliquez sur les pages à supprimer ou saisissez leurs numéros, comme 1-3, 5.",
+        "step3": "Supprimez les pages et téléchargez le nouveau PDF.",
+        "limitation": "Le document doit garder au moins une page. Les champs de formulaire à remplir peuvent ne plus fonctionner dans le nouveau PDF.",
+        "faq": {
+          "q1": "Comment supprimer une page d’un PDF ?",
+          "a1": "Ouvrez le PDF, cliquez sur la page à retirer, puis supprimez-la. Le nouveau PDF est téléchargé sans cette page.",
+          "q2": "Puis-je supprimer plusieurs pages à la fois ?",
+          "a2": "Oui. Cliquez sur chaque page, ou saisissez des numéros et des plages comme 2, 5-8. Saisissez 10- pour tout supprimer de la page 10 à la fin.",
+          "q3": "Supprimer des pages modifie-t-il mon fichier d’origine ?",
+          "a3": "Non. Paperwork crée un nouveau PDF sans ces pages, et votre fichier d’origine reste tel quel. Conservez-le au cas où vous auriez besoin de retrouver une page.",
+          "q4": "Mes fichiers sont-ils envoyés en ligne quand je supprime des pages ?",
+          "a4": "Non. Les pages sont supprimées dans votre navigateur et votre PDF ne quitte jamais votre appareil. Après votre première visite, cela fonctionne aussi hors ligne."
+        }
+      },
+      "extractPages": {
+        "step1": "Choisissez le PDF dont vous voulez extraire des pages.",
+        "step2": "Cliquez sur les pages à extraire ou saisissez leurs numéros, comme 1-3, 5.",
+        "step3": "Extrayez les pages et téléchargez-les dans un seul PDF.",
+        "limitation": "Les pages gardent leur ordre d’origine. Les champs de formulaire à remplir peuvent ne plus fonctionner dans le nouveau PDF.",
+        "faq": {
+          "q1": "Comment extraire des pages d’un PDF ?",
+          "a1": "Ouvrez le PDF, cliquez sur les pages voulues ou saisissez leurs numéros, comme 2-4, 7, puis extrayez-les. Elles sont téléchargées dans un seul nouveau PDF.",
+          "q2": "Puis-je enregistrer chaque page dans un fichier séparé ?",
+          "a2": "Oui, avec Diviser un PDF. Choisissez-y « Chaque page » pour créer un fichier par page.",
+          "q3": "Extraire des pages réduit-il leur qualité ?",
+          "a3": "Non. Les pages sont copiées telles quelles : le texte reste sélectionnable et les images gardent leur qualité d’origine.",
+          "q4": "Mes fichiers sont-ils envoyés en ligne quand j’extrais des pages ?",
+          "a4": "Non. Les pages sont extraites dans votre navigateur et votre PDF ne quitte jamais votre appareil. Après votre première visite, cela fonctionne aussi hors ligne."
+        }
+      },
       "security": {
         "step1": "Choisissez déverrouiller, protéger ou supprimer les informations cachées, puis sélectionnez votre PDF.",
         "step2": "Saisissez le mot de passe actuel si nécessaire. Pour protéger un fichier, saisissez et confirmez un nouveau mot de passe.",
@@ -280,6 +328,7 @@
     "allPages": "Toutes les pages",
     "pagesList": "Pages {{pages}}",
     "rangeHint": "Laissez vide pour toutes les pages, ou saisissez par ex. 1-3, 5, 8-",
+    "pickPagesHint": "Cliquez sur des pages ou saisissez par ex. 1-3, 5, 8-",
     "selectAll": "Tout sélectionner",
     "selectNone": "Tout désélectionner",
     "selectPage": "Sélectionner la page {{n}}",
@@ -379,6 +428,25 @@
       "insertBlank": "Insérer une page vierge",
       "insertPdf": "Insérer un PDF…",
       "blankPage": "vierge"
+    },
+    "rotate": {
+      "title": "Faire pivoter un PDF",
+      "description": "Remettez les pages dans le bon sens.",
+      "hint": "Faites pivoter toutes les pages à la fois, ou cliquez d’abord sur des pages pour ne faire pivoter que celles-ci."
+    },
+    "deletePages": {
+      "title": "Supprimer des pages PDF",
+      "description": "Retirez les pages inutiles.",
+      "pages": "Pages à supprimer",
+      "action_one": "Supprimer {{count}} page",
+      "action_other": "Supprimer {{count}} pages"
+    },
+    "extractPages": {
+      "title": "Extraire des pages PDF",
+      "description": "Enregistrez les pages choisies dans un nouveau PDF.",
+      "pages": "Pages à extraire",
+      "action_one": "Extraire {{count}} page",
+      "action_other": "Extraire {{count}} pages"
     },
     "toImages": {
       "title": "PDF en images",
@@ -648,10 +716,35 @@
       "improved": "Amélioré"
     },
     "entries": {
+      "pageTools": {
+        "title": "Faire pivoter, supprimer et extraire des pages",
+        "items": {
+          "rotate": "Faire pivoter un PDF tourne une page, plusieurs pages ou tout le document.",
+          "delete": "Supprimer des pages PDF retire les pages sur lesquelles vous cliquez ou que vous saisissez.",
+          "extract": "Extraire des pages PDF enregistre les pages choisies dans un nouveau PDF."
+        }
+      },
+      "guides": {
+        "title": "Guides PDF et pages plus rapides",
+        "items": {
+          "guides": "De nouveaux guides sur le site expliquent comment utiliser chaque outil sur Windows, Mac, iPhone et Android, et comparent Paperwork à d’autres services PDF. En anglais pour l’instant.",
+          "related": "Les outils associés, en bas de chaque page d’outil, indiquent désormais à quoi ils servent.",
+          "previews": "Les liens vers un outil affichent désormais un aperçu avec son nom, dans la langue du lien.",
+          "speed": "Les pages se chargent plus vite et la mise en page reste stable pendant le chargement d’un outil.",
+          "updates": "La mise à jour patiente plus longtemps quand une nouvelle version est lente à démarrer, au lieu d’afficher une erreur trop tôt."
+        }
+      },
+      "statistics": {
+        "title": "Des statistiques sans cookies",
+        "items": {
+          "statistics": "Les statistiques d’utilisation se passent désormais de Google Analytics et de cookies. Paperwork compte maintenant les utilisations de ses outils, mais ne reçoit jamais vos fichiers ni leurs noms."
+        }
+      },
       "installPrompt": {
         "title": "Installer l’app",
         "items": {
-          "install": "Paperwork propose désormais de s’installer comme app sur votre téléphone ou ordinateur. Si vous fermez la proposition, elle ne réapparaîtra pas."
+          "install": "Paperwork propose désormais de s’installer comme app sur votre téléphone ou ordinateur. Si vous fermez la proposition, elle ne réapparaîtra pas.",
+          "timing": "La proposition d’installation attend désormais que vous ayez terminé deux tâches."
         }
       },
       "moreLanguages": {
@@ -824,6 +917,18 @@
     "organize": {
       "title": "Organiser les pages d’un PDF — Paperwork",
       "description": "Réordonnez, faites pivoter et supprimez les pages d’un PDF dans votre navigateur. Gratuit, sans inscription, et vos fichiers restent sur votre appareil."
+    },
+    "rotate": {
+      "title": "Faire pivoter un PDF et l’enregistrer — Paperwork",
+      "description": "Faites pivoter une page ou tout un PDF et enregistrez-le ainsi, dans votre navigateur. Gratuit, sans inscription, et vos fichiers restent sur votre appareil."
+    },
+    "deletePages": {
+      "title": "Supprimer des pages d’un PDF — Paperwork",
+      "description": "Retirez des pages d’un PDF dans votre navigateur : cliquez sur les pages à supprimer et téléchargez le reste. Gratuit, sans inscription et sans envoi."
+    },
+    "extractPages": {
+      "title": "Extraire des pages d’un PDF — Paperwork",
+      "description": "Choisissez les pages utiles et enregistrez-les dans un nouveau PDF, dans votre navigateur. Gratuit, sans inscription, et vos fichiers restent sur votre appareil."
     },
     "security": {
       "title": "Déverrouiller et protéger un PDF — Paperwork",

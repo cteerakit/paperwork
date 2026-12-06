@@ -10,7 +10,6 @@ export function PwaUpdate() {
   const [failed, setFailed] = useState(false)
   const {
     needRefresh: [needRefresh, setNeedRefresh],
-    updateServiceWorker,
   } = useRegisterSW({
     onRegisteredSW(_url, registered) {
       setRegistration(registered)
@@ -51,25 +50,49 @@ export function PwaUpdate() {
       }
       // The plugin only reloads when this page was already controlled at load time. A first visit
       // or a hard refresh leaves it uncontrolled, so reload ourselves once the new worker is live.
-      let reloading = false
+      let finished = false
+      let timer = 0
+      const cleanup = () => {
+        window.clearTimeout(timer)
+        waiting.removeEventListener("statechange", onStateChange)
+        navigator.serviceWorker.removeEventListener("controllerchange", reload)
+      }
       const reload = () => {
-        if (reloading) return
-        reloading = true
+        if (finished) return
+        finished = true
+        cleanup()
         window.location.reload()
       }
-      waiting.addEventListener("statechange", () => {
+      const onStateChange = () => {
         if (waiting.state === "activated" || waiting.state === "redundant") {
           reload()
         }
-      })
+      }
+      waiting.addEventListener("statechange", onStateChange)
       navigator.serviceWorker.addEventListener("controllerchange", reload, {
         once: true,
       })
-      await updateServiceWorker(true)
-      window.setTimeout(() => {
-        if (reloading) return
+      if (waiting.state === "activated" || waiting.state === "redundant") {
+        reload()
+        return
+      }
+      waiting.postMessage({ type: "SKIP_WAITING" })
+      // Give the worker 10s to begin activating; if it is already activating (cleaning up old
+      // caches), allow more time before reporting an error.
+      const fail = () => {
+        if (finished) return
+        finished = true
+        cleanup()
         setFailed(true)
         setUpdating(false)
+      }
+      timer = window.setTimeout(() => {
+        if (finished) return
+        if (waiting.state === "activating") {
+          timer = window.setTimeout(fail, 20_000)
+          return
+        }
+        fail()
       }, 10_000)
     } catch {
       setFailed(true)

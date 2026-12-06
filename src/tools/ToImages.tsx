@@ -6,7 +6,6 @@ import { Field, RangeField, SliderField, usePageRange } from "@/components/field
 import { FileBar } from "@/components/FileBar"
 import { FileDropzone } from "@/components/FileDropzone"
 import { Spinner } from "@/components/Spinner"
-import { ToolLayout } from "@/components/ToolLayout"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
@@ -31,20 +30,16 @@ const MEMORY_WARNING_PIXELS = 400_000_000
 
 export default function ToImages() {
   const { pdf, loading, open, reset } = usePdfFile()
-  return (
-    <ToolLayout tool="toImages">
-      {!pdf ? (
-        loading ? (
-          <div className="grid h-64 place-items-center">
-            <Spinner />
-          </div>
-        ) : (
-          <FileDropzone onFiles={([f]) => open(f)} />
-        )
-      ) : (
-        <Settings key={pdf.id} pdf={pdf} onClose={reset} />
-      )}
-    </ToolLayout>
+  return !pdf ? (
+    loading ? (
+      <div className="grid h-64 place-items-center">
+        <Spinner />
+      </div>
+    ) : (
+      <FileDropzone onFiles={([f]) => open(f)} />
+    )
+  ) : (
+    <Settings key={pdf.id} pdf={pdf} onClose={reset} />
   )
 }
 

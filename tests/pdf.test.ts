@@ -5,7 +5,7 @@ import { applyAnnotations } from "@/lib/pdf/annotate"
 import { compressPdf, type JpegRecoder } from "@/lib/pdf/compress"
 import { loadPdf, PdfError } from "@/lib/pdf/load"
 import { addPageNumbers } from "@/lib/pdf/pageNumbers"
-import { buildFromPages, mergePdfs, splitPdf } from "@/lib/pdf/pages"
+import { buildFromPages, keepPages, mergePdfs, rotatePages, splitPdf } from "@/lib/pdf/pages"
 import { writeOutline } from "@/lib/pdf/outline"
 import { addTextWatermark } from "@/lib/pdf/watermark"
 import { makeImagePdf, makePdf, pdfOutline, pdfText } from "./helpers"
@@ -65,6 +65,72 @@ describe("page operations", () => {
     expect(doc.getPage(2).getRotation().angle).toBe(90)
     // Repeated pages are distinct page objects, so each can be rotated or removed on its own.
     expect(new Set(doc.getPages().map((page) => page.ref.tag)).size).toBe(6)
+  })
+
+  it("rotates pages in place, keeping bookmarks and form fields", async () => {
+    const source = await PDFDocument.load(await makePdf(3, { rotate: { 1: 90 } }))
+    source.getForm().createTextField("name").addToPage(source.getPage(0))
+    writeOutline(source, [
+      { title: "Two", dest: source.context.obj([source.getPage(1).ref, "Fit"]), children: [] },
+    ])
+    const out = await rotatePages(await source.save(), [-90, 270, 360])
+    const doc = await PDFDocument.load(out)
+    expect(doc.getPages().map((p) => p.getRotation().angle)).toEqual([270, 0, 0])
+    expect(doc.getForm().getFields().map((f) => f.getName())).toEqual(["name"])
+    expect(await pdfOutline(out)).toEqual([{ title: "Two", page: 1, items: [] }])
+    expect(await pdfText(out)).toEqual(["Page 1", "Page 2", "Page 3"])
+  })
+
+  it("keeps only the chosen pages and their bookmarks", async () => {
+    const source = await PDFDocument.load(await makePdf(4))
+    source.setTitle("Report")
+    writeOutline(
+      source,
+      source.getPages().map((page, i) => ({
+        title: `Bookmark ${i + 1}`,
+        dest: source.context.obj([page.ref, "Fit"]),
+        children: [],
+      }))
+    )
+    const out = await keepPages(await source.save(), [0, 3])
+    expect(await pdfText(out)).toEqual(["Page 1", "Page 4"])
+    expect(await pdfOutline(out)).toEqual([
+      { title: "Bookmark 1", page: 0, items: [] },
+      { title: "Bookmark 4", page: 1, items: [] },
+    ])
+    expect((await PDFDocument.load(out)).getTitle()).toBe("Report")
+  })
+
+  it("leaves nothing of a removed page behind a link to it", async () => {
+    const source = await PDFDocument.load(await makePdf(2))
+    const { context } = source
+    const secret = source.getPage(1)
+    secret.node.set(PDFName.of("Contents"), context.register(context.stream("SECRET CONTENT")))
+    const note = context.register(
+      context.obj({ Type: "Annot", Subtype: "Text", Rect: [0, 0, 9, 9], Contents: PDFHexString.fromText("SECRET NOTE") })
+    )
+    secret.node.set(PDFName.of("Annots"), context.obj([note]))
+    const link = { Type: "Annot", Subtype: "Link", Rect: [0, 0, 9, 9], Dest: [secret.ref, "Fit"], Popup: note }
+    source.getPage(0).node.set(PDFName.of("Annots"), context.obj([context.register(context.obj(link))]))
+
+    const contents = async (bytes: Uint8Array) =>
+      (await PDFDocument.load(bytes)).context
+        .enumerateIndirectObjects()
+        .map(([, object]) => {
+          const raw = Buffer.alloc(object.sizeInBytes())
+          object.copyBytesInto(raw, 0)
+          return raw.toString("latin1")
+        })
+        .join("\n")
+    const noteHex = PDFHexString.fromText("SECRET NOTE").asString()
+    const before = await contents(await source.save())
+    expect(before).toContain("SECRET CONTENT")
+    expect(before).toContain(noteHex)
+    const out = await keepPages(await source.save(), [0])
+    const after = await contents(out)
+    expect(after).not.toContain("SECRET CONTENT")
+    expect(after).not.toContain(noteHex)
+    expect(await pdfText(out)).toEqual(["Page 1"])
   })
 
   it("keeps bookmarks when merging, including named destinations and page selections", async () => {

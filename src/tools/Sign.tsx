@@ -11,7 +11,7 @@ import { FileBar } from "@/components/FileBar"
 import { FileDropzone } from "@/components/FileDropzone"
 import { ResultActions } from "@/components/ResultActions"
 import { Spinner } from "@/components/Spinner"
-import { ToolLayout } from "@/components/ToolLayout"
+import { useToolWide } from "@/components/ToolLayout"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -30,20 +30,17 @@ const INK = ["#111827", "#1d4ed8", "#0f766e"]
 
 export default function Sign() {
   const { pdf, loading, open, reset } = usePdfFile()
-  return (
-    <ToolLayout tool="sign" wide={Boolean(pdf)}>
-      {!pdf ? (
-        loading ? (
-          <div className="grid h-64 place-items-center">
-            <Spinner />
-          </div>
-        ) : (
-          <FileDropzone onFiles={([f]) => open(f)} />
-        )
-      ) : (
-        <Editor key={pdf.id} pdf={pdf} onClose={reset} />
-      )}
-    </ToolLayout>
+  useToolWide(Boolean(pdf))
+  return !pdf ? (
+    loading ? (
+      <div className="grid h-64 place-items-center">
+        <Spinner />
+      </div>
+    ) : (
+      <FileDropzone onFiles={([f]) => open(f)} />
+    )
+  ) : (
+    <Editor key={pdf.id} pdf={pdf} onClose={reset} />
   )
 }
 

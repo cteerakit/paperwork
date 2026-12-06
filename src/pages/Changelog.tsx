@@ -1,6 +1,11 @@
 import { useTranslation } from "react-i18next"
-import { CHANGELOG } from "@/lib/changelog"
+import { CHANGELOG, groupChangelogByDate } from "@/lib/changelog"
 import { cn } from "@/lib/utils"
+
+const CHANGELOG_DAYS = groupChangelogByDate(CHANGELOG)
+
+/** Passes the list's tag and text columns down, so text lines up across every release. */
+const COLUMNS = "col-span-full grid grid-cols-subgrid"
 
 export function Changelog() {
   const { t, i18n } = useTranslation()
@@ -23,44 +28,51 @@ export function Changelog() {
         </p>
       </header>
 
-      <ol className="mt-12 space-y-10">
-        {CHANGELOG.map((entry) => (
-          <li key={entry.id}>
+      <ol className="mt-12 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-10">
+        {CHANGELOG_DAYS.map((day) => (
+          <li key={day.date} className={COLUMNS}>
             <section
-              aria-labelledby={`release-${entry.id}`}
-              className="rounded-2xl border bg-card p-6 shadow-sm sm:p-8"
+              aria-labelledby={`release-${day.date}`}
+              className={cn(COLUMNS, "rounded-2xl border bg-card p-6 shadow-sm sm:p-8")}
             >
               <time
-                dateTime={entry.date}
-                className="text-sm font-medium text-muted-foreground"
+                id={`release-${day.date}`}
+                dateTime={day.date}
+                className="col-span-full text-sm font-medium text-muted-foreground"
               >
-                {formatDate.format(new Date(entry.date))}
+                {formatDate.format(new Date(day.date))}
               </time>
-              <h2
-                id={`release-${entry.id}`}
-                className="mt-1 text-xl font-semibold tracking-tight"
-              >
-                {t(`changelog.entries.${entry.id}.title`)}
-              </h2>
-              <ul className="mt-5 space-y-3 text-sm leading-6">
-                {entry.items.map(({ key, type }) => (
-                  <li key={key} className="flex items-start gap-3">
-                    <span
-                      className={cn(
-                        "mt-0.5 shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium",
-                        type === "new"
-                          ? "bg-primary/10 text-primary"
-                          : "bg-muted text-muted-foreground"
-                      )}
+              <div className={cn(COLUMNS, "mt-1 divide-y divide-border")}>
+                {day.entries.map((entry) => (
+                  <div key={entry.id} className={cn(COLUMNS, "py-6 first:pt-0 last:pb-0")}>
+                    <h2
+                      id={`release-${entry.id}`}
+                      className="col-span-full text-xl font-semibold tracking-tight"
                     >
-                      {t(`changelog.types.${type}`)}
-                    </span>
-                    <span>
-                      {t(`changelog.entries.${entry.id}.items.${key}`)}
-                    </span>
-                  </li>
+                      {t(`changelog.entries.${entry.id}.title`)}
+                    </h2>
+                    <ul className={cn(COLUMNS, "mt-5 gap-y-3 text-sm leading-6")}>
+                      {entry.items.map(({ key, type }) => (
+                        <li key={key} className={cn(COLUMNS, "items-start")}>
+                          <span
+                            className={cn(
+                              "mt-0.5 justify-self-start rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap",
+                              type === "new"
+                                ? "bg-primary/10 text-primary"
+                                : "bg-muted text-muted-foreground"
+                            )}
+                          >
+                            {t(`changelog.types.${type}`)}
+                          </span>
+                          <span>
+                            {t(`changelog.entries.${entry.id}.items.${key}`)}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </section>
           </li>
         ))}

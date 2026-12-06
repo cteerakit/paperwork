@@ -15,7 +15,6 @@ import { FileDropzone } from "@/components/FileDropzone"
 import { ResultActions } from "@/components/ResultActions"
 import { PageThumbnail } from "@/components/PageThumbnail"
 import { Spinner } from "@/components/Spinner"
-import { ToolLayout } from "@/components/ToolLayout"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { useTask } from "@/hooks/usePdfFile"
@@ -96,11 +95,9 @@ export default function Merge() {
 
   const totalPages = selections.reduce((sum, s) => sum + s.pages.length, 0)
 
-  return (
-    <ToolLayout tool="merge">
-      {files.length === 0 && loading === 0 ? (
-        <FileDropzone multiple onFiles={add} />
-      ) : (
+  return files.length === 0 && loading === 0 ? (
+    <FileDropzone multiple onFiles={add} />
+  ) : (
         <div className="mx-auto grid max-w-3xl gap-3">
           <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
             <SortableContext items={files.map((f) => f.id)} strategy={verticalListSortingStrategy}>
@@ -136,8 +133,6 @@ export default function Merge() {
           {files.length === 1 && <p className="text-right text-xs text-muted-foreground">{t("tools.merge.needTwo")}</p>}
           {output && <ResultActions result={output} tool="merge" />}
         </div>
-      )}
-    </ToolLayout>
   )
 }
 

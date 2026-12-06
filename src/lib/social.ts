@@ -5,6 +5,12 @@ import {
   localizedPath,
   type LanguageCode,
 } from "../i18n/languages.ts"
+import {
+  ARTICLES,
+  HUB_PATH,
+  type ArticleBody,
+  type ArticleInfo,
+} from "../content/articles.ts"
 import { isGuideTool, toolGuide, type Translate } from "./toolGuide.ts"
 
 export const SITE_URL = "https://paperwork.tools"
@@ -19,7 +25,17 @@ function page(path: string, key: MetaKey) {
   return { path, key, ...en.meta[key] }
 }
 
-export type PublicPage = ReturnType<typeof page>
+/** A page that exists in every language. */
+export type TranslatedPage = ReturnType<typeof page>
+
+/** An English-only page from src/content. */
+export interface ArticlePage extends PageText {
+  path: string
+  key?: undefined
+  article: ArticleInfo
+}
+
+export type PublicPage = TranslatedPage | ArticlePage
 
 /** A page's title and description in one language. */
 export interface PageText {
@@ -27,7 +43,8 @@ export interface PageText {
   description: string
 }
 
-export const SOCIAL_PAGES: PublicPage[] = [
+/** The pages that exist in every language. */
+export const SOCIAL_PAGES: TranslatedPage[] = [
   page("/", "home"),
   page("/pricing", "pricing"),
   page("/about", "about"),
@@ -39,6 +56,9 @@ export const SOCIAL_PAGES: PublicPage[] = [
   page("/sign", "sign"),
   page("/annotate", "annotate"),
   page("/organize", "organize"),
+  page("/rotate", "rotate"),
+  page("/delete-pages", "deletePages"),
+  page("/extract-pages", "extractPages"),
   page("/unlock-protect", "security"),
   page("/redact", "redact"),
   page("/watermark", "watermark"),
@@ -46,6 +66,20 @@ export const SOCIAL_PAGES: PublicPage[] = [
   page("/pdf-to-images", "toImages"),
   page("/images-to-pdf", "fromImages"),
 ]
+
+/** The pages that exist only in English. */
+export const ARTICLE_PAGES: ArticlePage[] = ARTICLES.map((article) => ({
+  path: article.path,
+  title: article.title,
+  description: article.description,
+  article,
+}))
+
+/** The languages a page is published in. */
+export const pageLanguages = (page: PublicPage) =>
+  LANGUAGES.filter(
+    ({ code }) => !("article" in page) || code === DEFAULT_LANGUAGE
+  )
 
 export const NOT_FOUND_PAGE = page("/404", "notFound")
 
@@ -61,7 +95,7 @@ export function pageText(
   page: PublicPage,
   messages?: { meta?: Partial<Record<MetaKey, Partial<PageText>>> }
 ): PageText {
-  const own = messages?.meta?.[page.key]
+  const own = page.key && messages?.meta?.[page.key]
   return {
     title: own?.title || page.title,
     description: own?.description || page.description,
@@ -79,7 +113,7 @@ export function pageLinks(
   if (!isIndexable(page)) return []
   return [
     { rel: "canonical", href: pageUrl(page, language) },
-    ...LANGUAGES.map(({ code, hreflang }) => ({
+    ...pageLanguages(page).map(({ code, hreflang }) => ({
       rel: "alternate",
       hreflang,
       href: pageUrl(page, code),
@@ -122,6 +156,99 @@ const APPLICATION = {
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
 }
 
+/** The nodes every page has: the site and the app. */
+const siteNodes = (t: Translate) => [
+  {
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: "Paperwork",
+    alternateName: ["paperwork.tools", "Paperwork PDF tools"],
+    url: `${SITE_URL}/`,
+  },
+  {
+    "@type": "WebApplication",
+    "@id": `${SITE_URL}/#application`,
+    name: "Paperwork",
+    url: `${SITE_URL}/`,
+    description: t("meta.home.description"),
+    ...APPLICATION,
+  },
+]
+
+const breadcrumbs = (url: string, items: { name: string; item: string }[]) => ({
+  "@type": "BreadcrumbList",
+  "@id": `${url}#breadcrumb`,
+  itemListElement: items.map((item, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    ...item,
+  })),
+})
+
+const questions = (faq: { question: string; answer: string }[]) =>
+  faq.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  }))
+
+const howToSteps = (steps: string[]) =>
+  steps.map((text, index) => ({
+    "@type": "HowToStep",
+    position: index + 1,
+    text,
+  }))
+
+/** An article's schema.org graph: its questions, and its steps when it has them. */
+export function articleStructuredData(
+  { article, path, title, description }: ArticlePage,
+  body: ArticleBody,
+  t: Translate
+) {
+  const url = `${SITE_URL}${path}`
+  const inLanguage = DEFAULT_LANGUAGE
+  const pageType = article.kind === "hub" ? "CollectionPage" : "WebPage"
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      ...siteNodes(t),
+      {
+        "@type": body.faq.length ? [pageType, "FAQPage"] : pageType,
+        "@id": `${url}#webpage`,
+        url,
+        name: title,
+        description,
+        inLanguage,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        ...(body.comparison && { dateModified: body.comparison.checked }),
+        ...(body.faq.length > 0 && { mainEntity: questions(body.faq) }),
+      },
+      breadcrumbs(url, [
+        { name: "Paperwork", item: `${SITE_URL}/` },
+        // Landing pages sit next to the tools; guides and comparisons sit under the guides page.
+        ...(article.kind === "guide" || article.kind === "comparison"
+          ? [{ name: "Guides", item: `${SITE_URL}${HUB_PATH}` }]
+          : []),
+        { name: article.name, item: url },
+      ]),
+      ...(body.steps
+        ? [
+            {
+              "@type": "HowTo",
+              "@id": `${url}#howto`,
+              name: body.steps.title,
+              description,
+              inLanguage,
+              mainEntityOfPage: { "@id": `${url}#webpage` },
+              step: howToSteps(body.steps.items),
+            },
+          ]
+        : []),
+    ],
+  }
+}
+
 /**
  * The page's schema.org graph, in the page's language. WebSite gives Google the site name shown
  * above search results and WebApplication describes the app. A tool page adds the tool itself, its
@@ -129,7 +256,7 @@ const APPLICATION = {
  * can quote it.
  */
 export function structuredData(
-  page: PublicPage,
+  page: TranslatedPage,
   language: LanguageCode,
   t: Translate
 ) {
@@ -156,43 +283,21 @@ export function structuredData(
     ...(page.path !== "/" && { breadcrumb: { "@id": `${url}#breadcrumb` } }),
     ...(guide && {
       about: { "@id": `${url}#application` },
-      mainEntity: guide.faq.map(({ question, answer }) => ({
-        "@type": "Question",
-        name: question,
-        acceptedAnswer: { "@type": "Answer", text: answer },
-      })),
+      mainEntity: questions(guide.faq),
     }),
   }
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": `${SITE_URL}/#website`,
-        name: "Paperwork",
-        alternateName: ["paperwork.tools", "Paperwork PDF tools"],
-        url: `${SITE_URL}/`,
-      },
-      {
-        "@type": "WebApplication",
-        "@id": `${SITE_URL}/#application`,
-        name: "Paperwork",
-        url: `${SITE_URL}/`,
-        description: t("meta.home.description"),
-        ...APPLICATION,
-      },
+      ...siteNodes(t),
       webPage,
       ...(page.path === "/"
         ? []
         : [
-            {
-              "@type": "BreadcrumbList",
-              "@id": `${url}#breadcrumb`,
-              itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Paperwork", item: home },
-                { "@type": "ListItem", position: 2, name, item: url },
-              ],
-            },
+            breadcrumbs(url, [
+              { name: "Paperwork", item: home },
+              { name, item: url },
+            ]),
           ]),
       ...(guide
         ? [
@@ -210,12 +315,10 @@ export function structuredData(
               "@type": "HowTo",
               "@id": `${url}#howto`,
               name,
+              description: t(`meta.${page.key}.description`),
               inLanguage,
-              step: guide.steps.map((text, index) => ({
-                "@type": "HowToStep",
-                position: index + 1,
-                text,
-              })),
+              mainEntityOfPage: { "@id": `${url}#webpage` },
+              step: howToSteps(guide.steps),
             },
           ]
         : []),
@@ -223,19 +326,50 @@ export function structuredData(
   }
 }
 
-/** The structured data as the text of a <script type="application/ld+json"> tag. */
-export const structuredDataJson = (
+/**
+ * The structured data as the text of a <script type="application/ld+json"> tag. An article's text
+ * isn't part of the app's strings, so it's passed in.
+ */
+export function structuredDataJson(
   page: PublicPage,
   language: LanguageCode,
-  t: Translate
-) => JSON.stringify(structuredData(page, language, t)).replaceAll("<", "\\u003c")
+  t: Translate,
+  body?: ArticleBody
+) {
+  let data: object
+  if (!("article" in page)) data = structuredData(page, language, t)
+  else if (body) data = articleStructuredData(page, body, t)
+  else throw new Error(`Missing article text: ${page.path}`)
+  return JSON.stringify(data).replaceAll("<", "\\u003c")
+}
 
-export function socialPage(pathname: string) {
-  return (
-    [...SOCIAL_PAGES, OPEN_PAGE].find(
-      (page) => page.path === (pathname.replace(/\/+$/, "") || "/")
-    ) ?? NOT_FOUND_PAGE
-  )
+/** The page at an app path. Articles exist only in English; in other languages they're not found. */
+export function socialPage(
+  pathname: string,
+  language: LanguageCode = DEFAULT_LANGUAGE
+): PublicPage {
+  const path = pathname.replace(/\/+$/, "") || "/"
+  const pages: PublicPage[] = [...SOCIAL_PAGES, OPEN_PAGE]
+  if (language === DEFAULT_LANGUAGE) pages.push(...ARTICLE_PAGES)
+  return pages.find((page) => page.path === path) ?? NOT_FOUND_PAGE
+}
+
+/** Whether the build draws a link preview image for the page. Other pages share public/og.png. */
+export const hasOwnImage = (page: PublicPage) =>
+  "article" in page || isGuideTool(page.key)
+
+/** The page's link preview image: one for each tool in each language, and one for each article. */
+export function socialImage(
+  page: PublicPage,
+  language: LanguageCode,
+  text: PageText = page
+) {
+  return hasOwnImage(page)
+    ? {
+        url: `${SITE_URL}/og${localizedPath(page.path, language)}.png`,
+        alt: text.title,
+      }
+    : { url: SOCIAL_IMAGE, alt: SOCIAL_IMAGE_ALT }
 }
 
 export function socialTags(
@@ -246,6 +380,7 @@ export function socialTags(
   { name: string; content: string } | { property: string; content: string }
 )[] {
   const url = pageUrl(page, language)
+  const image = socialImage(page, language, text)
   const locale =
     LANGUAGES.find(({ code }) => code === language)?.locale ?? "en_US"
   return [
@@ -260,15 +395,15 @@ export function socialTags(
     { property: "og:title", content: text.title },
     { property: "og:description", content: text.description },
     { property: "og:url", content: url },
-    { property: "og:image", content: SOCIAL_IMAGE },
+    { property: "og:image", content: image.url },
     { property: "og:image:type", content: "image/png" },
     { property: "og:image:width", content: "1200" },
     { property: "og:image:height", content: "630" },
-    { property: "og:image:alt", content: SOCIAL_IMAGE_ALT },
+    { property: "og:image:alt", content: image.alt },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: text.title },
     { name: "twitter:description", content: text.description },
-    { name: "twitter:image", content: SOCIAL_IMAGE },
-    { name: "twitter:image:alt", content: SOCIAL_IMAGE_ALT },
+    { name: "twitter:image", content: image.url },
+    { name: "twitter:image:alt", content: image.alt },
   ]
 }
