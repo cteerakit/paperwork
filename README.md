@@ -21,6 +21,10 @@ pnpm test
 pnpm build
 ```
 
+## iOS and Android apps
+
+The same app ships to the App Store and Google Play with Capacitor. See [docs/mobile.md](docs/mobile.md).
+
 ## Install and offline use
 
 On HTTPS (or localhost), use the browser's Install app action. On iOS, use

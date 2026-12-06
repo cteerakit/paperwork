@@ -19,7 +19,7 @@ export function Home() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
       <div className="mx-auto max-w-2xl text-center">
-        <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{t("home.title")}</h1>
+        <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{t(__NATIVE_APP__ ? "home.titleApp" : "home.title")}</h1>
         <p className="mt-3 text-muted-foreground text-pretty">{t("home.subtitle")}</p>
         <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-sm text-emerald-700 dark:text-emerald-400">
           <ShieldCheck className="size-4" />

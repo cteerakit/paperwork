@@ -5,5 +5,5 @@
     "types": ["node", "vite/client"],
     "resolveJsonModule": true
   },
-  "include": ["tests", "scripts"]
+  "include": ["tests", "scripts", "src/native-app.d.ts"]
 }

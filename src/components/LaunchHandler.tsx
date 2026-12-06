@@ -1,4 +1,4 @@
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
 import { useNavigate } from "@/lib/routing"
 import { setHandoff, type HandoffFile } from "@/lib/handoff"
 
@@ -19,7 +19,30 @@ declare global {
  */
 export function LaunchHandler() {
   const navigate = useNavigate()
+  // navigate changes with every route; the native listener should be set up once.
+  const navigateRef = useRef(navigate)
   useEffect(() => {
+    navigateRef.current = navigate
+  }, [navigate])
+  useEffect(() => {
+    // The iOS and Android apps receive files from the system's "Open with" and share sheet instead.
+    if (!__NATIVE_APP__) return
+    let stop: (() => void) | undefined
+    let cancelled = false
+    void import("@/lib/platform/nativeFiles").then(({ listenForIncomingFiles }) => {
+      if (cancelled) return
+      stop = listenForIncomingFiles((received) => {
+        setHandoff(received)
+        void navigateRef.current("/open")
+      })
+    })
+    return () => {
+      cancelled = true
+      stop?.()
+    }
+  }, [])
+  useEffect(() => {
+    if (__NATIVE_APP__) return
     window.launchQueue?.setConsumer(async ({ files }) => {
       const received: HandoffFile[] = []
       for (const handle of files) {

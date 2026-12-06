@@ -42,7 +42,7 @@ export function App() {
   }, [i18n, language])
 
   return (
-    <div className="flex min-h-svh flex-col">
+    <div className="flex min-h-svh flex-col pr-(--safe-right) pl-(--safe-left)">
       <PageMetadata />
       <LaunchHandler />
       <PwaUpdate />

@@ -41,3 +41,6 @@ createRoot(document.getElementById("root")!).render(
     </ThemeProvider>
   </StrictMode>
 )
+
+// The iOS and Android apps: hide the splash screen and match the system bars to the theme.
+if (__NATIVE_APP__) void import("@/lib/platform/nativeShell").then(({ startNativeShell }) => startNativeShell())

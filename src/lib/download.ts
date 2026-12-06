@@ -1,6 +1,15 @@
 import { zipSync } from "fflate"
+import { toast } from "sonner"
+import i18n from "i18next"
 
 export function downloadBlob(blob: Blob, filename: string) {
+  // The apps have no downloads folder: results go to the system save screen or share sheet (src/lib/platform/nativeFiles.ts).
+  if (__NATIVE_APP__) {
+    void import("@/lib/platform/nativeFiles")
+      .then(({ saveFile }) => saveFile(blob, filename))
+      .catch(() => toast.error(i18n.t("errors.generic")))
+    return
+  }
   const url = URL.createObjectURL(blob)
   const a = document.createElement("a")
   a.href = url
@@ -13,13 +22,24 @@ export function downloadBlob(blob: Blob, filename: string) {
 }
 
 export function downloadPdf(bytes: Uint8Array, filename: string) {
-  downloadBlob(new Blob([bytes as BlobPart], { type: "application/pdf" }), filename)
+  downloadBlob(
+    new Blob([bytes as BlobPart], { type: "application/pdf" }),
+    filename
+  )
 }
 
-export function downloadZip(files: { name: string; bytes: Uint8Array }[], filename: string) {
+export function downloadZip(
+  files: { name: string; bytes: Uint8Array }[],
+  filename: string
+) {
   // PDFs are already compressed, so store them in the zip as-is (level 0) for speed.
-  const zipped = zipSync(Object.fromEntries(files.map((f) => [f.name, [f.bytes, { level: 0 }]])))
-  downloadBlob(new Blob([zipped as BlobPart], { type: "application/zip" }), filename)
+  const zipped = zipSync(
+    Object.fromEntries(files.map((f) => [f.name, [f.bytes, { level: 0 }]]))
+  )
+  downloadBlob(
+    new Blob([zipped as BlobPart], { type: "application/zip" }),
+    filename
+  )
 }
 
 /** "report.pdf" + "rotated" → "report-rotated.pdf" */

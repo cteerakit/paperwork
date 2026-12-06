@@ -91,6 +91,8 @@ export function socialMetadata(): Plugin {
           configFile: false,
           root: resolve(import.meta.dirname, ".."),
           resolve: { alias: { "@": resolve(import.meta.dirname, "../src") } },
+          // Prerendered pages are the website, never the native app (see vite.config.ts).
+          define: { __NATIVE_APP__: "false" },
           esbuild: { jsx: "automatic" },
           server: { middlewareMode: true, watch: null },
           appType: "custom",

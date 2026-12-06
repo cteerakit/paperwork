@@ -15,7 +15,7 @@ import { FeedbackButton } from "@/components/FeedbackButton"
 export function AppHeader() {
   const { t } = useTranslation()
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b bg-background/85 pt-(--safe-top) backdrop-blur">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4">
         <Link
           to="/"
