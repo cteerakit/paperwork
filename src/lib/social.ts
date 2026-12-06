@@ -5,6 +5,7 @@ import {
   localizedPath,
   type LanguageCode,
 } from "../i18n/languages.ts"
+import { isGuideTool, toolGuide, type Translate } from "./toolGuide.ts"
 
 export const SITE_URL = "https://paperwork.tools"
 export const SOCIAL_IMAGE = `${SITE_URL}/og.png`
@@ -91,34 +92,143 @@ export function pageLinks(
   ]
 }
 
-/** WebSite gives Google the site name shown above search results; WebApplication describes the app. */
-export const STRUCTURED_DATA = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": `${SITE_URL}/#website`,
-      name: "Paperwork",
-      alternateName: ["paperwork.tools", "Paperwork PDF tools"],
-      url: `${SITE_URL}/`,
-    },
-    {
-      "@type": "WebApplication",
-      "@id": `${SITE_URL}/#application`,
-      name: "Paperwork",
-      url: `${SITE_URL}/`,
-      description: SOCIAL_PAGES[0].description,
-      applicationCategory: "UtilitiesApplication",
-      operatingSystem: "Any",
-      browserRequirements: "Requires JavaScript and a modern web browser.",
-      isAccessibleForFree: true,
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    },
-  ],
+/** Finds a string in a language's strings, falling back to English. Fails when English lacks it too. */
+export function translator(messages: object): Translate {
+  const find = (tree: unknown, key: string) =>
+    key
+      .split(".")
+      .reduce<unknown>(
+        (node, part) =>
+          node && typeof node === "object"
+            ? (node as Record<string, unknown>)[part]
+            : undefined,
+        tree
+      )
+  return (key) => {
+    for (const tree of [messages, en]) {
+      const text = find(tree, key)
+      if (typeof text === "string" && text) return text
+    }
+    throw new Error(`Missing string: ${key}`)
+  }
 }
 
-export const applicationJsonLd = () =>
-  JSON.stringify(STRUCTURED_DATA).replaceAll("<", "\\u003c")
+/** What every web app here shares: it runs in the browser, for free. */
+const APPLICATION = {
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Any",
+  browserRequirements: "Requires JavaScript and a modern web browser.",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+}
+
+/**
+ * The page's schema.org graph, in the page's language. WebSite gives Google the site name shown
+ * above search results and WebApplication describes the app. A tool page adds the tool itself, its
+ * how-to steps and its questions, the same text the page shows, so search engines and AI assistants
+ * can quote it.
+ */
+export function structuredData(
+  page: PublicPage,
+  language: LanguageCode,
+  t: Translate
+) {
+  const url = pageUrl(page, language)
+  const home = pageUrl(SOCIAL_PAGES[0], language)
+  const inLanguage = LANGUAGES.find(({ code }) => code === language)!.hreflang
+  const tool = isGuideTool(page.key) ? page.key : undefined
+  const guide = tool && toolGuide(tool, t)
+  // The page's short name: a tool's title, or the footer link to the page.
+  const name =
+    page.path === "/"
+      ? "Paperwork"
+      : tool
+        ? t(`tools.${tool}.title`)
+        : t(`footer.${page.key}`)
+  const webPage = {
+    "@type": guide ? ["WebPage", "FAQPage"] : "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: t(`meta.${page.key}.title`),
+    description: t(`meta.${page.key}.description`),
+    inLanguage,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    ...(page.path !== "/" && { breadcrumb: { "@id": `${url}#breadcrumb` } }),
+    ...(guide && {
+      about: { "@id": `${url}#application` },
+      mainEntity: guide.faq.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    }),
+  }
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: "Paperwork",
+        alternateName: ["paperwork.tools", "Paperwork PDF tools"],
+        url: `${SITE_URL}/`,
+      },
+      {
+        "@type": "WebApplication",
+        "@id": `${SITE_URL}/#application`,
+        name: "Paperwork",
+        url: `${SITE_URL}/`,
+        description: t("meta.home.description"),
+        ...APPLICATION,
+      },
+      webPage,
+      ...(page.path === "/"
+        ? []
+        : [
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${url}#breadcrumb`,
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Paperwork", item: home },
+                { "@type": "ListItem", position: 2, name, item: url },
+              ],
+            },
+          ]),
+      ...(guide
+        ? [
+            {
+              "@type": "WebApplication",
+              "@id": `${url}#application`,
+              name,
+              url,
+              description: t(`meta.${page.key}.description`),
+              inLanguage,
+              isPartOf: { "@id": `${SITE_URL}/#application` },
+              ...APPLICATION,
+            },
+            {
+              "@type": "HowTo",
+              "@id": `${url}#howto`,
+              name,
+              inLanguage,
+              step: guide.steps.map((text, index) => ({
+                "@type": "HowToStep",
+                position: index + 1,
+                text,
+              })),
+            },
+          ]
+        : []),
+    ],
+  }
+}
+
+/** The structured data as the text of a <script type="application/ld+json"> tag. */
+export const structuredDataJson = (
+  page: PublicPage,
+  language: LanguageCode,
+  t: Translate
+) => JSON.stringify(structuredData(page, language, t)).replaceAll("<", "\\u003c")
 
 export function socialPage(pathname: string) {
   return (

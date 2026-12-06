@@ -1,0 +1,826 @@
+{
+  "pwa": {
+    "title": "Update verfügbar",
+    "description": "Lade deine Arbeit vor dem Update herunter. Die App wird neu geladen.",
+    "update": "Jetzt aktualisieren",
+    "later": "Später",
+    "error": "Update fehlgeschlagen. Bitte versuche es erneut."
+  },
+  "seo": {
+    "howTo": "So verwendest du dieses PDF-Tool",
+    "limitations": "Bevor du loslegst",
+    "privacyTitle": "Kostenlose, private PDF-Bearbeitung",
+    "privacy": "Paperwork verarbeitet PDFs in deinem Browser, ohne deine Dokumente hochzuladen. Du brauchst weder Konto noch Zahlung. Lade das Ergebnis herunter, um deine Änderungen zu behalten, und bewahre eine Kopie des Originals auf. Große Dokumente können länger dauern oder den verfügbaren Speicher deines Geräts übersteigen.",
+    "related": "Verwandte PDF-Tools",
+    "faqTitle": "Häufige Fragen",
+    "workspacePlaceholder": "Aktiviere JavaScript, um ein PDF auszuwählen und das Tool zu verwenden. Deine Dokumente werden auf deinem Gerät verarbeitet. Die Anleitung findest du unten.",
+    "notFoundTitle": "Seite nicht gefunden",
+    "notFoundDescription": "Diese Seite gibt es nicht. Sieh dir die PDF-Tools an, um zu finden, was du brauchst.",
+    "tools": {
+      "toImages": {
+        "step1": "Wähle das PDF, das du umwandeln möchtest.",
+        "step2": "Wähle PNG oder JPG, eine Auflösung und die zu exportierenden Seiten.",
+        "step3": "Lade das Bild herunter – oder eine ZIP-Datei, wenn du mehrere Seiten exportierst.",
+        "limitation": "Jede Seite wird zu einem flachen Bild, daher lässt sich der Text in den Bildern nicht markieren. Sehr große Seiten werden verkleinert, damit sie in die Grenzen deines Browsers passen.",
+        "faq": {
+          "q1": "Soll ich PNG oder JPG wählen?",
+          "a1": "PNG hält Text und Grafiken scharf, erzeugt aber größere Dateien. JPG erzeugt kleinere Dateien, eignet sich am besten für Fotos und erlaubt eine einstellbare Qualität.",
+          "q2": "Welche Auflösung sollte ich verwenden?",
+          "a2": "72 dpi reichen für Bildschirme, 150 dpi sind ein guter Standard, und 300 dpi sind für den Druck. Höhere Auflösungen ergeben größere Bilder und brauchen mehr Speicher.",
+          "q3": "Kann ich nur einige Seiten umwandeln?",
+          "a3": "Ja. Gib die zu exportierenden Seiten ein, zum Beispiel 1-3, 5. Mehrere Bilder werden zusammen als ZIP-Datei heruntergeladen.",
+          "q4": "Kann ich den Text in den Bildern markieren?",
+          "a4": "Nein. Jede Seite wird zu einem flachen Bild. Wenn der Text markierbar bleiben soll, teile das PDF selbst oder verwende „PDF teilen“, um nur die benötigten Seiten zu verschicken."
+        }
+      },
+      "fromImages": {
+        "step1": "Wähle die Bilder für dein PDF, zum Beispiel Fotos oder Scans.",
+        "step2": "Ziehe sie in die richtige Reihenfolge und wähle Seitengröße und Rand.",
+        "step3": "Erstelle das PDF und lade es herunter oder mach in einem anderen Tool weiter.",
+        "limitation": "Jedes Bild wird zu einer Seite, und Text in den Bildern lässt sich weder markieren noch durchsuchen. Formate, die dein Browser nicht öffnen kann, etwa HEIC außerhalb von Safari, müssen zuerst umgewandelt werden.",
+        "faq": {
+          "q1": "Welche Bildformate kann ich verwenden?",
+          "a1": "Jedes Bild, das dein Browser öffnen kann, etwa JPG, PNG, WebP und GIF. Safari öffnet HEIC-Fotos vom iPhone; in anderen Browsern wandle sie zuerst in JPG um.",
+          "q2": "Kann ich mehrere Fotos zu einem PDF zusammenfassen?",
+          "a2": "Ja. Wähle alle Bilder aus, ziehe sie in die richtige Reihenfolge, und jedes Bild wird zu einer Seite eines einzigen PDFs.",
+          "q3": "Welche Seitengröße hat das PDF?",
+          "a3": "A4, Letter oder die Größe des jeweiligen Bildes. Bei A4 und Letter wird jedes Bild auf die Seite eingepasst und passend ausgerichtet, ohne Rand, mit schmalem oder breitem Rand.",
+          "q4": "Ist der Text in meinen Fotos durchsuchbar?",
+          "a4": "Nein. Paperwork führt keine Texterkennung (OCR) durch, daher bleibt Text in deinen Bildern Teil des Bildes."
+        }
+      },
+      "merge": {
+        "step1": "Wähle die PDF-Dateien, die du zusammenfügen möchtest.",
+        "step2": "Ziehe die Dateien in die gewünschte Reihenfolge für das fertige Dokument.",
+        "step3": "Füge die Dateien zusammen und lade das kombinierte PDF herunter.",
+        "limitation": "Entsperre passwortgeschützte Dateien vor dem Zusammenfügen. Prüfe die Seitenreihenfolge im heruntergeladenen Dokument.",
+        "faq": {
+          "q1": "Werden meine PDFs beim Zusammenfügen hochgeladen?",
+          "a1": "Nein. Paperwork fügt deine PDFs in deinem Browser zusammen, die Dateien verlassen also nie dein Gerät. Die Sicherheitsrichtlinie der Website erlaubt der App nur Verbindungen zu Paperwork selbst, und sie sendet deine Dokumente nie dorthin.",
+          "q2": "Kann ich nur einige Seiten aus jedem PDF zusammenfügen?",
+          "a2": "Ja. Gib für jede Datei Seitenbereiche wie 1-3, 5, 8- ein, um nur diese Seiten zu übernehmen. Lass das Feld leer, um alle Seiten zu übernehmen.",
+          "q3": "Bleiben Lesezeichen beim Zusammenfügen erhalten?",
+          "a3": "Ja. Das zusammengefügte PDF behält die Lesezeichen und Dokument-Metadaten der Originaldateien.",
+          "q4": "Kann ich passwortgeschützte PDFs zusammenfügen?",
+          "a4": "Nicht direkt. Entferne das Passwort zuerst in „PDF entsperren und schützen“ mit dem Passwort, das du kennst, und füge dann die entsperrte Kopie zusammen."
+        }
+      },
+      "split": {
+        "step1": "Wähle das PDF, das du aufteilen möchtest.",
+        "step2": "Extrahiere Seitenbereiche, teile in gleich große Abschnitte oder erstelle eine Datei pro Seite.",
+        "step3": "Lade das extrahierte PDF oder das Archiv mit den geteilten Dateien herunter.",
+        "limitation": "Die Seitenzählung beginnt bei 1. Wähle Seiten mit Bereichen wie 1-3, 5, 8-; sie müssen im Dokument vorhanden sein.",
+        "faq": {
+          "q1": "Wie extrahiere ich bestimmte Seiten aus einem PDF?",
+          "a1": "Wähle „Nach Seitenbereichen“ und gib die gewünschten Seiten ein, zum Beispiel 2-4. Jedes Komma beginnt eine neue Datei, 1-3, 4-6 ergibt also zwei PDFs.",
+          "q2": "Kann ich ein PDF in einzelne Seiten aufteilen?",
+          "a2": "Ja. Wähle „Jede Seite“ für eine Datei pro Seite oder „Alle paar Seiten“, um alle N Seiten eine neue Datei zu beginnen. Mehrere Dateien werden zusammen als ZIP-Archiv heruntergeladen.",
+          "q3": "Verliert ein PDF beim Teilen an Qualität?",
+          "a3": "Nein. Die Seiten werden unverändert kopiert, Text bleibt markierbar und Bilder behalten ihre ursprüngliche Qualität.",
+          "q4": "Werden meine Dateien beim Teilen hochgeladen?",
+          "a4": "Nein. Das Teilen passiert in deinem Browser, und dein PDF verlässt nie dein Gerät. Nach dem ersten Besuch funktioniert es auch offline."
+        }
+      },
+      "compress": {
+        "step1": "Wähle das PDF, dessen Dateigröße du verringern möchtest.",
+        "step2": "Wähle leichte, mittlere oder starke Komprimierung und starte sie.",
+        "step3": "Vergleiche die neue Größe und lade das kleinere PDF herunter, falls verfügbar.",
+        "limitation": "Manche PDFs sind bereits optimiert und werden nicht kleiner. Starke Komprimierung wandelt Seiten in Bilder um. Dadurch geht markierbarer Text verloren und die Bildqualität kann sinken.",
+        "faq": {
+          "q1": "Wie viel kleiner wird mein PDF?",
+          "a1": "Das hängt vom Inhalt ab. PDFs mit großen Fotos oder Scans schrumpfen meist am stärksten, reine Textdateien oder bereits optimierte Dateien ändern sich kaum. Paperwork zeigt die Größe vorher und nachher, damit du entscheiden kannst, ob du herunterlädst.",
+          "q2": "Was ist der Unterschied zwischen den Komprimierungsstufen?",
+          "a2": "Leicht bereinigt die Datei, ohne den Inhalt zu ändern. Empfohlen verkleinert große Bilder auf 1600 Pixel und speichert sie als JPEG neu. Stark wandelt jede Seite in ein Bild um und ergibt die kleinste Datei. Benutzerdefiniert lässt dich Bildgröße und Qualität selbst wählen.",
+          "q3": "Bleibt der Text nach dem Komprimieren markierbar?",
+          "a3": "Bei Leicht, Empfohlen und Benutzerdefiniert ja. Starke Komprimierung wandelt jede Seite in ein Bild um, dann lässt sich Text nicht mehr markieren, durchsuchen oder kopieren.",
+          "q4": "Wie mache ich ein PDF klein genug für eine E-Mail?",
+          "a4": "Beginne mit Empfohlen und prüfe die neue Größe. Liegt die Datei noch über dem Anhangslimit deines E-Mail-Anbieters, oft 20 bis 25 MB, versuche Benutzerdefiniert mit kleinerer Bildgröße oder Stark."
+        }
+      },
+      "sign": {
+        "step1": "Wähle ein PDF und zeichne, tippe oder importiere deine Unterschrift.",
+        "step2": "Platziere die Unterschrift auf der richtigen Seite und passe ihre Größe an.",
+        "step3": "Lade das unterschriebene PDF herunter und prüfe die Position der Unterschrift.",
+        "limitation": "Damit fügst du eine sichtbare Unterschrift hinzu, keine zertifikatsbasierte digitale Signatur. Prüfe vor der Verwendung, welche Anforderungen der Empfänger an Unterschriften stellt.",
+        "faq": {
+          "q1": "Ist das eine rechtsgültige elektronische Signatur?",
+          "a1": "Paperwork fügt dem PDF ein sichtbares Bild deiner Unterschrift hinzu. Viele Alltagsdokumente akzeptieren das, es ist aber keine zertifikatsbasierte digitale Signatur. Verlangt der Empfänger eine verifizierte digitale Signatur, nutze einen Dienst, der eine ausstellt.",
+          "q2": "Wie erstelle ich meine Unterschrift?",
+          "a2": "Zeichne sie mit Maus, Finger oder Stift, tippe deinen Namen oder lade ein Bild deiner Unterschrift hoch. Ein PNG mit transparentem Hintergrund funktioniert am besten.",
+          "q3": "Kann ich meine Unterschrift für das nächste Mal speichern?",
+          "a3": "Ja. Speichere Unterschriften, Kürzel und Stempel auf diesem Gerät und platziere sie in Unterschreiben oder Kommentieren erneut. Sie werden nur in deinem Browser gespeichert, und du kannst sie auf der Datenschutzseite löschen.",
+          "q4": "Kann ich ein PDF auf dem Handy unterschreiben?",
+          "a4": "Ja. Paperwork funktioniert in mobilen Browsern, und du kannst deine Unterschrift mit dem Finger zeichnen. Du kannst es auch über deinen Browser installieren und wie eine App nutzen."
+        }
+      },
+      "annotate": {
+        "step1": "Wähle ein PDF und gehe zu der Seite, die du kommentieren möchtest.",
+        "step2": "Füge Text, Markierungen, Notizen oder Formen hinzu und passe ihre Position an.",
+        "step3": "Lade das kommentierte PDF herunter, um deine Ergänzungen zu speichern.",
+        "limitation": "Anmerkungen werden dem Dokument hinzugefügt; sie bearbeiten nicht den ursprünglichen Text. Verwende das Schwärzen-Tool, um vertraulichen Text zu entfernen, statt ihn mit einer Form abzudecken.",
+        "faq": {
+          "q1": "Was kann ich einem PDF hinzufügen?",
+          "a1": "Text, Markierungen, Rechtecke, Ellipsen, Linien, Pfeile, Freihandzeichnungen, Bilder und Notizen. Wähle ein Objekt aus, um es vor dem Herunterladen zu verschieben, in der Größe zu ändern oder neu zu gestalten.",
+          "q2": "Kann ich Text auf Thai, Chinesisch, Japanisch oder in anderen Sprachen hinzufügen?",
+          "a2": "Ja. Text wird für Thai, Chinesisch, Japanisch, Koreanisch, Arabisch und andere Schriften korrekt gesetzt, sodass Zeichen und Zeichen-Kombinationen richtig erscheinen.",
+          "q3": "Werden meine Anmerkungen in anderen PDF-Readern angezeigt?",
+          "a3": "Ja. Text, Formen und Zeichnungen werden Teil der Seite und sehen daher in jedem Reader gleich aus. Notizen werden als PDF-Kommentare gespeichert, die in der Kommentarleiste von PDF-Readern erscheinen.",
+          "q4": "Was passiert, wenn ich den Tab vor dem Herunterladen schließe?",
+          "a4": "Paperwork speichert deine Anmerkungen während der Arbeit auf diesem Gerät und stellt sie wieder her, wenn du dasselbe PDF erneut öffnest. Automatisch gespeicherte Anmerkungen werden nach 7 Tagen gelöscht."
+        }
+      },
+      "organize": {
+        "step1": "Wähle das PDF, dessen Seiten du ordnen möchtest.",
+        "step2": "Sortiere, drehe oder entferne Seiten mithilfe der Miniaturansichten.",
+        "step3": "Lade das neu geordnete PDF herunter und prüfe die Seitenreihenfolge.",
+        "limitation": "Behalte mindestens eine Seite im Dokument. Das Entfernen einer Seite aus dem Ergebnis ändert deine Originaldatei nicht.",
+        "faq": {
+          "q1": "Wie ändere ich die Seitenreihenfolge eines PDFs?",
+          "a1": "Ziehe die Miniaturansichten in die gewünschte Reihenfolge und lade dann das neue PDF herunter.",
+          "q2": "Kann ich eine einzelne Seite drehen?",
+          "a2": "Ja. Wähle die Seite aus und drehe sie nach links oder rechts. Klicke auf mehrere Seiten, um sie gemeinsam zu drehen, zu duplizieren oder zu löschen.",
+          "q3": "Kann ich einem PDF Seiten hinzufügen?",
+          "a3": "Ja. Füge eine leere Seite oder die Seiten eines anderen PDFs ein, oder dupliziere vorhandene Seiten.",
+          "q4": "Ändert das Ordnen der Seiten meine Originaldatei?",
+          "a4": "Nein. Paperwork erstellt ein neues PDF zum Herunterladen, und deine Originaldatei bleibt unverändert."
+        }
+      },
+      "security": {
+        "step1": "Wähle Entsperren, Schützen oder Versteckte Informationen entfernen und dann dein PDF.",
+        "step2": "Gib bei Bedarf das aktuelle Passwort ein. Um eine Datei zu schützen, gib ein neues Passwort ein und bestätige es.",
+        "step3": "Verarbeite das Dokument und lade das fertige PDF herunter.",
+        "limitation": "Zum Entsperren brauchst du das Passwort, wenn das Dokument eines hat; dieses Tool stellt vergessene Passwörter nicht wieder her. Bewahre neue Passwörter sicher auf.",
+        "faq": {
+          "q1": "Kann ich das Passwort eines PDFs entfernen?",
+          "a1": "Ja, wenn du es kennst. Gib das aktuelle Passwort ein, und Paperwork speichert eine Kopie ohne Passwortschutz. Vergessene Passwörter kann es weder wiederherstellen noch umgehen.",
+          "q2": "Wie schütze ich ein PDF mit einem Passwort?",
+          "a2": "Wähle „PDF schützen“, gib zweimal ein neues Passwort ein und lade die geschützte Kopie herunter. Wer sie öffnet, braucht das Passwort, bewahre es also sicher auf.",
+          "q3": "Was bewirkt das Entfernen versteckter Informationen?",
+          "a3": "Es speichert eine Kopie ohne Dokumenteigenschaften, XMP-Metadaten, Lesezeichen, Tags, Skripte und Anhänge, die mehr verraten können als beabsichtigt. Seiteninhalte, Links und Formularfelder bleiben erhalten.",
+          "q4": "Wird mein Passwort irgendwohin gesendet?",
+          "a4": "Nein. Dein Passwort und dein PDF werden nur in deinem Browser auf deinem Gerät verwendet."
+        }
+      },
+      "redact": {
+        "step1": "Wähle ein PDF und öffne die Seite mit dem vertraulichen Text.",
+        "step2": "Markiere den Text, den du entfernen möchtest, und prüfe die markierten Bereiche.",
+        "step3": "Lade das geschwärzte PDF herunter und prüfe es vor dem Teilen.",
+        "limitation": "Dieses Tool schwärzt Text und lehnt Bereiche ab, die Bilder überlappen. Es eignet sich nicht, um Informationen aus gescannten Bildern zu entfernen. Prüfe jede Seite auf weitere vertrauliche Inhalte.",
+        "faq": {
+          "q1": "Wird geschwärzter Text wirklich aus dem PDF entfernt?",
+          "a1": "Ja. Der ausgewählte Text wird aus dem PDF gelöscht und an seiner Stelle ein schwarzer Balken gezeichnet. Er lässt sich weder kopieren noch durchsuchen noch durch Verschieben des Balkens sichtbar machen. Ein in einem normalen Editor gezeichnetes schwarzes Rechteck lässt den Text darunter oft stehen.",
+          "q2": "Kann ich alle E-Mail-Adressen oder Telefonnummern finden und schwärzen?",
+          "a2": "Ja. Suche nach Text oder einem Muster (regulärer Ausdruck) oder nutze die Schnellsuche für E-Mail-Adressen, Telefonnummern, thailändische Ausweisnummern und Kartennummern. Prüfe die Treffer und schwärze dann alle auf einmal.",
+          "q3": "Kann ich ein gescanntes Dokument schwärzen?",
+          "a3": "Nein. Schwärzen funktioniert mit markierbarem PDF-Text und kann daher keine Inhalte aus gescannten Seiten oder anderen Bildern entfernen.",
+          "q4": "Kann Schwärzen auch Metadaten entfernen?",
+          "a4": "Ja. Aktiviere „Versteckte Informationen entfernen“, um auch Dokumenteigenschaften, XMP-Metadaten, Lesezeichen, Tags, Skripte und Anhänge zu entfernen, die den geschwärzten Text wiederholen können."
+        }
+      },
+      "watermark": {
+        "step1": "Wähle ein PDF und gib den Text für dein Wasserzeichen ein.",
+        "step2": "Passe das Aussehen an und wähle die Seiten für das Wasserzeichen.",
+        "step3": "Füge das Wasserzeichen hinzu und lade das Ergebnis herunter.",
+        "limitation": "Ein Wasserzeichen fügt sichtbaren Text hinzu; es verhindert kein Kopieren und entfernt keine darunterliegenden Inhalte. Verwende Schwärzen für unterstützten vertraulichen Text.",
+        "faq": {
+          "q1": "Kann ich mein Logo als Wasserzeichen verwenden?",
+          "a1": "Ja. Wähle „Bild oder Logo“, such ein Bild aus, ziehe es an die gewünschte Stelle und passe die Größe an. Es wird auf jeder gewählten Seite an derselben Stelle eingefügt.",
+          "q2": "Kann ich ein Text-Wasserzeichen über die ganze Seite wiederholen?",
+          "a2": "Ja. Wähle „Wiederholen“, um den Text über jede Seite zu verteilen, oder „Mittig“ für ein einzelnes Wasserzeichen. Du kannst auch Schrift, Größe, Winkel, Farbe und Deckkraft festlegen.",
+          "q3": "Verhindert ein Wasserzeichen, dass mein PDF kopiert wird?",
+          "a3": "Nein. Ein Wasserzeichen fügt sichtbaren Text oder ein Bild hinzu, der ursprüngliche Inhalt bleibt aber in der Datei. Nutze es, um den Eigentümer oder Status eines Dokuments zu kennzeichnen, etwa VERTRAULICH oder ENTWURF.",
+          "q4": "Kann ich ein Wasserzeichen auf Thai oder in einer anderen Sprache schreiben?",
+          "a4": "Ja. Text-Wasserzeichen unterstützen Thai, Chinesisch, Arabisch und weitere Sprachen. Drücke Enter für eine neue Zeile."
+        }
+      },
+      "pageNumbers": {
+        "step1": "Wähle das PDF, das du nummerieren möchtest.",
+        "step2": "Wähle Zahlenformat, Position, Startnummer und Seitenbereich.",
+        "step3": "Füge die Nummerierung hinzu und lade dein PDF herunter.",
+        "limitation": "Neue Seitenzahlen werden über den Seiteninhalt gelegt. Sie ersetzen keine vorhandenen Seitenzahlen, prüfe also ihre Position vor dem Teilen.",
+        "faq": {
+          "q1": "Kann ich ein Format wie „Seite 1 von 10“ verwenden?",
+          "a1": "Ja. Schreib ein beliebiges Format mit {n} für die Seitenzahl und {total} für die letzte Zahl. Du kannst es in jeder Sprache schreiben.",
+          "q2": "Kann ich das Deckblatt ohne Seitenzahl lassen?",
+          "a2": "Ja. Wähle den zu nummerierenden Seitenbereich und die Startnummer. Nummeriere zum Beispiel die Seiten 2- und beginne bei 1.",
+          "q3": "Wo können die Seitenzahlen stehen?",
+          "a3": "Oben oder unten auf der Seite, links, mittig oder rechts. Du kannst auch Schriftgröße und Farbe ändern.",
+          "q4": "Ersetzt das die Seitenzahlen, die schon in meinem PDF stehen?",
+          "a4": "Nein. Neue Seitenzahlen werden über den Seiteninhalt gelegt. Wenn dein PDF bereits Seitenzahlen hat, prüfe das Ergebnis, damit sie sich nicht überlappen."
+        }
+      }
+    }
+  },
+  "footer": {
+    "copyright": "© {{year}} Paperwork. Mit 💖 und 😠 gemacht von",
+    "navigation": "Fußzeile",
+    "about": "Über Paperwork",
+    "pricing": "Preise",
+    "changelog": "Neuigkeiten",
+    "privacy": "Datenschutz",
+    "sponsor": "Unterstützen"
+  },
+  "about": {
+    "title": "Alles begann mit einem Personalausweis.",
+    "intro": "Meine Freundin bat mich, eine Kopie meines Personalausweises zu unterschreiben. Irgendwie habe ich am Ende eine komplette Web-App gebaut.",
+    "context": "Sie brauchte die Kopie, um für mich etwas Papierkram zu erledigen. Ich hatte bereits ein PDF in Google Drive, es hätte also einfach sein sollen. In Thailand schreibt man oft einen Vermerk quer über eine Ausweiskopie, wofür sie verwendet werden darf, und unterschreibt ihn. Ich brauchte nur ein paar Wörter auf Thai und eine Unterschrift.",
+    "problem": "Aber die Online-PDF-Tools, die ich ausprobiert habe, kamen entweder mit thailändischen Schriftzeichen nicht zurecht oder versteckten das Nötige hinter Limits und Abos. Ich wechselte zwischen Websites und meinem Handy hin und her, bis es endlich klappte. Es dauerte viel länger, als ein einziges Dokument dauern sollte.",
+    "girlfriend": "Als ich meine Freundin fragte, wie sie das normalerweise macht, meinte sie, das sei ganz einfach. Dann probierte sie es, stieß auf dieselben Grenzen und schaffte es auch nicht. Wir mussten lachen.",
+    "question": "Warum sollte man für eine alltägliche Aufgabe eine neue Software lernen oder ein Monatsabo bezahlen müssen?",
+    "solution": "Also habe ich Paperwork gebaut: einfache, kostenlose Tools für alltägliche PDF-Aufgaben. Füge Text hinzu, auch auf Thai, unterschreibe ein Dokument, füge Dateien zusammen oder teile sie und ordne Seiten neu – direkt in deinem Browser. Ohne Anmeldung, und deine Dokumente bleiben auf deinem Gerät. Ich habe es zuerst für mich gebaut und wollte, dass auch andere es nutzen können.",
+    "invitation": "Wenn dich eine angeblich einfache PDF-Aufgabe schon einmal viel zu viel Zeit gekostet hat, erzähl mir davon. Vielleicht baue ich das als Nächstes.",
+    "creator": "Entwickler von Paperwork",
+    "originalPost": "Die Originalgeschichte auf X lesen"
+  },
+  "app": {
+    "name": "Paperwork"
+  },
+  "header": {
+    "language": "Sprache",
+    "theme": "Design",
+    "themes": {
+      "light": "Hell",
+      "dark": "Dunkel",
+      "system": "System"
+    }
+  },
+  "home": {
+    "title": "PDF-Tools für jeden Tag, direkt in deinem Browser",
+    "subtitle": "PDFs ordnen, zusammenfügen, teilen, komprimieren, unterschreiben und kommentieren. Ohne Anmeldung."
+  },
+  "common": {
+    "custom": "Benutzerdefiniert",
+    "privacy": "Deine Dateien verlassen nie dein Gerät",
+    "allTools": "Alle Tools",
+    "save": "Speichern",
+    "download": "Herunterladen",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "remove": "Entfernen",
+    "reset": "Zurücksetzen",
+    "done": "Fertig! Deine Datei wurde heruntergeladen.",
+    "loading": "Wird geöffnet…",
+    "closeFile": "Datei schließen",
+    "pageCount_one": "{{count}} Seite",
+    "pageCount_other": "{{count}} Seiten",
+    "pages": "Seiten",
+    "allPages": "Alle Seiten",
+    "pagesList": "Seiten {{pages}}",
+    "rangeHint": "Leer lassen für alle Seiten, oder z. B. 1-3, 5, 8- eingeben",
+    "selectAll": "Alle auswählen",
+    "selectNone": "Auswahl aufheben",
+    "selectPage": "Seite {{n}} auswählen",
+    "selectedCount_one": "{{count}} Seite ausgewählt",
+    "selectedCount_other": "{{count}} Seiten ausgewählt",
+    "dragToReorder": "Zum Sortieren ziehen",
+    "color": "Farbe",
+    "fontSize": "Schriftgröße",
+    "previewOfPage": "Vorschau von Seite {{n}}",
+    "missingChars": "Einige Zeichen können nicht dargestellt werden und wurden durch „?“ ersetzt: {{chars}}",
+    "downloadingFont": "Schrift wird geladen…",
+    "continueIn": "Weiter in…"
+  },
+  "open": {
+    "title": "Mit Paperwork öffnen",
+    "subtitle": "Wähle ein Tool für dein PDF.",
+    "none": "Es wurde kein PDF empfangen. Wähle auf der Startseite ein Tool und dann eine Datei.",
+    "multiple": "Du hast {{n}} Dateien geöffnet. Zusammenfügen verwendet alle; die anderen Tools verwenden die erste."
+  },
+  "dropzone": {
+    "title": "PDF-Datei auswählen",
+    "titleMultiple": "PDF-Dateien auswählen",
+    "titleImages": "Bilder auswählen",
+    "orDrop": "oder hier ablegen",
+    "addMore": "Weitere Dateien hinzufügen",
+    "notPdf": "Hier können nur PDF-Dateien verwendet werden.",
+    "notImage": "Hier können nur Bilddateien verwendet werden."
+  },
+  "errors": {
+    "encrypted": "Dieses PDF ist passwortgeschützt. Entferne das Passwort und versuche es erneut.",
+    "invalid": "Diese Datei konnte nicht geöffnet werden. Sie ist möglicherweise beschädigt oder kein PDF.",
+    "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+    "range": {
+      "invalid": "„{{part}}“ ist keine gültige Seite und kein gültiger Bereich.",
+      "outOfRange_one": "Seite {{page}} gibt es nicht. Dieses Dokument hat {{count}} Seite.",
+      "outOfRange_other": "Seite {{page}} gibt es nicht. Dieses Dokument hat {{count}} Seiten.",
+      "empty": "Gib mindestens eine Seite ein.",
+      "chunkSize": "Gib eine ganze Zahl ab 1 ein."
+    }
+  },
+  "editor": {
+    "tools": {
+      "select": "Auswählen",
+      "text": "Text",
+      "image": "Bild",
+      "rect": "Rechteck",
+      "ellipse": "Ellipse",
+      "line": "Linie",
+      "arrow": "Pfeil",
+      "pen": "Stift",
+      "highlight": "Markieren",
+      "note": "Notiz"
+    },
+    "props": {
+      "opacity": "Deckkraft",
+      "bold": "Fett",
+      "stroke": "Kontur",
+      "strokeWidth": "Linienstärke",
+      "fill": "Füllung",
+      "align": {
+        "left": "Linksbündig",
+        "center": "Zentriert",
+        "right": "Rechtsbündig"
+      }
+    },
+    "undo": "Rückgängig",
+    "redo": "Wiederholen",
+    "clear": "Leeren",
+    "clearPage": "Seite {{page}} leeren",
+    "clearAll": "Alle Seiten leeren",
+    "cleared_one": "{{count}} Anmerkung entfernt",
+    "cleared_other": "{{count}} Anmerkungen entfernt",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern",
+    "fitPage": "An Seite anpassen",
+    "pages": "Seiten",
+    "nothingSelected": "Wähle ein Objekt aus, um es zu ändern, oder ein Werkzeug, um etwas Neues hinzuzufügen.",
+    "newObjectStyle": "Neu: {{tool}}",
+    "hint": "Doppelklicke auf Text, um ihn zu bearbeiten. Entf löscht das ausgewählte Objekt; die Pfeiltasten verschieben es.",
+    "imageError": "Dieses Bild konnte nicht geöffnet werden.",
+    "editNote": "Kommentar bearbeiten",
+    "noteTitle": "Notiz",
+    "noteDescription": "Wird als PDF-Kommentar gespeichert, der in der Kommentarleiste von PDF-Readern erscheint.",
+    "notePlaceholder": "Kommentar schreiben…"
+  },
+  "tools": {
+    "organize": {
+      "title": "Seiten ordnen",
+      "description": "Seiten sortieren, drehen und löschen.",
+      "hint": "Ziehe Seiten, um sie neu zu sortieren. Klicke, um mehrere Seiten auszuwählen.",
+      "selectHint": "Klicke auf Seiten, um sie auszuwählen",
+      "rotateLeft": "Nach links drehen",
+      "rotateRight": "Nach rechts drehen",
+      "was": "vorher {{n}}",
+      "keepOne": "Ein PDF braucht mindestens eine Seite.",
+      "duplicate": "Duplizieren",
+      "insertBlank": "Leere Seite einfügen",
+      "insertPdf": "PDF einfügen…",
+      "blankPage": "leer"
+    },
+    "toImages": {
+      "title": "PDF in Bilder",
+      "description": "PDF-Seiten als PNG- oder JPG-Bilder speichern.",
+      "format": "Bildformat",
+      "formats": {
+        "png": "PNG",
+        "pngHint": "Scharfer Text und Grafiken. Größere Dateien.",
+        "jpg": "JPG",
+        "jpgHint": "Kleinere Dateien, ideal für Fotos."
+      },
+      "resolution": "Auflösung",
+      "dpi": {
+        "72": "72 dpi · Bildschirm",
+        "150": "150 dpi · Standard",
+        "300": "300 dpi · Druck"
+      },
+      "quality": "JPG-Qualität",
+      "summary_one": "{{count}} Bild · ca. {{width}} × {{height}} px",
+      "summary_other": "{{count}} Bilder · je ca. {{width}} × {{height}} px",
+      "memoryWarning": "Das sind sehr viele Bilddaten, und deinem Browser könnte der Speicher ausgehen. Versuche es mit weniger Seiten oder einer geringeren Auflösung.",
+      "action": "In Bilder umwandeln"
+    },
+    "fromImages": {
+      "title": "Bilder in PDF",
+      "description": "Fotos und Scans zu einem PDF zusammenfassen.",
+      "pageSize": "Seitengröße",
+      "pageSizes": {
+        "a4": "A4",
+        "a4Hint": "Jedes Bild wird auf eine A4-Seite eingepasst und passend ausgerichtet.",
+        "letter": "Letter",
+        "letterHint": "Jedes Bild wird auf eine Letter-Seite eingepasst und passend ausgerichtet.",
+        "fit": "Wie das Bild",
+        "fitHint": "Jede Seite hat die Größe ihres Bildes."
+      },
+      "margin": "Rand",
+      "margins": {
+        "none": "Kein",
+        "small": "Schmal",
+        "large": "Breit"
+      },
+      "unreadable": "Dieses Bild kann in deinem Browser nicht geöffnet werden.",
+      "action": "PDF erstellen"
+    },
+    "merge": {
+      "title": "PDFs zusammenfügen",
+      "description": "Mehrere PDFs zu einer Datei kombinieren.",
+      "action": "PDFs zusammenfügen",
+      "summary": "{{files}} Dateien · insgesamt {{pages}} Seiten",
+      "needTwo": "Füge mindestens zwei Dateien zum Zusammenfügen hinzu."
+    },
+    "split": {
+      "title": "PDF teilen",
+      "description": "Ein PDF in einzelne Dateien aufteilen.",
+      "modes": {
+        "ranges": "Nach Seitenbereichen",
+        "rangesHint": "Lege genau fest, welche Seiten in welche Datei kommen.",
+        "every": "Alle paar Seiten",
+        "everyHint": "Alle N Seiten eine neue Datei erstellen.",
+        "single": "Jede Seite",
+        "singleHint": "Für jede Seite eine eigene Datei erstellen."
+      },
+      "rangesLabel": "Seitenbereiche",
+      "rangesHint": "Jedes Komma beginnt eine neue Datei, z. B. 1-3, 4-6, 7",
+      "everyLabel": "Seiten pro Datei",
+      "fileN": "Datei {{n}}",
+      "andMore_one": "…und {{count}} weitere Datei",
+      "andMore_other": "…und {{count}} weitere Dateien",
+      "action_one": "{{count}} Datei erstellen",
+      "action_other": "{{count}} Dateien erstellen"
+    },
+    "compress": {
+      "title": "PDF komprimieren",
+      "description": "Ein PDF für E-Mail und Upload verkleinern.",
+      "levels": {
+        "light": "Leicht",
+        "lightHint": "Verlustfreie Bereinigung. Geringste Größenänderung.",
+        "medium": "Empfohlen",
+        "mediumHint": "Verkleinert große Fotos. Text bleibt scharf und markierbar.",
+        "strong": "Stark",
+        "strongHint": "Wandelt Seiten in Bilder um. Kleinste Datei.",
+        "custom": "Benutzerdefiniert",
+        "customHint": "Bildgröße und Qualität selbst festlegen."
+      },
+      "maxSize": "Längste Bildseite",
+      "quality": "Bildqualität",
+      "customNote": "Größere Bilder werden verkleinert und in dieser Qualität neu gespeichert. Text bleibt scharf und markierbar.",
+      "strongWarning": "Starke Komprimierung wandelt jede Seite in ein Bild um. Text lässt sich dann nicht mehr markieren, durchsuchen oder kopieren.",
+      "action": "Komprimieren",
+      "before": "Vorher",
+      "after": "Nachher",
+      "saved": "Gespart",
+      "noGain": "Dieses PDF ist bereits gut komprimiert. Versuche eine stärkere Stufe."
+    },
+    "pageNumbers": {
+      "title": "Seitenzahlen",
+      "description": "Seitenzahlen in jeder Sprache hinzufügen.",
+      "position": "Position",
+      "positions": {
+        "top-left": "Oben links",
+        "top-center": "Oben mittig",
+        "top-right": "Oben rechts",
+        "bottom-left": "Unten links",
+        "bottom-center": "Unten mittig",
+        "bottom-right": "Unten rechts"
+      },
+      "template": "Format",
+      "templateHint": "{n} ist die Seitenzahl, {total} die letzte Zahl.",
+      "defaultTemplate": "Seite {n} von {total}",
+      "startAt": "Beginnen bei",
+      "action": "Seitenzahlen hinzufügen"
+    },
+    "watermark": {
+      "title": "Wasserzeichen",
+      "description": "Text oder Logo über deine Seiten legen.",
+      "textTab": "Text",
+      "imageTab": "Bild oder Logo",
+      "text": "Wasserzeichentext",
+      "textHint": "Drücke Enter für eine neue Zeile. Thai, Chinesisch, Arabisch und weitere Sprachen werden unterstützt.",
+      "defaultText": "VERTRAULICH",
+      "layout": "Anordnung",
+      "center": "Mittig",
+      "tile": "Wiederholen",
+      "font": "Schrift",
+      "fonts": {
+        "sans": "Serifenlos",
+        "serif": "Serif",
+        "mono": "Mono",
+        "signature": "Handschrift"
+      },
+      "angle": "Winkel",
+      "action": "Wasserzeichen hinzufügen",
+      "chooseImage": "Bild auswählen",
+      "replaceImage": "Bild ersetzen",
+      "imageHint": "Ziehe das Bild an die gewünschte Stelle und passe die Größe an. Es wird auf jeder gewählten Seite an derselben Stelle eingefügt."
+    },
+    "sign": {
+      "title": "Unterschreiben",
+      "description": "Unterschrift zeichnen, tippen oder hochladen.",
+      "create": "Deine Unterschrift",
+      "draw": "Zeichnen",
+      "type": "Tippen",
+      "upload": "Hochladen",
+      "drawHere": "Unterschreibe hier",
+      "clear": "Leeren",
+      "use": "Auf Seite platzieren",
+      "typePlaceholder": "Gib deinen Namen ein",
+      "uploadHint": "Ein PNG mit transparentem Hintergrund funktioniert am besten.",
+      "chooseImage": "Bild auswählen",
+      "saved": "Auf diesem Gerät gespeichert – klicken, um erneut zu platzieren",
+      "placeAgain": "Auf Seite platzieren",
+      "saveAs": "Speichern als",
+      "categories": {
+        "signature": "Unterschrift",
+        "initials": "Kürzel",
+        "stamp": "Stempel"
+      },
+      "rename": "Umbenennen",
+      "unnamed": "Ohne Titel",
+      "addStamp": "Stempelbild hinzufügen"
+    },
+    "annotate": {
+      "title": "Kommentieren",
+      "description": "Text, Markierungen, Formen, Zeichnungen und Kommentare hinzufügen.",
+      "restored_one": "{{count}} nicht gespeicherte Anmerkung wiederhergestellt.",
+      "restored_other": "{{count}} nicht gespeicherte Anmerkungen wiederhergestellt.",
+      "discard": "Verwerfen"
+    },
+    "redact": {
+      "title": "PDF schwärzen",
+      "description": "Vertraulichen Text dauerhaft aus dem PDF entfernen und durch schwarze Balken ersetzen.",
+      "notice": "Beim Speichern wird der ausgewählte PDF-Text dauerhaft entfernt und durch schwarze Balken ersetzt. Anderer Text bleibt durchsuchbar und markierbar. Hintergrundgrafiken bleiben erhalten; Links über geschwärztem Text werden entfernt. Deine Originaldatei bleibt unverändert.",
+      "removeHiddenInfo": "Versteckte Informationen entfernen",
+      "removeHiddenInfoHint": "Auch Dokumenteigenschaften, XMP-Metadaten, Lesezeichen, Tags, Skripte und Anhänge entfernen, die den geschwärzten Text wiederholen können.",
+      "instructions": "Markiere Text auf der Seite und wähle dann „Markierten Text schwärzen“. Prüfe jede Seite vor dem Speichern. Markierte Textbereiche: {{count}}.",
+      "previous": "Vorherige Seite",
+      "next": "Nächste Seite",
+      "undo": "Letzte Auswahl rückgängig machen",
+      "clear": "Alles leeren",
+      "save": "Geschwärztes PDF speichern",
+      "textOnly": "Diese Textauswahl überschneidet ein Bild, ein Formularfeld oder einen Kommentar, der nicht als PDF-Text geschwärzt werden kann.",
+      "markSelection": "Markierten Text schwärzen",
+      "loadingText": "Markierbarer Text wird vorbereitet…",
+      "noText": "Diese Seite enthält keinen markierbaren PDF-Text.",
+      "textError": "Der markierbare Text konnte nicht geladen werden. Öffne das PDF erneut und versuche es noch einmal.",
+      "selectText": "Ziehe über den Text, um ihn zu markieren.",
+      "search": {
+        "title": "Text zum Schwärzen finden",
+        "placeholderText": "Text, der auf jeder Seite gesucht wird",
+        "placeholderRegex": "Suchmuster (regulärer Ausdruck)",
+        "modeText": "Text",
+        "modeRegex": "Muster",
+        "find": "Suchen",
+        "presetsLabel": "Schnellsuche:",
+        "presets": {
+          "email": "E-Mail-Adressen",
+          "phone": "Telefonnummern",
+          "thaiId": "Thailändische Ausweisnummern",
+          "card": "Kartennummern"
+        },
+        "searching": "Suche läuft…",
+        "found_one": "{{count}} Treffer",
+        "found_other": "{{count}} Treffer",
+        "noMatches": "Kein passender Text gefunden.",
+        "note": "Prüfe die hervorgehobenen Bereiche auf jeder Seite vor dem Schwärzen. Die Rahmen werden anhand des Textlayouts geschätzt und enthalten einen kleinen Rand.",
+        "markAll_one": "{{count}} Treffer schwärzen",
+        "markAll_other": "Alle {{count}} Treffer schwärzen",
+        "clearResults": "Ergebnisse leeren",
+        "failed": "Dieses PDF konnte nicht durchsucht werden.",
+        "errors": {
+          "empty": "Gib einen Suchbegriff ein.",
+          "invalid": "Dieses Muster ist ungültig."
+        }
+      }
+    },
+    "security": {
+      "title": "PDF entsperren und schützen",
+      "description": "PDF-Passwort entfernen, Passwortschutz hinzufügen oder versteckte Informationen entfernen.",
+      "unlock": "PDF entsperren",
+      "protect": "PDF schützen",
+      "clean": "Versteckte Infos entfernen",
+      "unlockHint": "Gib das aktuelle Passwort ein, um eine Kopie ohne Passwortschutz zu speichern.",
+      "protectHint": "Lege ein Passwort fest, das zum Öffnen des PDFs nötig ist. Bewahre es sicher auf.",
+      "cleanHint": "Eine Kopie ohne Dokumenteigenschaften, XMP-Metadaten, Lesezeichen, Tags, Skripte oder Anhänge speichern. Seiteninhalte, Links und Formularfelder bleiben erhalten. Hat das PDF ein Passwort, gib es ein; die Kopie ist dann nicht passwortgeschützt.",
+      "currentPassword": "Aktuelles Passwort",
+      "currentHint": "Leer lassen, wenn sich das PDF ohne Passwort öffnet.",
+      "newPassword": "Neues Passwort",
+      "confirmPassword": "Neues Passwort bestätigen",
+      "mismatch": "Die Passwörter stimmen nicht überein.",
+      "weakPassword": "Kurze Passwörter sind leicht zu erraten. Verwende mindestens {{count}} Zeichen.",
+      "unlockSuccess": "Dein PDF ist ohne Passwortschutz bereit.",
+      "protectSuccess": "Dein passwortgeschütztes PDF ist bereit.",
+      "cleanSuccess": "Dein PDF ist ohne versteckte Informationen bereit.",
+      "errors": {
+        "password": "Das Passwort ist falsch. Bitte versuche es erneut.",
+        "invalid": "Diese Datei konnte nicht geöffnet werden. Sie ist möglicherweise beschädigt oder kein PDF.",
+        "failed": "Der Passwortschutz konnte nicht geändert werden. Versuche das Besitzerpasswort, falls dieses PDF Bearbeitungseinschränkungen hat.",
+        "emptyPassword": "Gib ein Passwort mit höchstens 127 UTF-8-Bytes und ohne Nullzeichen ein."
+      }
+    }
+  },
+  "feedback": {
+    "title": "Feedback"
+  },
+  "pricing": {
+    "title": "Ein Tarif. Null Euro.",
+    "subtitle": "Diese Preisseite hätte auch eine E-Mail sein können. Eine sehr kurze.",
+    "plan": "Der ganze Werkzeugkasten",
+    "badge": "Der einzige Tarif",
+    "period": "/ wirklich",
+    "finePrint": "Kein Abo. Keine Kreditkarte. Kein Haken.",
+    "features": {
+      "tools": "Alle PDF-Tools inklusive",
+      "signup": "Kein Konto nötig",
+      "privacy": "Deine Dateien bleiben auf deinem Gerät"
+    },
+    "cta": "Ran an den Papierkram",
+    "checkout": "Kasse überspringen. Es gibt keine.",
+    "note": "Ich habe das für mich gebaut. Nutze es gern. Wenn es deinen Tag ein bisschen leichter macht, reicht mir das.",
+    "story": "Wie es dazu kam"
+  },
+  "changelog": {
+    "title": "Neuigkeiten",
+    "subtitle": "Was es Neues bei Paperwork gibt, das Neueste zuerst.",
+    "types": {
+      "new": "Neu",
+      "improved": "Verbessert"
+    },
+    "entries": {
+      "annotateClear": {
+        "title": "Anmerkungen leeren",
+        "items": {
+          "clear": "Kommentieren hat einen Leeren-Button in der Werkzeugleiste. Leere die aktuelle Seite oder alle Seiten auf einmal und mach es rückgängig, wenn du es dir anders überlegst."
+        }
+      },
+      "watermarkControls": {
+        "title": "Einfachere Wasserzeichen-Einstellungen",
+        "items": {
+          "fonts": "Wähle Serifenlos, Serif, Mono oder Handschrift für Text-Wasserzeichen. Serif und Handschrift unterstützen Thai und lateinische Schrift; andere Schriftsysteme verwenden eine passende Ersatzschrift.",
+          "controls": "Wähle Textgröße S, M, L oder XL, voreingestellte Winkel und Deckkraft sowie Farbfelder. Wähle Benutzerdefiniert für genaue Werte oder eine eigene Farbe. Die Einstellungen lassen sich auf dem Handy leichter antippen und sind am Desktop kompakter."
+        }
+      },
+      "appUpdates": {
+        "title": "Updates für die installierte App",
+        "items": {
+          "updates": "Paperwork sucht nach neuen Versionen, wenn du die App erneut öffnest oder wieder online bist, und zeigt einen Button „Jetzt aktualisieren“. Lade deine Arbeit vor dem Update herunter oder wähle „Später“, um weiterzuarbeiten."
+        }
+      },
+      "privacy": {
+        "title": "Datenschutz und Sicherheit",
+        "items": {
+          "privacy": "Eine Datenschutzseite erklärt, was Paperwork auf deinem Gerät speichert, mit einem Button zum Löschen.",
+          "clean": "Entferne versteckte Informationen wie Eigenschaften, Metadaten, Lesezeichen und Anhänge in „Entsperren und schützen“.",
+          "redact": "Schwärzen entfernt auch versteckte Informationen, die den geschwärzten Text wiederholen können.",
+          "autosave": "Automatisch gespeicherte Anmerkungen werden nach 7 Tagen gelöscht.",
+          "security": "Eine strengere Sicherheitsrichtlinie verhindert, dass die App deine Daten an andere Websites sendet."
+        }
+      },
+      "imagesToPdf": {
+        "title": "Bilder in PDF",
+        "items": {
+          "imagesToPdf": "Mach aus Fotos und Scans ein PDF, eine Seite pro Bild, im Format A4, Letter oder in der Größe des jeweiligen Bildes."
+        }
+      },
+      "workflows": {
+        "title": "Mehr Möglichkeiten für deine PDFs",
+        "items": {
+          "languages": "Nutze Paperwork neben Englisch und Thai jetzt auch auf Japanisch, vereinfachtem Chinesisch, Vietnamesisch und Spanisch.",
+          "images": "Exportiere PDF-Seiten als PNG- oder JPG-Bilder, mit wählbarer Auflösung und Seitenauswahl.",
+          "files": "Öffne PDFs von deinem Gerät oder teile sie in unterstützten Browsern mit der installierten App und wähle dann ein Tool.",
+          "continue": "Schicke ein fertiges PDF mit „Weiter in…“ direkt an ein anderes Tool.",
+          "signatures": "Gespeicherte Unterschriften, Kürzel und Stempel bleiben auf deinem Gerät und stehen in Unterschreiben und Kommentieren zur Verfügung.",
+          "redact": "Finde und schwärze jedes Vorkommen eines Textes, eines Musters oder eines gängigen Nummernformats.",
+          "compress": "Die Komprimierung läuft im Hintergrund, mit eigenen Einstellungen für Bildgröße und JPEG-Qualität.",
+          "organize": "Füge in „Seiten ordnen“ leere Seiten oder ein weiteres PDF ein und dupliziere Seiten.",
+          "merge": "Zusammengefügte PDFs behalten ihre Lesezeichen und Metadaten.",
+          "changelog": "Verfolge neue Funktionen und Verbesserungen auf der öffentlichen Neuigkeiten-Seite."
+        }
+      },
+      "offline": {
+        "title": "Funktioniert offline",
+        "items": {
+          "install": "Installiere Paperwork auf Handy oder Computer und nutze die Tools auch ohne Verbindung.",
+          "pricing": "Eine Preisseite, falls du neugierig bist. Sie ist schnell gelesen.",
+          "previews": "Links zu Paperwork zeigen beim Teilen jetzt eine richtige Vorschau.",
+          "prerender": "Seiten erscheinen sofort und sind für Suchmaschinen lesbar, noch bevor die App fertig geladen ist."
+        }
+      },
+      "protect": {
+        "title": "Schwärzen, schützen und entsperren",
+        "items": {
+          "redact": "Schwärze vertraulichen Text in einem PDF, damit er wirklich weg ist und nicht nur verdeckt.",
+          "security": "Füge einem PDF ein Passwort hinzu oder entferne eines, das du kennst.",
+          "feedback": "Sende Feedback direkt aus der App, auf Englisch oder Thai.",
+          "about": "Eine Über-Seite mit der Geschichte, wie Paperwork entstanden ist.",
+          "preload": "Tools öffnen sich schneller. Paperwork lädt sie unauffällig im Hintergrund, während du surfst."
+        }
+      },
+      "launch": {
+        "title": "Paperwork startet",
+        "items": {
+          "tools": "Acht PDF-Tools: zusammenfügen, teilen, komprimieren, Seiten ordnen, Seitenzahlen, Wasserzeichen, unterschreiben und kommentieren.",
+          "thai": "Richtige Unterstützung für thailändischen Text, wenn du einem Dokument Text hinzufügst, dazu eine Oberfläche auf Englisch und Thai.",
+          "private": "Alles läuft in deinem Browser. Ohne Anmeldung, und deine Dateien verlassen nie dein Gerät."
+        }
+      }
+    }
+  },
+  "privacy": {
+    "title": "Deine Dateien bleiben auf deinem Gerät",
+    "intro": "Paperwork hat keine Konten und keine Werbung, und deine Dateien verlassen nie dein Gerät. So wird mit deinen Daten umgegangen.",
+    "files": {
+      "title": "Deine PDFs und Bilder",
+      "body": "Jedes Tool läuft in deinem Browser. Deine PDFs und Bilder werden nie hochgeladen: Die Sicherheitsrichtlinie der Website erlaubt der App nur Verbindungen zu Paperwork selbst, und die App sendet deine Dateien nie dorthin."
+    },
+    "stored": {
+      "title": "Was auf diesem Gerät gespeichert wird",
+      "body": "Unterschriften, Kürzel und Stempel, die du behalten möchtest, Anmerkungen, an denen du arbeitest (werden nach 7 Tagen gelöscht), sowie dein Design und deine Sprache. Sie werden nur in diesem Browser gespeichert."
+    },
+    "feedback": {
+      "title": "Feedback",
+      "body": "Wenn du Feedback sendest, stellt Shipped (shipped.tools) das Formular bereit, und deine Nachricht erreicht den Entwickler über diesen Dienst. Es lädt erst, wenn du es öffnest, und erhält nie deine PDFs. Gib keine persönlichen Informationen an."
+    },
+    "hosting": {
+      "title": "Hosting",
+      "body": "Paperwork wird bei Cloudflare gehostet. Cloudflare verarbeitet übliche Anfragedaten wie deine IP-Adresse, um die Website auszuliefern und vor Missbrauch zu schützen."
+    },
+    "analytics": {
+      "title": "Nutzungsstatistiken",
+      "body": "Um zu erfahren, welche Tools genutzt werden und wie schnell Seiten laden, verwendet Paperwork Google Analytics (über Cloudflare Zaraz geladen) und Cloudflare Web Analytics. Sie erfassen die besuchten Seiten, Browser- und Gerätetyp, deinen ungefähren Standort und die Ladezeiten. Sie erhalten nie deine Dateien, deren Namen oder Inhalte, die du einem Dokument hinzufügst. Google Analytics kann eine Kennung in deinem Browser speichern, um wiederholte Besuche zu erkennen."
+    },
+    "clear": {
+      "title": "Lokale Daten löschen",
+      "body": "Lösche gespeicherte Unterschriften, automatisch gespeicherte Anmerkungen und Einstellungen aus diesem Browser. Das kann nicht rückgängig gemacht werden.",
+      "action": "Lokale Daten löschen",
+      "done": "Lokale Daten gelöscht."
+    },
+    "clearConfirm": "Alles löschen, was Paperwork in diesem Browser gespeichert hat?"
+  },
+  "meta": {
+    "home": {
+      "title": "Paperwork — Kostenlose, private PDF-Tools",
+      "description": "PDFs direkt im Browser zusammenfügen, teilen, komprimieren, unterschreiben und kommentieren. Kostenlos, ohne Anmeldung, und deine Dateien verlassen nie dein Gerät."
+    },
+    "pricing": {
+      "title": "Preise — Paperwork ist kostenlos",
+      "description": "Ein Tarif. Null Euro. Ich habe Paperwork für mich gebaut – nutze es gern. Kostenlose PDF-Tools, ohne Anmeldung, und deine Dateien bleiben auf deinem Gerät."
+    },
+    "about": {
+      "title": "Über Paperwork — PDF-Tools für den Alltag",
+      "description": "Ein Personalausweis, eine Unterschrift und die Geschichte hinter Paperwork: kostenlose PDF-Tools, bei denen deine Dokumente auf deinem Gerät bleiben."
+    },
+    "changelog": {
+      "title": "Neuigkeiten — Was ist neu bei Paperwork",
+      "description": "Sieh dir an, was neu bei Paperwork ist: neue PDF-Tools, Offline-Nutzung und weitere Verbesserungen, das Neueste zuerst."
+    },
+    "privacy": {
+      "title": "Datenschutz — Paperwork",
+      "description": "So geht Paperwork mit deinen Daten um: PDFs werden im Browser verarbeitet und nie hochgeladen. Sieh nach, was auf deinem Gerät gespeichert ist, und lösche es."
+    },
+    "merge": {
+      "title": "PDF zusammenfügen — Paperwork",
+      "description": "Mehrere PDFs im Browser zu einem Dokument zusammenfügen. Kostenlos, ohne Anmeldung, und deine Dateien bleiben auf deinem Gerät."
+    },
+    "split": {
+      "title": "PDF teilen — Paperwork",
+      "description": "Seiten extrahieren oder ein PDF im Browser in einzelne Dateien teilen. Kostenlos, ohne Anmeldung und ohne Upload."
+    },
+    "compress": {
+      "title": "PDF komprimieren — Paperwork",
+      "description": "PDF-Dateigröße im Browser verringern. Komprimierungsstufe wählen und Datei herunterladen, ohne Anmeldung oder Upload."
+    },
+    "sign": {
+      "title": "PDF unterschreiben — Paperwork",
+      "description": "Unterschrift direkt im Browser zu einem PDF hinzufügen. Kostenlos, ohne Anmeldung, und deine Dokumente bleiben auf deinem Gerät."
+    },
+    "annotate": {
+      "title": "PDF kommentieren — Paperwork",
+      "description": "Text, Markierungen und Notizen im Browser zu PDFs hinzufügen. Kostenlos, ohne Anmeldung und ohne Upload."
+    },
+    "organize": {
+      "title": "PDF-Seiten ordnen — Paperwork",
+      "description": "PDF-Seiten direkt im Browser sortieren, drehen und entfernen. Kostenlos, ohne Anmeldung, und deine Dateien bleiben auf deinem Gerät."
+    },
+    "security": {
+      "title": "PDF entsperren und schützen — Paperwork",
+      "description": "Ein bekanntes PDF-Passwort entfernen oder im Browser einen Passwortschutz hinzufügen. Deine Dokumente bleiben auf deinem Gerät."
+    },
+    "redact": {
+      "title": "PDF schwärzen — Paperwork",
+      "description": "Vertrauliche Inhalte im Browser aus PDFs entfernen. Kostenlos, ohne Anmeldung, und deine Dokumente bleiben auf deinem Gerät."
+    },
+    "watermark": {
+      "title": "PDF Wasserzeichen hinzufügen — Paperwork",
+      "description": "Ein Text-Wasserzeichen im Browser zu deinem PDF hinzufügen. Kostenlos, ohne Anmeldung, und deine Dateien verlassen nie dein Gerät."
+    },
+    "pageNumbers": {
+      "title": "PDF Seitenzahlen einfügen — Paperwork",
+      "description": "Die Seiten deines PDFs direkt im Browser nummerieren. Kostenlos, ohne Anmeldung, und deine Dateien bleiben auf deinem Gerät."
+    },
+    "toImages": {
+      "title": "PDF in JPG oder PNG umwandeln — Paperwork",
+      "description": "PDF-Seiten direkt im Browser als PNG- oder JPG-Bilder speichern. Kostenlos, ohne Anmeldung, und deine Dateien verlassen nie dein Gerät."
+    },
+    "fromImages": {
+      "title": "Bilder in PDF umwandeln — Paperwork",
+      "description": "Fotos und Scans direkt im Browser zu einem PDF zusammenfassen. Kostenlos, ohne Anmeldung, und deine Bilder verlassen nie dein Gerät."
+    },
+    "notFound": {
+      "title": "Seite nicht gefunden — Paperwork",
+      "description": "Diese Seite gibt es nicht. Sieh dir die kostenlosen, privaten PDF-Tools von Paperwork an, um zu finden, was du brauchst."
+    },
+    "open": {
+      "title": "Mit Paperwork öffnen",
+      "description": "Wähle ein Tool für das PDF, das du mit Paperwork geöffnet hast."
+    }
+  }
+}

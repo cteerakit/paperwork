@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next"
 import { Link } from "@/lib/routing"
+import { toolGuide } from "@/lib/toolGuide"
 import { TOOLS, type ToolInfo } from "@/tools/registry"
 
 const related = {
@@ -19,13 +20,14 @@ const related = {
 
 export function ToolGuide({ tool }: { tool: ToolInfo["id"] }) {
   const { t } = useTranslation()
+  const { steps, faq } = toolGuide(tool, (key) => t(key))
   return (
     <section className="mx-auto mt-12 max-w-3xl space-y-6 border-t pt-8 text-sm leading-7">
       <div>
         <h2 className="text-lg font-semibold">{t("seo.howTo")}</h2>
         <ol className="mt-3 list-decimal space-y-2 pl-5 text-muted-foreground">
-          {["step1", "step2", "step3"].map((step) => (
-            <li key={step}>{t(`seo.tools.${tool}.${step}`)}</li>
+          {steps.map((step) => (
+            <li key={step}>{step}</li>
           ))}
         </ol>
       </div>
@@ -34,6 +36,17 @@ export function ToolGuide({ tool }: { tool: ToolInfo["id"] }) {
         <p className="mt-2 text-muted-foreground">
           {t(`seo.tools.${tool}.limitation`)}
         </p>
+      </div>
+      <div>
+        <h2 className="text-lg font-semibold">{t("seo.faqTitle")}</h2>
+        <div className="mt-3 space-y-4">
+          {faq.map(({ question, answer }) => (
+            <div key={question}>
+              <h3 className="font-medium">{question}</h3>
+              <p className="mt-1 text-muted-foreground">{answer}</p>
+            </div>
+          ))}
+        </div>
       </div>
       <div>
         <h2 className="text-lg font-semibold">{t("seo.privacyTitle")}</h2>

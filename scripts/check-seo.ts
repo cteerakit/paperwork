@@ -1,12 +1,6 @@
 import assert from "node:assert/strict"
 import { readFile } from "node:fs/promises"
 import { resolve } from "node:path"
-import en from "../src/i18n/locales/en.json" with { type: "json" }
-import es from "../src/i18n/locales/es.json" with { type: "json" }
-import ja from "../src/i18n/locales/ja.json" with { type: "json" }
-import th from "../src/i18n/locales/th.json" with { type: "json" }
-import vi from "../src/i18n/locales/vi.json" with { type: "json" }
-import zh from "../src/i18n/locales/zh.json" with { type: "json" }
 import {
   LANGUAGES,
   localizedPath,
@@ -16,18 +10,25 @@ import {
   pageText,
   pageUrl,
   SOCIAL_PAGES,
-  STRUCTURED_DATA,
   SITE_URL,
+  structuredData,
+  translator,
 } from "../src/lib/social.ts"
+import { isGuideTool, toolGuide } from "../src/lib/toolGuide.ts"
 
-const MESSAGES: Record<LanguageCode, Parameters<typeof pageText>[1]> = {
-  en,
-  th,
-  ja,
-  zh,
-  vi,
-  es,
-}
+const MESSAGES = Object.fromEntries(
+  await Promise.all(
+    LANGUAGES.map(async ({ code }) => [
+      code,
+      JSON.parse(
+        await readFile(
+          resolve(import.meta.dirname, `../src/i18n/locales/${code}.json`),
+          "utf8"
+        )
+      ) as Parameters<typeof pageText>[1],
+    ])
+  )
+) as Record<LanguageCode, Parameters<typeof pageText>[1]>
 
 const directory = resolve(
   import.meta.dirname,
@@ -86,11 +87,24 @@ for (const { code: language } of LANGUAGES) {
     )
     assert.ok(!html.includes('<div id="root"></div>'), `${url}: nonempty content`)
     assert.ok(!html.includes("seo.tools."), `${url}: translated content`)
+    const t = translator(MESSAGES[language]!)
     const jsonLd = html.match(
-      /<script id="application-jsonld" type="application\/ld\+json">(.*?)<\/script>/s
+      /<script id="structured-data" type="application\/ld\+json">(.*?)<\/script>/s
     )?.[1]
     assert.ok(jsonLd, `${url}: structured data exists`)
-    assert.deepEqual(JSON.parse(jsonLd), STRUCTURED_DATA, `${url}: valid structured data`)
+    const data = JSON.parse(jsonLd)
+    assert.deepEqual(data, structuredData(page, language, t), `${url}: valid structured data`)
+    const types = data["@graph"].flatMap((node: { "@type": string | string[] }) => node["@type"])
+    if (page.path !== "/") assert.ok(types.includes("BreadcrumbList"), `${url}: breadcrumb`)
+    if (isGuideTool(page.key)) {
+      for (const type of ["FAQPage", "HowTo"])
+        assert.ok(types.includes(type), `${url}: ${type} structured data`)
+      // Structured data must describe what visitors can read on the page.
+      const { steps, faq } = toolGuide(page.key, t)
+      assert.ok(faq.length >= 3, `${url}: enough questions`)
+      for (const text of [...steps, ...faq.flatMap(({ question, answer }) => [question, answer])])
+        assert.ok(html.includes(escapeHtml(text)), `${url}: shows "${text}"`)
+    }
     for (const [, href] of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
       if (href.startsWith("/"))
         assert.ok(paths.has(href), `${url}: internal link ${href} stays in ${language}`)
@@ -102,7 +116,7 @@ const missing = await readFile(resolve(directory, "404.html"), "utf8")
 assert.ok(missing.includes('name="robots" content="noindex, follow"'))
 assert.ok(!missing.includes('rel="canonical"'))
 assert.ok(!missing.includes('hreflang="'))
-assert.ok(!missing.includes('id="application-jsonld"'))
+assert.ok(!missing.includes('id="structured-data"'))
 assert.equal(missing.match(/<h1\b/g)?.length, 1)
 
 const sitemap = await readFile(resolve(directory, "sitemap.xml"), "utf8")

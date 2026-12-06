@@ -1,11 +1,6 @@
 import { resolve } from "node:path"
 import { createServer, type Plugin } from "vite"
 import en from "../src/i18n/locales/en.json" with { type: "json" }
-import es from "../src/i18n/locales/es.json" with { type: "json" }
-import ja from "../src/i18n/locales/ja.json" with { type: "json" }
-import th from "../src/i18n/locales/th.json" with { type: "json" }
-import vi from "../src/i18n/locales/vi.json" with { type: "json" }
-import zh from "../src/i18n/locales/zh.json" with { type: "json" }
 import {
   DEFAULT_LANGUAGE,
   LANGUAGES,
@@ -13,7 +8,6 @@ import {
   type LanguageCode,
 } from "../src/i18n/languages.ts"
 import {
-  applicationJsonLd,
   isIndexable,
   NOT_FOUND_PAGE,
   OPEN_PAGE,
@@ -24,16 +18,11 @@ import {
   SOCIAL_PAGES,
   socialPage,
   socialTags,
+  structuredDataJson,
+  translator,
 } from "../src/lib/social.ts"
 
-const MESSAGES: Record<LanguageCode, Parameters<typeof pageText>[1]> = {
-  en,
-  th,
-  ja,
-  zh,
-  vi,
-  es,
-}
+type Messages = Parameters<typeof pageText>[1]
 
 const escapeHtml = (value: string) =>
   value
@@ -43,9 +32,13 @@ const escapeHtml = (value: string) =>
     .replaceAll(">", "&gt;")
 
 /** The <head> tags of an app path in a language. */
-export function metadata(path: string, language: LanguageCode = DEFAULT_LANGUAGE) {
+export function metadata(
+  path: string,
+  language: LanguageCode = DEFAULT_LANGUAGE,
+  messages: Messages = en
+) {
   const page = socialPage(path)
-  const text = pageText(page, MESSAGES[language])
+  const text = pageText(page, messages)
   return [
     `<title>${escapeHtml(text.title)}</title>`,
     ...pageLinks(page, language).map(
@@ -54,7 +47,7 @@ export function metadata(path: string, language: LanguageCode = DEFAULT_LANGUAGE
     ),
     ...(isIndexable(page)
       ? [
-          `<script id="application-jsonld" type="application/ld+json">${applicationJsonLd()}</script>`,
+          `<script id="structured-data" type="application/ld+json">${structuredDataJson(page, language, translator(messages))}</script>`,
         ]
       : []),
     ...socialTags(page, language, text).map(
@@ -102,6 +95,7 @@ export function socialMetadata(): Plugin {
           server: { middlewareMode: true, watch: null },
           appType: "custom",
         })
+        let messages = {} as Record<LanguageCode, Messages>
         const render = async (
           path: string,
           language: LanguageCode,
@@ -111,15 +105,18 @@ export function socialMetadata(): Plugin {
             this.error("Static page rendering did not produce HTML.")
           return template
             .replace('<html lang="en">', `<html lang="${language}">`)
-            .replace(metadata("/"), metadata(path, language))
+            .replace(metadata("/"), metadata(path, language, messages[language]))
             .replace('<div id="root"></div>', () => `<div id="root">${content}</div>`)
         }
         try {
-          const { renderPage } = await server.ssrLoadModule(
+          const { renderPage, MESSAGES } = await server.ssrLoadModule(
             "/src/entry-static.tsx"
           )
           if (typeof renderPage !== "function")
             this.error("Missing static page renderer.")
+          for (const { code } of LANGUAGES)
+            if (!MESSAGES?.[code]) this.error(`Missing strings for ${code}.`)
+          messages = MESSAGES
           for (const { code: language } of LANGUAGES) {
             for (const page of [...SOCIAL_PAGES, OPEN_PAGE]) {
               // The open page depends on files only the browser has, so it ships as an empty shell.

@@ -12,6 +12,7 @@
     "privacyTitle": "Free, private PDF processing",
     "privacy": "Paperwork processes PDFs in your browser, without uploading your documents. No account or payment is required. Download the result to keep your changes, and keep a copy of your original. Large documents may take longer or exceed your device’s available memory.",
     "related": "Related PDF tools",
+    "faqTitle": "Frequently asked questions",
     "workspacePlaceholder": "Enable JavaScript to choose a PDF and use the tool. Your documents are processed on your device. Instructions are below.",
     "notFoundTitle": "Page not found",
     "notFoundDescription": "This page doesn’t exist. Browse the PDF tools to find what you need.",
@@ -20,73 +21,193 @@
         "step1": "Choose the PDF you want to convert.",
         "step2": "Pick PNG or JPG, a resolution, and which pages to export.",
         "step3": "Download the image, or a ZIP file when you export several pages.",
-        "limitation": "Each page becomes a flat picture, so text in the images can’t be selected. Very large pages are scaled down to fit your browser’s limits."
+        "limitation": "Each page becomes a flat picture, so text in the images can’t be selected. Very large pages are scaled down to fit your browser’s limits.",
+        "faq": {
+          "q1": "Should I choose PNG or JPG?",
+          "a1": "PNG keeps text and graphics sharp but makes larger files. JPG makes smaller files and works best for photos, and you can set its quality.",
+          "q2": "Which resolution should I use?",
+          "a2": "72 dpi suits screens, 150 dpi is a good standard, and 300 dpi is for printing. Higher resolutions make larger images and need more memory.",
+          "q3": "Can I convert only some pages?",
+          "a3": "Yes. Enter the pages to export, such as 1-3, 5. Several images download together as a ZIP file.",
+          "q4": "Can I select the text in the images?",
+          "a4": "No. Each page becomes a flat picture. To keep selectable text, share the PDF itself, or use Split PDF to send only the pages you need."
+        }
       },
       "fromImages": {
         "step1": "Choose the images you want in your PDF, such as photos or scans.",
         "step2": "Drag them into order, then pick a page size and margin.",
         "step3": "Create the PDF and download it, or continue in another tool.",
-        "limitation": "Each image becomes one page, and text in the images can’t be selected or searched. Formats your browser can’t open, such as HEIC outside Safari, need converting first."
+        "limitation": "Each image becomes one page, and text in the images can’t be selected or searched. Formats your browser can’t open, such as HEIC outside Safari, need converting first.",
+        "faq": {
+          "q1": "Which image formats can I use?",
+          "a1": "Any image your browser can open, such as JPG, PNG, WebP and GIF. Safari opens iPhone HEIC photos; in other browsers, convert them to JPG first.",
+          "q2": "Can I combine several photos into one PDF?",
+          "a2": "Yes. Choose all the images, drag them into order, and each image becomes one page of a single PDF.",
+          "q3": "What page size will the PDF have?",
+          "a3": "A4, Letter, or the same size as each image. With A4 and Letter, each image is fitted onto the page and turned to match it, with no margin, a small one or a large one.",
+          "q4": "Will the text in my photos be searchable?",
+          "a4": "No. Paperwork doesn’t run text recognition (OCR), so text in your images stays part of the picture."
+        }
       },
       "merge": {
         "step1": "Choose the PDF files you want to combine.",
         "step2": "Drag the files into the order you want in the final document.",
         "step3": "Merge the files and download the combined PDF.",
-        "limitation": "Unlock password-protected files before merging. Check the page order in your downloaded document."
+        "limitation": "Unlock password-protected files before merging. Check the page order in your downloaded document.",
+        "faq": {
+          "q1": "Are my PDFs uploaded when I merge them?",
+          "a1": "No. Paperwork merges your PDFs inside your browser, so the files never leave your device. The site’s security policy only lets the app connect to Paperwork itself, and it never sends your documents there.",
+          "q2": "Can I merge only some pages from each PDF?",
+          "a2": "Yes. Enter page ranges for any file, such as 1-3, 5, 8-, to include only those pages. Leave the field empty to include every page.",
+          "q3": "Are bookmarks kept when I merge PDFs?",
+          "a3": "Yes. The merged PDF keeps the bookmarks and document metadata of the original files.",
+          "q4": "Can I merge password-protected PDFs?",
+          "a4": "Not directly. Remove the password first in Unlock and protect PDF, using the password you already know, then merge the unlocked copy."
+        }
       },
       "split": {
         "step1": "Choose the PDF you want to split.",
         "step2": "Extract page ranges, split into fixed-size chunks, or create one file per page.",
         "step3": "Download the extracted PDF or the archive of split files.",
-        "limitation": "Page numbers start at 1. Use ranges such as 1-3, 5, 8- to select pages; they must exist in the document."
+        "limitation": "Page numbers start at 1. Use ranges such as 1-3, 5, 8- to select pages; they must exist in the document.",
+        "faq": {
+          "q1": "How do I extract specific pages from a PDF?",
+          "a1": "Choose By page ranges and enter the pages you want, such as 2-4. Each comma starts a new file, so 1-3, 4-6 creates two PDFs.",
+          "q2": "Can I split a PDF into single pages?",
+          "a2": "Yes. Choose Every page to make one file per page, or Every few pages to start a new file every N pages. Several files download together as a ZIP archive.",
+          "q3": "Does splitting a PDF reduce its quality?",
+          "a3": "No. Pages are copied as they are, so text stays selectable and images keep their original quality.",
+          "q4": "Are my files uploaded when I split a PDF?",
+          "a4": "No. Splitting happens in your browser and your PDF never leaves your device. After your first visit, it also works offline."
+        }
       },
       "compress": {
         "step1": "Choose the PDF whose file size you want to reduce.",
         "step2": "Choose light, medium, or strong compression and run it.",
         "step3": "Compare the resulting size and download the smaller PDF when available.",
-        "limitation": "Some PDFs are already optimized and won’t get smaller. Strong compression turns pages into images, which removes selectable text and may reduce visual quality."
+        "limitation": "Some PDFs are already optimized and won’t get smaller. Strong compression turns pages into images, which removes selectable text and may reduce visual quality.",
+        "faq": {
+          "q1": "How much smaller will my PDF get?",
+          "a1": "It depends on what’s inside. PDFs with large photos or scans usually shrink the most, while text-only or already optimized files may hardly change. Paperwork shows the size before and after so you can decide whether to download.",
+          "q2": "What’s the difference between the compression levels?",
+          "a2": "Light cleans up the file without changing its content. Recommended scales large images down to 1600 pixels and re-saves them as JPEG. Strong turns each page into an image for the smallest file. Custom lets you choose the image size and quality.",
+          "q3": "Will the text still be selectable after compressing?",
+          "a3": "With Light, Recommended and Custom, yes. Strong compression turns every page into a picture, so text can no longer be selected, searched or copied.",
+          "q4": "How do I make a PDF small enough to email?",
+          "a4": "Start with Recommended and check the new size. If the file is still above your email provider’s attachment limit, often 20 to 25 MB, try Custom with a smaller image size, or Strong."
+        }
       },
       "sign": {
         "step1": "Choose a PDF, then draw, type, or import your signature.",
         "step2": "Place and resize the signature on the page where it belongs.",
         "step3": "Download the signed PDF and check the signature placement.",
-        "limitation": "This adds a visible signature, not a certificate-based digital signature. Check the recipient’s signing requirements before using it."
+        "limitation": "This adds a visible signature, not a certificate-based digital signature. Check the recipient’s signing requirements before using it.",
+        "faq": {
+          "q1": "Is this a legally valid electronic signature?",
+          "a1": "Paperwork adds a visible image of your signature to the PDF. Many everyday documents accept this, but it isn’t a certificate-based digital signature. If the recipient requires a verified digital signature, use a service that issues one.",
+          "q2": "How do I create my signature?",
+          "a2": "Draw it with a mouse, finger or stylus, type your name, or upload an image of your signature. A PNG with a transparent background works best.",
+          "q3": "Can I save my signature for next time?",
+          "a3": "Yes. Save signatures, initials and stamps on this device and place them again in Sign or Annotate. They’re stored only in your browser, and you can delete them on the Privacy page.",
+          "q4": "Can I sign a PDF on my phone?",
+          "a4": "Yes. Paperwork works in mobile browsers and you can draw your signature with your finger. You can also install it from your browser to use it like an app."
+        }
       },
       "annotate": {
         "step1": "Choose a PDF and navigate to the page you want to annotate.",
         "step2": "Add text, highlights, notes, or shapes, and adjust their placement.",
         "step3": "Download the annotated PDF to save your additions.",
-        "limitation": "Annotations add to the document; they don’t edit its original text. Use the redaction tool to remove sensitive text instead of covering it with a shape."
+        "limitation": "Annotations add to the document; they don’t edit its original text. Use the redaction tool to remove sensitive text instead of covering it with a shape.",
+        "faq": {
+          "q1": "What can I add to a PDF?",
+          "a1": "Text, highlights, rectangles, ellipses, lines, arrows, freehand drawings, images and sticky notes. Select any object to move, resize or restyle it before you download.",
+          "q2": "Can I add text in Thai, Chinese, Japanese or other languages?",
+          "a2": "Yes. Text is shaped properly for Thai, Chinese, Japanese, Korean, Arabic and other scripts, so characters and marks appear as they should.",
+          "q3": "Will my annotations show up in other PDF viewers?",
+          "a3": "Yes. Text, shapes and drawings become part of the page, so they look the same in any viewer. Sticky notes are saved as PDF comments, which appear in the comments panel of PDF viewers.",
+          "q4": "What happens if I close the tab before downloading?",
+          "a4": "Paperwork saves your annotations on this device as you work and restores them when you open the same PDF again. Autosaved annotations are deleted after 7 days."
+        }
       },
       "organize": {
         "step1": "Choose the PDF whose pages you want to arrange.",
         "step2": "Reorder, rotate, or remove pages using the page thumbnails.",
         "step3": "Download the reorganized PDF and review its page order.",
-        "limitation": "Keep at least one page in the document. Removing a page from the output doesn’t change your original file."
+        "limitation": "Keep at least one page in the document. Removing a page from the output doesn’t change your original file.",
+        "faq": {
+          "q1": "How do I reorder the pages of a PDF?",
+          "a1": "Drag the page thumbnails into the order you want, then download the new PDF.",
+          "q2": "Can I rotate a single page?",
+          "a2": "Yes. Select the page and rotate it left or right. Click several pages to rotate, duplicate or delete them together.",
+          "q3": "Can I add pages to a PDF?",
+          "a3": "Yes. Insert a blank page, insert the pages of another PDF, or duplicate pages that are already there.",
+          "q4": "Does organizing pages change my original file?",
+          "a4": "No. Paperwork creates a new PDF for you to download, and your original file stays as it was."
+        }
       },
       "security": {
         "step1": "Choose unlock, protect or remove hidden information, then select your PDF.",
         "step2": "Enter the current password when required. To protect a file, enter and confirm a new password.",
         "step3": "Process the document and download the resulting PDF.",
-        "limitation": "Unlocking requires the password when the document needs one; this tool doesn’t recover forgotten passwords. Keep any new password somewhere safe."
+        "limitation": "Unlocking requires the password when the document needs one; this tool doesn’t recover forgotten passwords. Keep any new password somewhere safe.",
+        "faq": {
+          "q1": "Can I remove a password from a PDF?",
+          "a1": "Yes, if you know it. Enter the current password and Paperwork saves a copy without password protection. It can’t recover or bypass a forgotten password.",
+          "q2": "How do I password-protect a PDF?",
+          "a2": "Choose Protect PDF, enter a new password twice, and download the protected copy. Anyone opening it will need the password, so keep it somewhere safe.",
+          "q3": "What does removing hidden information do?",
+          "a3": "It saves a copy without document properties, XMP metadata, bookmarks, tags, scripts and attached files, which can reveal more than you intend. Page content, links and form fields are kept.",
+          "q4": "Is my password sent anywhere?",
+          "a4": "No. Your password and your PDF are used only inside your browser, on your device."
+        }
       },
       "redact": {
         "step1": "Choose a PDF and open the page containing sensitive text.",
         "step2": "Select the text you want to remove and review the marked areas.",
         "step3": "Download the redacted PDF and check it before sharing.",
-        "limitation": "This tool supports text redaction and rejects areas that overlap images. It isn’t suitable for removing information from scanned images. Review every page for other sensitive content."
+        "limitation": "This tool supports text redaction and rejects areas that overlap images. It isn’t suitable for removing information from scanned images. Review every page for other sensitive content.",
+        "faq": {
+          "q1": "Is redacted text really removed from the PDF?",
+          "a1": "Yes. The selected text is deleted from the PDF and a black bar is drawn in its place, so it can’t be copied, searched or revealed by moving the bar. A black box drawn in an ordinary editor often leaves the text underneath.",
+          "q2": "Can I find and redact every email address or phone number?",
+          "a2": "Yes. Search for text or a pattern (regular expression), or use quick find for emails, phone numbers, Thai ID numbers and card numbers. Review the matches, then redact them all at once.",
+          "q3": "Can I redact a scanned document?",
+          "a3": "No. Redaction works on selectable PDF text, so it can’t remove content from scanned pages or other images.",
+          "q4": "Can redaction also remove metadata?",
+          "a4": "Yes. Turn on Remove hidden information to also remove document properties, XMP metadata, bookmarks, tags, scripts and attached files, which can repeat the text you redact."
+        }
       },
       "watermark": {
         "step1": "Choose a PDF and enter the text for your watermark.",
         "step2": "Adjust its appearance and choose the pages to watermark.",
         "step3": "Apply the watermark and download the result.",
-        "limitation": "A watermark adds visible text; it doesn’t prevent copying or remove the underlying content. Use redaction for supported sensitive text."
+        "limitation": "A watermark adds visible text; it doesn’t prevent copying or remove the underlying content. Use redaction for supported sensitive text.",
+        "faq": {
+          "q1": "Can I use my logo as a watermark?",
+          "a1": "Yes. Choose Image or logo, pick an image, then drag and resize it. It’s added at the same spot on every page you choose.",
+          "q2": "Can I repeat a text watermark across the page?",
+          "a2": "Yes. Choose Repeat to tile the text across each page, or Center for a single watermark. You can also set the font, size, angle, color and opacity.",
+          "q3": "Does a watermark stop people from copying my PDF?",
+          "a3": "No. A watermark adds visible text or an image, but the original content stays in the file. Use it to mark a document’s owner or status, such as CONFIDENTIAL or DRAFT.",
+          "q4": "Can I write a watermark in Thai or another language?",
+          "a4": "Yes. Text watermarks support Thai, Chinese, Arabic and other languages. Press Enter to add a new line."
+        }
       },
       "pageNumbers": {
         "step1": "Choose the PDF you want to number.",
         "step2": "Choose the number format, position, starting number, and page range.",
         "step3": "Apply the numbering and download your PDF.",
-        "limitation": "New numbers are added over the page content. They don’t replace existing page numbers, so check their placement before sharing."
+        "limitation": "New numbers are added over the page content. They don’t replace existing page numbers, so check their placement before sharing.",
+        "faq": {
+          "q1": "Can I use a format like “Page 1 of 10”?",
+          "a1": "Yes. Write any format, using {n} for the page number and {total} for the last number. You can write it in any language.",
+          "q2": "Can I leave the cover page without a number?",
+          "a2": "Yes. Choose the page range to number and the number to start at. For example, number pages 2- and start at 1.",
+          "q3": "Where can the page numbers go?",
+          "a3": "At the top or bottom of the page, on the left, in the center or on the right. You can also change the font size and color.",
+          "q4": "Will this replace the page numbers already in my PDF?",
+          "a4": "No. New numbers are added on top of the page content. If your PDF already has numbers, check the result so they don’t overlap."
+        }
       }
     }
   },

@@ -2,12 +2,12 @@ import { useEffect } from "react"
 import { useTranslation } from "react-i18next"
 import { useRouteLanguage } from "@/lib/routing"
 import {
-  applicationJsonLd,
   isIndexable,
   pageLinks,
   pageText,
   socialPage,
   socialTags,
+  structuredDataJson,
 } from "@/lib/social"
 
 export function PageMetadata() {
@@ -41,14 +41,15 @@ export function PageMetadata() {
       document.head.appendChild(link)
     }
 
-    const structuredData = document.getElementById("application-jsonld")
+    const structuredData = document.getElementById("structured-data")
     if (!isIndexable(page)) structuredData?.remove()
-    else if (!structuredData) {
-      const script = document.createElement("script")
-      script.id = "application-jsonld"
-      script.type = "application/ld+json"
-      script.textContent = applicationJsonLd()
-      document.head.appendChild(script)
+    // Until the language's strings load, keep the prerendered data, which is already in that language.
+    else if (i18n.resolvedLanguage === language) {
+      const script = structuredData ?? document.createElement("script")
+      script.id = "structured-data"
+      script.setAttribute("type", "application/ld+json")
+      script.textContent = structuredDataJson(page, language, (key) => t(key))
+      if (!structuredData) document.head.appendChild(script)
     }
 
     for (const tag of socialTags(page, language, text)) {

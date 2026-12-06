@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 import { renderPage } from "@/entry-static"
 import en from "@/i18n/locales/en.json"
 import th from "@/i18n/locales/th.json"
+import { MESSAGES } from "@/i18n/messages"
 import { LANGUAGES, localizedPath, splitLanguage } from "@/i18n/languages"
 import {
   NOT_FOUND_PAGE,
@@ -11,6 +12,8 @@ import {
   SOCIAL_PAGES,
   socialPage,
   socialTags,
+  structuredData,
+  translator,
 } from "@/lib/social"
 import { TOOLS } from "@/tools/registry"
 
@@ -30,25 +33,43 @@ describe("public page content", () => {
     }
   )
 
-  it.each(TOOLS)(
-    "includes English and Thai instructions for $id",
-    async ({ id, path }) => {
-      for (const [language, messages] of [
-        ["en", en],
-        ["th", th],
-      ] as const) {
-        const html = await renderPage(path, language)
-        expect(html).toContain(messages.tools[id].title)
-        for (const instruction of Object.values(messages.seo.tools[id])) {
-          expect(html).toContain(
-            instruction.replaceAll("&", "&amp;").replaceAll("'", "&#x27;")
-          )
-        }
-        expect(html).toContain(messages.seo.privacyTitle)
-        expect(html.match(/<li><a /g)?.length).toBe(3)
-      }
-    }
-  )
+  // How React writes text into HTML.
+  const escaped = (text: string) =>
+    text
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#x27;")
+
+  describe.each(LANGUAGES.map(({ code }) => code))("in %s", (language) => {
+    const messages = MESSAGES[language]
+
+    it.each(TOOLS)("shows the guide and questions for $id", async ({ id, path }) => {
+      const html = await renderPage(path, language)
+      expect(html).toContain(escaped(messages.tools[id].title))
+      expect(html).toContain(escaped(messages.seo.faqTitle))
+      const { faq, ...guide } = messages.seo.tools[id]
+      for (const text of [...Object.values(guide), ...Object.values(faq)])
+        expect(html).toContain(escaped(text))
+      expect(html).toContain(escaped(messages.seo.privacyTitle))
+      expect(html.match(/<li><a /g)?.length).toBe(3)
+    })
+
+    it.each(TOOLS)("repeats the questions for $id in its structured data", ({ path, id }) => {
+      const graph = structuredData(socialPage(path), language, translator(messages))["@graph"]
+      const page = graph.find((node) => [node["@type"]].flat().includes("FAQPage"))
+      const own = messages.seo.tools[id].faq
+      expect(page).toMatchObject({
+        inLanguage: LANGUAGES.find(({ code }) => code === language)!.hreflang,
+        mainEntity: [1, 2, 3, 4].map((n) => ({
+          "@type": "Question",
+          name: own[`q${n}` as keyof typeof own],
+          acceptedAnswer: { "@type": "Answer", text: own[`a${n}` as keyof typeof own] },
+        })),
+      })
+    })
+  })
 
   it("renders a missing page instead of the home page", async () => {
     const html = await renderPage("/does-not-exist")

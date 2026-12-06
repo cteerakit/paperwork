@@ -6,13 +6,8 @@ import { AppFooter } from "@/components/AppFooter"
 import { AppHeader } from "@/components/AppHeader"
 import { ThemeProvider } from "@/components/theme-provider"
 import { ToolLayout } from "@/components/ToolLayout"
-import en from "@/i18n/locales/en.json"
-import es from "@/i18n/locales/es.json"
-import ja from "@/i18n/locales/ja.json"
-import th from "@/i18n/locales/th.json"
-import vi from "@/i18n/locales/vi.json"
-import zh from "@/i18n/locales/zh.json"
 import { localizedPath, type LanguageCode } from "@/i18n/languages"
+import { MESSAGES } from "@/i18n/messages"
 import { About } from "@/pages/About"
 import { Changelog } from "@/pages/Changelog"
 import { NotFound } from "@/pages/NotFound"
@@ -21,20 +16,18 @@ import { Privacy } from "@/pages/Privacy"
 import { Home } from "@/tools/Home"
 import { TOOLS } from "@/tools/registry"
 
+/** Every language's strings, for the build's <head> tags. */
+export { MESSAGES }
+
 /** Renders an app path ("/merge") as it appears at its URL in `language` ("/th/merge"). */
 export async function renderPage(path: string, language: LanguageCode = "en") {
   const i18n = createInstance()
   await i18n.init({
     lng: language,
     fallbackLng: "en",
-    resources: {
-      en: { translation: en },
-      th: { translation: th },
-      ja: { translation: ja },
-      zh: { translation: zh },
-      vi: { translation: vi },
-      es: { translation: es },
-    },
+    resources: Object.fromEntries(
+      Object.entries(MESSAGES).map(([code, translation]) => [code, { translation }])
+    ),
     interpolation: { escapeValue: false },
   })
   const tool = TOOLS.find((tool) => tool.path === path)

@@ -26,14 +26,20 @@ describe("initial language selection", () => {
   it.each([
     { languages: ["th-TH", "en-US"], expected: "th" },
     { languages: ["en-GB", "th-TH"], expected: "en" },
-    { languages: ["fr-FR", "th-TH"], expected: "th" },
+    { languages: ["it-IT", "th-TH"], expected: "th" },
     { languages: ["ja-JP", "en-US"], expected: "ja" },
     { languages: ["zh-CN", "en-US"], expected: "zh" },
     { languages: ["zh-SG"], expected: "zh" },
     { languages: ["vi-VN"], expected: "vi" },
     { languages: ["es-MX", "en-US"], expected: "es" },
     { languages: ["es-419"], expected: "es" },
-    { languages: ["fr-FR"], expected: "en" },
+    { languages: ["pt-BR"], expected: "pt" },
+    { languages: ["pt-PT", "en-US"], expected: "pt" },
+    { languages: ["id-ID"], expected: "id" },
+    { languages: ["fr-CA", "en-US"], expected: "fr" },
+    { languages: ["de-AT"], expected: "de" },
+    { languages: ["ko-KR", "en-US"], expected: "ko" },
+    { languages: ["it-IT"], expected: "en" },
     { languages: [], expected: "en" },
   ])("selects $expected for browser preferences $languages", async ({ languages, expected }) => {
     const { i18n } = await openSite(languages)

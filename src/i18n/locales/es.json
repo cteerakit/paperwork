@@ -12,6 +12,7 @@
     "privacyTitle": "Procesamiento de PDF gratuito y privado",
     "privacy": "Paperwork procesa los PDF en tu navegador, sin subir tus documentos. No hace falta crear una cuenta ni pagar. Descarga el resultado para conservar tus cambios y guarda una copia del original. Los documentos grandes pueden tardar más o superar la memoria disponible de tu dispositivo.",
     "related": "Herramientas de PDF relacionadas",
+    "faqTitle": "Preguntas frecuentes",
     "workspacePlaceholder": "Activa JavaScript para elegir un PDF y usar la herramienta. Tus documentos se procesan en tu dispositivo. Las instrucciones están más abajo.",
     "notFoundTitle": "Página no encontrada",
     "notFoundDescription": "Esta página no existe. Explora las herramientas de PDF para encontrar lo que necesitas.",
@@ -20,73 +21,193 @@
         "step1": "Elige el PDF que quieres convertir.",
         "step2": "Elige PNG o JPG, una resolución y las páginas que quieres exportar.",
         "step3": "Descarga la imagen, o un archivo ZIP si exportas varias páginas.",
-        "limitation": "Cada página se convierte en una imagen plana, así que el texto de las imágenes no se puede seleccionar. Las páginas muy grandes se reducen para ajustarse a los límites de tu navegador."
+        "limitation": "Cada página se convierte en una imagen plana, así que el texto de las imágenes no se puede seleccionar. Las páginas muy grandes se reducen para ajustarse a los límites de tu navegador.",
+        "faq": {
+          "q1": "¿Elijo PNG o JPG?",
+          "a1": "PNG mantiene nítidos el texto y los gráficos, pero genera archivos más grandes. JPG genera archivos más pequeños, funciona mejor con fotos y permite ajustar la calidad.",
+          "q2": "¿Qué resolución debo usar?",
+          "a2": "72 ppp sirve para pantallas, 150 ppp es un buen estándar y 300 ppp es para imprimir. Las resoluciones más altas generan imágenes más grandes y necesitan más memoria.",
+          "q3": "¿Puedo convertir solo algunas páginas?",
+          "a3": "Sí. Escribe las páginas que quieres exportar, como 1-3, 5. Si hay varias imágenes, se descargan juntas en un archivo ZIP.",
+          "q4": "¿Puedo seleccionar el texto de las imágenes?",
+          "a4": "No. Cada página se convierte en una imagen plana. Para conservar el texto seleccionable, comparte el propio PDF o usa Dividir PDF para enviar solo las páginas que necesitas."
+        }
       },
       "fromImages": {
         "step1": "Elige las imágenes que quieres en tu PDF, como fotos o escaneos.",
         "step2": "Arrástralas para ordenarlas y elige un tamaño de página y un margen.",
         "step3": "Crea el PDF y descárgalo, o continúa en otra herramienta.",
-        "limitation": "Cada imagen se convierte en una página, y el texto de las imágenes no se puede seleccionar ni buscar. Los formatos que tu navegador no puede abrir, como HEIC fuera de Safari, deben convertirse primero."
+        "limitation": "Cada imagen se convierte en una página, y el texto de las imágenes no se puede seleccionar ni buscar. Los formatos que tu navegador no puede abrir, como HEIC fuera de Safari, deben convertirse primero.",
+        "faq": {
+          "q1": "¿Qué formatos de imagen puedo usar?",
+          "a1": "Cualquier imagen que tu navegador pueda abrir, como JPG, PNG, WebP y GIF. Safari abre las fotos HEIC del iPhone; en otros navegadores, conviértelas antes a JPG.",
+          "q2": "¿Puedo juntar varias fotos en un solo PDF?",
+          "a2": "Sí. Elige todas las imágenes, arrástralas para ordenarlas y cada una se convierte en una página de un mismo PDF.",
+          "q3": "¿Qué tamaño de página tendrá el PDF?",
+          "a3": "A4, Carta o el mismo tamaño que cada imagen. Con A4 y Carta, cada imagen se ajusta a la página y se gira para coincidir con ella, sin margen, con uno pequeño o con uno grande.",
+          "q4": "¿Se podrá buscar el texto de mis fotos?",
+          "a4": "No. Paperwork no hace reconocimiento de texto (OCR), así que el texto de tus imágenes sigue formando parte de la imagen."
+        }
       },
       "merge": {
         "step1": "Elige los archivos PDF que quieres combinar.",
         "step2": "Arrastra los archivos al orden que quieres en el documento final.",
         "step3": "Une los archivos y descarga el PDF combinado.",
-        "limitation": "Desbloquea los archivos protegidos con contraseña antes de unirlos. Revisa el orden de las páginas en el documento descargado."
+        "limitation": "Desbloquea los archivos protegidos con contraseña antes de unirlos. Revisa el orden de las páginas en el documento descargado.",
+        "faq": {
+          "q1": "¿Se suben mis PDF al unirlos?",
+          "a1": "No. Paperwork une tus PDF dentro del navegador, así que los archivos nunca salen de tu dispositivo. La política de seguridad del sitio solo permite que la aplicación se conecte con el propio Paperwork, y nunca envía tus documentos allí.",
+          "q2": "¿Puedo unir solo algunas páginas de cada PDF?",
+          "a2": "Sí. Escribe rangos de páginas para cualquier archivo, como 1-3, 5, 8-, para incluir solo esas páginas. Deja el campo vacío para incluirlas todas.",
+          "q3": "¿Se conservan los marcadores al unir PDF?",
+          "a3": "Sí. El PDF unido conserva los marcadores y los metadatos de los archivos originales.",
+          "q4": "¿Puedo unir PDF protegidos con contraseña?",
+          "a4": "No directamente. Primero quita la contraseña en Desbloquear y proteger PDF con la contraseña que ya conoces y después une la copia desbloqueada."
+        }
       },
       "split": {
         "step1": "Elige el PDF que quieres dividir.",
         "step2": "Extrae rangos de páginas, divide en bloques de tamaño fijo o crea un archivo por página.",
         "step3": "Descarga el PDF extraído o el archivo comprimido con los archivos divididos.",
-        "limitation": "Los números de página empiezan en 1. Usa rangos como 1-3, 5, 8- para seleccionar páginas; deben existir en el documento."
+        "limitation": "Los números de página empiezan en 1. Usa rangos como 1-3, 5, 8- para seleccionar páginas; deben existir en el documento.",
+        "faq": {
+          "q1": "¿Cómo extraigo páginas concretas de un PDF?",
+          "a1": "Elige Por rangos de páginas y escribe las páginas que quieres, como 2-4. Cada coma empieza un archivo nuevo, así que 1-3, 4-6 crea dos PDF.",
+          "q2": "¿Puedo dividir un PDF en páginas sueltas?",
+          "a2": "Sí. Elige Cada página para crear un archivo por página, o Cada pocas páginas para empezar un archivo nuevo cada N páginas. Si hay varios archivos, se descargan juntos en un archivo ZIP.",
+          "q3": "¿Dividir un PDF reduce su calidad?",
+          "a3": "No. Las páginas se copian tal cual, así que el texto sigue siendo seleccionable y las imágenes mantienen su calidad original.",
+          "q4": "¿Se suben mis archivos al dividir un PDF?",
+          "a4": "No. La división se hace en tu navegador y el PDF nunca sale de tu dispositivo. Después de tu primera visita, también funciona sin conexión."
+        }
       },
       "compress": {
         "step1": "Elige el PDF cuyo tamaño de archivo quieres reducir.",
         "step2": "Elige compresión ligera, media o fuerte y ejecútala.",
         "step3": "Compara el tamaño resultante y descarga el PDF más pequeño cuando esté disponible.",
-        "limitation": "Algunos PDF ya están optimizados y no se reducirán. La compresión fuerte convierte las páginas en imágenes, lo que elimina el texto seleccionable y puede reducir la calidad visual."
+        "limitation": "Algunos PDF ya están optimizados y no se reducirán. La compresión fuerte convierte las páginas en imágenes, lo que elimina el texto seleccionable y puede reducir la calidad visual.",
+        "faq": {
+          "q1": "¿Cuánto más pequeño quedará mi PDF?",
+          "a1": "Depende de su contenido. Los PDF con fotos o escaneos grandes suelen reducirse más, mientras que los que solo tienen texto o ya están optimizados pueden apenas cambiar. Paperwork muestra el tamaño antes y después para que decidas si descargarlo.",
+          "q2": "¿Qué diferencia hay entre los niveles de compresión?",
+          "a2": "Ligera limpia el archivo sin cambiar su contenido. Recomendada reduce las imágenes grandes a 1600 píxeles y las vuelve a guardar como JPEG. Fuerte convierte cada página en una imagen para obtener el archivo más pequeño. Personalizada te deja elegir el tamaño y la calidad de las imágenes.",
+          "q3": "¿El texto sigue siendo seleccionable después de comprimir?",
+          "a3": "Con Ligera, Recomendada y Personalizada, sí. La compresión Fuerte convierte cada página en una imagen, así que el texto ya no se puede seleccionar, buscar ni copiar.",
+          "q4": "¿Cómo hago un PDF lo bastante pequeño para enviarlo por correo?",
+          "a4": "Empieza con Recomendada y revisa el nuevo tamaño. Si el archivo sigue superando el límite de adjuntos de tu proveedor de correo, que suele ser de 20 a 25 MB, prueba Personalizada con un tamaño de imagen menor, o Fuerte."
+        }
       },
       "sign": {
         "step1": "Elige un PDF y luego dibuja, escribe o importa tu firma.",
         "step2": "Coloca la firma en la página donde corresponde y ajusta su tamaño.",
         "step3": "Descarga el PDF firmado y comprueba la posición de la firma.",
-        "limitation": "Esto añade una firma visible, no una firma digital basada en certificado. Comprueba los requisitos de firma del destinatario antes de usarla."
+        "limitation": "Esto añade una firma visible, no una firma digital basada en certificado. Comprueba los requisitos de firma del destinatario antes de usarla.",
+        "faq": {
+          "q1": "¿Es una firma electrónica válida legalmente?",
+          "a1": "Paperwork añade al PDF una imagen visible de tu firma. Muchos documentos cotidianos la aceptan, pero no es una firma digital basada en certificados. Si el destinatario exige una firma digital verificable, usa un servicio que la emita.",
+          "q2": "¿Cómo creo mi firma?",
+          "a2": "Dibújala con el ratón, el dedo o un lápiz óptico, escribe tu nombre o sube una imagen de tu firma. Un PNG con fondo transparente da el mejor resultado.",
+          "q3": "¿Puedo guardar mi firma para la próxima vez?",
+          "a3": "Sí. Guarda firmas, iniciales y sellos en este dispositivo y vuelve a colocarlos en Firmar o Anotar. Solo se guardan en tu navegador y puedes borrarlos en la página de Privacidad.",
+          "q4": "¿Puedo firmar un PDF desde el móvil?",
+          "a4": "Sí. Paperwork funciona en navegadores móviles y puedes dibujar tu firma con el dedo. También puedes instalarlo desde el navegador para usarlo como una aplicación."
+        }
       },
       "annotate": {
         "step1": "Elige un PDF y ve a la página que quieres anotar.",
         "step2": "Añade texto, resaltados, notas o formas y ajusta su posición.",
         "step3": "Descarga el PDF anotado para guardar lo que añadiste.",
-        "limitation": "Las anotaciones se suman al documento; no editan su texto original. Usa la herramienta de tachado para eliminar texto sensible en lugar de taparlo con una forma."
+        "limitation": "Las anotaciones se suman al documento; no editan su texto original. Usa la herramienta de tachado para eliminar texto sensible en lugar de taparlo con una forma.",
+        "faq": {
+          "q1": "¿Qué puedo añadir a un PDF?",
+          "a1": "Texto, resaltados, rectángulos, elipses, líneas, flechas, dibujos a mano alzada, imágenes y notas adhesivas. Selecciona cualquier objeto para moverlo, cambiar su tamaño o su estilo antes de descargar.",
+          "q2": "¿Puedo escribir en tailandés, chino, japonés u otros idiomas?",
+          "a2": "Sí. El texto se compone correctamente en tailandés, chino, japonés, coreano, árabe y otras escrituras, así que los caracteres y signos aparecen como deben.",
+          "q3": "¿Se verán mis anotaciones en otros visores de PDF?",
+          "a3": "Sí. El texto, las formas y los dibujos pasan a formar parte de la página, así que se ven igual en cualquier visor. Las notas adhesivas se guardan como comentarios de PDF, que aparecen en el panel de comentarios de los visores de PDF.",
+          "q4": "¿Qué pasa si cierro la pestaña antes de descargar?",
+          "a4": "Paperwork guarda tus anotaciones en este dispositivo mientras trabajas y las restaura cuando vuelves a abrir el mismo PDF. Las anotaciones guardadas automáticamente se borran a los 7 días."
+        }
       },
       "organize": {
         "step1": "Elige el PDF cuyas páginas quieres ordenar.",
         "step2": "Reordena, gira o elimina páginas con las miniaturas.",
         "step3": "Descarga el PDF reorganizado y revisa el orden de las páginas.",
-        "limitation": "Deja al menos una página en el documento. Quitar una página del resultado no cambia tu archivo original."
+        "limitation": "Deja al menos una página en el documento. Quitar una página del resultado no cambia tu archivo original.",
+        "faq": {
+          "q1": "¿Cómo reordeno las páginas de un PDF?",
+          "a1": "Arrastra las miniaturas de las páginas al orden que quieras y descarga el nuevo PDF.",
+          "q2": "¿Puedo girar una sola página?",
+          "a2": "Sí. Selecciona la página y gírala a la izquierda o a la derecha. Haz clic en varias páginas para girarlas, duplicarlas o eliminarlas a la vez.",
+          "q3": "¿Puedo añadir páginas a un PDF?",
+          "a3": "Sí. Inserta una página en blanco, inserta las páginas de otro PDF o duplica páginas que ya existen.",
+          "q4": "¿Organizar las páginas cambia mi archivo original?",
+          "a4": "No. Paperwork crea un PDF nuevo para que lo descargues y tu archivo original queda como estaba."
+        }
       },
       "security": {
         "step1": "Elige desbloquear, proteger o quitar información oculta y selecciona tu PDF.",
         "step2": "Introduce la contraseña actual cuando haga falta. Para proteger un archivo, introduce y confirma una contraseña nueva.",
         "step3": "Procesa el documento y descarga el PDF resultante.",
-        "limitation": "Para desbloquear hace falta la contraseña si el documento la requiere; esta herramienta no recupera contraseñas olvidadas. Guarda cualquier contraseña nueva en un lugar seguro."
+        "limitation": "Para desbloquear hace falta la contraseña si el documento la requiere; esta herramienta no recupera contraseñas olvidadas. Guarda cualquier contraseña nueva en un lugar seguro.",
+        "faq": {
+          "q1": "¿Puedo quitar la contraseña de un PDF?",
+          "a1": "Sí, si la conoces. Escribe la contraseña actual y Paperwork guarda una copia sin protección. No puede recuperar ni saltarse una contraseña olvidada.",
+          "q2": "¿Cómo protejo un PDF con contraseña?",
+          "a2": "Elige Proteger PDF, escribe una contraseña nueva dos veces y descarga la copia protegida. Cualquiera que la abra necesitará la contraseña, así que guárdala en un lugar seguro.",
+          "q3": "¿Qué hace quitar la información oculta?",
+          "a3": "Guarda una copia sin propiedades del documento, metadatos XMP, marcadores, etiquetas, scripts ni archivos adjuntos, que pueden revelar más de lo que quieres. Se conservan el contenido de las páginas, los enlaces y los campos de formulario.",
+          "q4": "¿Se envía mi contraseña a algún sitio?",
+          "a4": "No. Tu contraseña y tu PDF solo se usan dentro de tu navegador, en tu dispositivo."
+        }
       },
       "redact": {
         "step1": "Elige un PDF y abre la página que contiene texto sensible.",
         "step2": "Selecciona el texto que quieres eliminar y revisa las zonas marcadas.",
         "step3": "Descarga el PDF tachado y compruébalo antes de compartirlo.",
-        "limitation": "Esta herramienta admite el tachado de texto y rechaza las zonas que se superponen con imágenes. No sirve para eliminar información de imágenes escaneadas. Revisa todas las páginas por si hay otro contenido sensible."
+        "limitation": "Esta herramienta admite el tachado de texto y rechaza las zonas que se superponen con imágenes. No sirve para eliminar información de imágenes escaneadas. Revisa todas las páginas por si hay otro contenido sensible.",
+        "faq": {
+          "q1": "¿El texto tachado se elimina de verdad del PDF?",
+          "a1": "Sí. El texto seleccionado se borra del PDF y se dibuja una barra negra en su lugar, así que no se puede copiar, buscar ni descubrir moviendo la barra. Un recuadro negro dibujado en un editor normal suele dejar el texto debajo.",
+          "q2": "¿Puedo encontrar y tachar todos los correos o números de teléfono?",
+          "a2": "Sí. Busca un texto o un patrón (expresión regular), o usa la búsqueda rápida de correos, teléfonos, números de identidad tailandeses y números de tarjeta. Revisa las coincidencias y táchalas todas de una vez.",
+          "q3": "¿Puedo tachar un documento escaneado?",
+          "a3": "No. El tachado funciona con texto PDF seleccionable, así que no puede eliminar contenido de páginas escaneadas ni de otras imágenes.",
+          "q4": "¿Puedo quitar también los metadatos al tachar?",
+          "a4": "Sí. Activa Quitar información oculta para eliminar también las propiedades del documento, los metadatos XMP, los marcadores, las etiquetas, los scripts y los archivos adjuntos, que pueden repetir el texto que tachas."
+        }
       },
       "watermark": {
         "step1": "Elige un PDF e introduce el texto de tu marca de agua.",
         "step2": "Ajusta su aspecto y elige las páginas que llevarán la marca de agua.",
         "step3": "Aplica la marca de agua y descarga el resultado.",
-        "limitation": "Una marca de agua añade texto visible; no impide copiar ni elimina el contenido que hay debajo. Usa el tachado para el texto sensible compatible."
+        "limitation": "Una marca de agua añade texto visible; no impide copiar ni elimina el contenido que hay debajo. Usa el tachado para el texto sensible compatible.",
+        "faq": {
+          "q1": "¿Puedo usar mi logotipo como marca de agua?",
+          "a1": "Sí. Elige Imagen o logotipo, selecciona una imagen y arrástrala y ajusta su tamaño. Se añade en el mismo lugar de cada página que elijas.",
+          "q2": "¿Puedo repetir una marca de agua de texto por toda la página?",
+          "a2": "Sí. Elige Repetida para cubrir cada página con el texto, o Centrada para una sola marca de agua. También puedes ajustar la fuente, el tamaño, el ángulo, el color y la opacidad.",
+          "q3": "¿Una marca de agua impide que copien mi PDF?",
+          "a3": "No. Una marca de agua añade texto o una imagen visibles, pero el contenido original sigue en el archivo. Úsala para indicar el propietario o el estado de un documento, como CONFIDENCIAL o BORRADOR.",
+          "q4": "¿Puedo escribir una marca de agua en otro idioma?",
+          "a4": "Sí. Las marcas de agua de texto admiten tailandés, chino, árabe y otros idiomas. Pulsa Intro para añadir una línea nueva."
+        }
       },
       "pageNumbers": {
         "step1": "Elige el PDF que quieres numerar.",
         "step2": "Elige el formato del número, la posición, el número inicial y el rango de páginas.",
         "step3": "Aplica la numeración y descarga tu PDF.",
-        "limitation": "Los números nuevos se añaden sobre el contenido de la página. No sustituyen a los números de página existentes, así que revisa su posición antes de compartir."
+        "limitation": "Los números nuevos se añaden sobre el contenido de la página. No sustituyen a los números de página existentes, así que revisa su posición antes de compartir.",
+        "faq": {
+          "q1": "¿Puedo usar un formato como «Página 1 de 10»?",
+          "a1": "Sí. Escribe el formato que quieras, con {n} para el número de página y {total} para el último número. Puedes escribirlo en cualquier idioma.",
+          "q2": "¿Puedo dejar la portada sin número?",
+          "a2": "Sí. Elige el rango de páginas que quieres numerar y el número inicial. Por ejemplo, numera las páginas 2- y empieza en 1.",
+          "q3": "¿Dónde pueden ir los números de página?",
+          "a3": "Arriba o abajo de la página, a la izquierda, en el centro o a la derecha. También puedes cambiar el tamaño de letra y el color.",
+          "q4": "¿Reemplaza los números de página que ya tiene mi PDF?",
+          "a4": "No. Los números nuevos se añaden encima del contenido de la página. Si tu PDF ya tiene números, revisa el resultado para que no se superpongan."
+        }
       }
     }
   },

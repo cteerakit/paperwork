@@ -1,12 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs"
 import { resolve } from "node:path"
 import { describe, expect, it } from "vitest"
-import en from "@/i18n/locales/en.json"
-import es from "@/i18n/locales/es.json"
-import ja from "@/i18n/locales/ja.json"
-import th from "@/i18n/locales/th.json"
-import vi from "@/i18n/locales/vi.json"
-import zh from "@/i18n/locales/zh.json"
+import { MESSAGES } from "@/i18n/messages"
 import { LANGUAGES } from "@/i18n/languages"
 
 type Tree = { [key: string]: string | Tree }
@@ -38,7 +33,7 @@ function usedKeys(): string[] {
   return [...found]
 }
 
-const translations = { th, ja, zh, vi, es }
+const { en, ...translations } = MESSAGES
 
 /** Every key with its plural suffix kept, e.g. "common.pageCount_other". */
 const raw = (tree: Tree, prefix = ""): string[] =>
@@ -79,15 +74,15 @@ describe("translations", () => {
     })
   })
 
-  it("Spanish keeps singular and plural forms like English", () => {
-    const own = new Set(raw(es as Tree))
-    for (const key of raw(en as Tree).filter((k) => k.endsWith("_one"))) expect(own.has(key), key).toBe(true)
-  })
-
-  it("languages without a singular form don't carry one", () => {
-    for (const locale of [th, ja, zh, vi]) {
-      expect(raw(locale as Tree).filter((k) => k.endsWith("_one"))).toEqual([])
-    }
+  // A singular form exists exactly in the languages whose plural rules have one ("one page").
+  describe.each(Object.entries(translations))("%s plurals", (code, locale) => {
+    const hasOne = new Intl.PluralRules(code).resolvedOptions().pluralCategories.includes("one")
+    it(hasOne ? "keeps singular and plural forms like English" : "carries no singular form", () => {
+      const own = raw(locale as Tree)
+      const singular = raw(en as Tree).filter((k) => k.endsWith("_one"))
+      if (hasOne) for (const key of singular) expect(own.includes(key), key).toBe(true)
+      else expect(own.filter((k) => k.endsWith("_one"))).toEqual([])
+    })
   })
 
   it("every key used in the code exists", () => {

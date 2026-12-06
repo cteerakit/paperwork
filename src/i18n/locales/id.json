@@ -1,0 +1,816 @@
+{
+  "pwa": {
+    "title": "Pembaruan tersedia",
+    "description": "Unduh pekerjaan Anda sebelum memperbarui. Aplikasi akan dimuat ulang.",
+    "update": "Perbarui sekarang",
+    "later": "Nanti",
+    "error": "Tidak dapat memperbarui. Silakan coba lagi."
+  },
+  "seo": {
+    "howTo": "Cara menggunakan alat PDF ini",
+    "limitations": "Sebelum memulai",
+    "privacyTitle": "Pemrosesan PDF gratis dan privat",
+    "privacy": "Paperwork memproses PDF di browser Anda tanpa mengunggah dokumen. Tidak perlu akun atau pembayaran. Unduh hasilnya untuk menyimpan perubahan, dan simpan salinan file asli Anda. Dokumen besar mungkin butuh waktu lebih lama atau melebihi memori yang tersedia di perangkat Anda.",
+    "related": "Alat PDF terkait",
+    "faqTitle": "Pertanyaan umum",
+    "workspacePlaceholder": "Aktifkan JavaScript untuk memilih PDF dan menggunakan alat ini. Dokumen Anda diproses di perangkat Anda. Petunjuknya ada di bawah.",
+    "notFoundTitle": "Halaman tidak ditemukan",
+    "notFoundDescription": "Halaman ini tidak ada. Jelajahi alat PDF untuk menemukan yang Anda butuhkan.",
+    "tools": {
+      "toImages": {
+        "step1": "Pilih PDF yang ingin Anda konversi.",
+        "step2": "Pilih PNG atau JPG, resolusi, dan halaman yang ingin diekspor.",
+        "step3": "Unduh gambarnya, atau file ZIP jika Anda mengekspor beberapa halaman.",
+        "limitation": "Setiap halaman menjadi gambar datar, jadi teks di dalam gambar tidak bisa dipilih. Halaman yang sangat besar akan diperkecil agar sesuai dengan batas browser Anda.",
+        "faq": {
+          "q1": "Sebaiknya pilih PNG atau JPG?",
+          "a1": "PNG menjaga teks dan grafik tetap tajam, tetapi ukuran filenya lebih besar. JPG menghasilkan file lebih kecil, paling cocok untuk foto, dan kualitasnya bisa diatur.",
+          "q2": "Resolusi mana yang sebaiknya digunakan?",
+          "a2": "72 dpi cocok untuk layar, 150 dpi adalah standar yang baik, dan 300 dpi untuk cetak. Resolusi lebih tinggi menghasilkan gambar lebih besar dan membutuhkan lebih banyak memori.",
+          "q3": "Bisakah saya mengonversi beberapa halaman saja?",
+          "a3": "Bisa. Masukkan halaman yang ingin diekspor, misalnya 1-3, 5. Beberapa gambar akan diunduh sekaligus dalam file ZIP.",
+          "q4": "Bisakah saya memilih teks di dalam gambar?",
+          "a4": "Tidak. Setiap halaman menjadi gambar datar. Agar teks tetap bisa dipilih, bagikan PDF-nya langsung, atau gunakan Pisahkan PDF untuk mengirim halaman yang diperlukan saja."
+        }
+      },
+      "fromImages": {
+        "step1": "Pilih gambar yang ingin Anda masukkan ke PDF, seperti foto atau hasil pindaian.",
+        "step2": "Seret untuk mengurutkannya, lalu pilih ukuran halaman dan margin.",
+        "step3": "Buat PDF dan unduh, atau lanjutkan di alat lain.",
+        "limitation": "Setiap gambar menjadi satu halaman, dan teks di dalam gambar tidak bisa dipilih atau dicari. Format yang tidak bisa dibuka browser Anda, seperti HEIC di luar Safari, perlu dikonversi terlebih dahulu.",
+        "faq": {
+          "q1": "Format gambar apa saja yang bisa digunakan?",
+          "a1": "Gambar apa pun yang bisa dibuka browser Anda, seperti JPG, PNG, WebP, dan GIF. Safari bisa membuka foto HEIC dari iPhone; di browser lain, konversikan dulu ke JPG.",
+          "q2": "Bisakah saya menggabungkan beberapa foto menjadi satu PDF?",
+          "a2": "Bisa. Pilih semua gambar, seret untuk mengurutkannya, dan setiap gambar menjadi satu halaman dalam satu PDF.",
+          "q3": "Berapa ukuran halaman PDF-nya?",
+          "a3": "A4, Letter, atau sama dengan ukuran setiap gambar. Untuk A4 dan Letter, setiap gambar disesuaikan ke halaman dan diputar agar pas, tanpa margin, dengan margin kecil, atau margin besar.",
+          "q4": "Apakah teks di foto saya bisa dicari?",
+          "a4": "Tidak. Paperwork tidak menjalankan pengenalan teks (OCR), jadi teks di dalam gambar tetap menjadi bagian dari gambar."
+        }
+      },
+      "merge": {
+        "step1": "Pilih file PDF yang ingin Anda gabungkan.",
+        "step2": "Seret file ke urutan yang Anda inginkan dalam dokumen akhir.",
+        "step3": "Gabungkan file dan unduh PDF hasil penggabungan.",
+        "limitation": "Buka kunci file yang dilindungi kata sandi sebelum menggabungkan. Periksa urutan halaman di dokumen yang Anda unduh.",
+        "faq": {
+          "q1": "Apakah PDF saya diunggah saat digabungkan?",
+          "a1": "Tidak. Paperwork menggabungkan PDF di dalam browser Anda, jadi file tidak pernah meninggalkan perangkat Anda. Kebijakan keamanan situs hanya mengizinkan aplikasi terhubung ke Paperwork sendiri, dan aplikasi tidak pernah mengirim dokumen Anda ke sana.",
+          "q2": "Bisakah saya menggabungkan beberapa halaman saja dari setiap PDF?",
+          "a2": "Bisa. Masukkan rentang halaman untuk file mana pun, misalnya 1-3, 5, 8-, agar hanya halaman itu yang disertakan. Kosongkan kolomnya untuk menyertakan semua halaman.",
+          "q3": "Apakah bookmark tetap ada setelah PDF digabungkan?",
+          "a3": "Ya. PDF hasil penggabungan tetap menyimpan bookmark dan metadata dokumen dari file aslinya.",
+          "q4": "Bisakah saya menggabungkan PDF yang dilindungi kata sandi?",
+          "a4": "Tidak secara langsung. Hapus dulu kata sandinya di Buka kunci dan lindungi PDF dengan kata sandi yang sudah Anda ketahui, lalu gabungkan salinan yang sudah tidak terkunci."
+        }
+      },
+      "split": {
+        "step1": "Pilih PDF yang ingin Anda pisahkan.",
+        "step2": "Ambil rentang halaman, pisahkan menjadi bagian berukuran tetap, atau buat satu file per halaman.",
+        "step3": "Unduh PDF hasil ekstraksi atau arsip berisi file yang dipisahkan.",
+        "limitation": "Nomor halaman dimulai dari 1. Gunakan rentang seperti 1-3, 5, 8- untuk memilih halaman; halaman tersebut harus ada di dokumen.",
+        "faq": {
+          "q1": "Bagaimana cara mengambil halaman tertentu dari PDF?",
+          "a1": "Pilih Berdasarkan rentang halaman dan masukkan halaman yang Anda inginkan, misalnya 2-4. Setiap koma memulai file baru, jadi 1-3, 4-6 menghasilkan dua PDF.",
+          "q2": "Bisakah saya memisahkan PDF menjadi per halaman?",
+          "a2": "Bisa. Pilih Setiap halaman untuk membuat satu file per halaman, atau Setiap beberapa halaman untuk memulai file baru setiap N halaman. Beberapa file diunduh sekaligus dalam arsip ZIP.",
+          "q3": "Apakah memisahkan PDF menurunkan kualitasnya?",
+          "a3": "Tidak. Halaman disalin apa adanya, jadi teks tetap bisa dipilih dan gambar tetap berkualitas asli.",
+          "q4": "Apakah file saya diunggah saat memisahkan PDF?",
+          "a4": "Tidak. Pemisahan terjadi di browser Anda dan PDF tidak pernah meninggalkan perangkat Anda. Setelah kunjungan pertama, alat ini juga bisa digunakan offline."
+        }
+      },
+      "compress": {
+        "step1": "Pilih PDF yang ukuran filenya ingin Anda kecilkan.",
+        "step2": "Pilih kompresi ringan, sedang, atau kuat lalu jalankan.",
+        "step3": "Bandingkan ukuran hasilnya dan unduh PDF yang lebih kecil jika tersedia.",
+        "limitation": "Beberapa PDF sudah dioptimalkan dan tidak akan menjadi lebih kecil. Kompresi kuat mengubah halaman menjadi gambar, sehingga teks tidak bisa dipilih lagi dan kualitas visual bisa menurun.",
+        "faq": {
+          "q1": "Seberapa kecil PDF saya nantinya?",
+          "a1": "Tergantung isinya. PDF dengan foto besar atau hasil pindaian biasanya menyusut paling banyak, sedangkan file berisi teks saja atau yang sudah dioptimalkan mungkin hampir tidak berubah. Paperwork menampilkan ukuran sebelum dan sesudah agar Anda bisa memutuskan untuk mengunduh.",
+          "q2": "Apa perbedaan setiap tingkat kompresi?",
+          "a2": "Ringan membersihkan file tanpa mengubah isinya. Disarankan memperkecil gambar besar menjadi 1600 piksel dan menyimpannya ulang sebagai JPEG. Kuat mengubah setiap halaman menjadi gambar untuk file terkecil. Kustom memungkinkan Anda memilih ukuran dan kualitas gambar.",
+          "q3": "Apakah teks masih bisa dipilih setelah dikompres?",
+          "a3": "Dengan Ringan, Disarankan, dan Kustom, ya. Kompresi kuat mengubah setiap halaman menjadi gambar, sehingga teks tidak bisa lagi dipilih, dicari, atau disalin.",
+          "q4": "Bagaimana cara membuat PDF cukup kecil untuk dikirim lewat email?",
+          "a4": "Mulailah dengan Disarankan dan periksa ukuran barunya. Jika file masih melebihi batas lampiran email Anda, biasanya 20 sampai 25 MB, coba Kustom dengan ukuran gambar lebih kecil, atau Kuat."
+        }
+      },
+      "sign": {
+        "step1": "Pilih PDF, lalu gambar, ketik, atau impor tanda tangan Anda.",
+        "step2": "Letakkan dan ubah ukuran tanda tangan di halaman yang tepat.",
+        "step3": "Unduh PDF yang sudah ditandatangani dan periksa posisi tanda tangannya.",
+        "limitation": "Ini menambahkan tanda tangan yang terlihat, bukan tanda tangan digital berbasis sertifikat. Periksa persyaratan tanda tangan penerima sebelum menggunakannya.",
+        "faq": {
+          "q1": "Apakah ini tanda tangan elektronik yang sah secara hukum?",
+          "a1": "Paperwork menambahkan gambar tanda tangan Anda yang terlihat ke PDF. Banyak dokumen sehari-hari menerimanya, tetapi ini bukan tanda tangan digital berbasis sertifikat. Jika penerima mewajibkan tanda tangan digital yang terverifikasi, gunakan layanan yang menerbitkannya.",
+          "q2": "Bagaimana cara membuat tanda tangan?",
+          "a2": "Gambar dengan mouse, jari, atau stylus, ketik nama Anda, atau unggah gambar tanda tangan Anda. PNG dengan latar belakang transparan memberikan hasil terbaik.",
+          "q3": "Bisakah saya menyimpan tanda tangan untuk lain kali?",
+          "a3": "Bisa. Simpan tanda tangan, paraf, dan stempel di perangkat ini lalu letakkan lagi di Tanda tangan atau Anotasi. Semuanya hanya disimpan di browser Anda, dan Anda bisa menghapusnya di halaman Privasi.",
+          "q4": "Bisakah saya menandatangani PDF di ponsel?",
+          "a4": "Bisa. Paperwork berjalan di browser ponsel dan Anda bisa menggambar tanda tangan dengan jari. Anda juga bisa memasangnya dari browser untuk digunakan seperti aplikasi."
+        }
+      },
+      "annotate": {
+        "step1": "Pilih PDF dan buka halaman yang ingin Anda beri anotasi.",
+        "step2": "Tambahkan teks, sorotan, catatan, atau bentuk, lalu atur posisinya.",
+        "step3": "Unduh PDF beranotasi untuk menyimpan tambahan Anda.",
+        "limitation": "Anotasi ditambahkan ke dokumen; anotasi tidak mengedit teks aslinya. Gunakan alat sensor untuk menghapus teks sensitif, bukan menutupinya dengan bentuk.",
+        "faq": {
+          "q1": "Apa saja yang bisa saya tambahkan ke PDF?",
+          "a1": "Teks, sorotan, persegi panjang, elips, garis, panah, gambar tangan bebas, gambar, dan catatan tempel. Pilih objek apa pun untuk memindahkan, mengubah ukuran, atau mengubah gayanya sebelum diunduh.",
+          "q2": "Bisakah saya menambahkan teks dalam bahasa Thailand, Mandarin, Jepang, atau bahasa lain?",
+          "a2": "Bisa. Teks dibentuk dengan benar untuk aksara Thailand, Mandarin, Jepang, Korea, Arab, dan lainnya, sehingga huruf dan tanda baca muncul sebagaimana mestinya.",
+          "q3": "Apakah anotasi saya muncul di penampil PDF lain?",
+          "a3": "Ya. Teks, bentuk, dan gambar menjadi bagian dari halaman, jadi tampilannya sama di penampil mana pun. Catatan tempel disimpan sebagai komentar PDF, yang muncul di panel komentar penampil PDF.",
+          "q4": "Bagaimana jika saya menutup tab sebelum mengunduh?",
+          "a4": "Paperwork menyimpan anotasi Anda di perangkat ini selama Anda bekerja dan memulihkannya saat Anda membuka PDF yang sama lagi. Anotasi yang tersimpan otomatis dihapus setelah 7 hari."
+        }
+      },
+      "organize": {
+        "step1": "Pilih PDF yang halamannya ingin Anda atur.",
+        "step2": "Urutkan ulang, putar, atau hapus halaman menggunakan gambar mini halaman.",
+        "step3": "Unduh PDF yang sudah diatur ulang dan periksa urutan halamannya.",
+        "limitation": "Sisakan setidaknya satu halaman di dokumen. Menghapus halaman dari hasil tidak mengubah file asli Anda.",
+        "faq": {
+          "q1": "Bagaimana cara mengurutkan ulang halaman PDF?",
+          "a1": "Seret gambar mini halaman ke urutan yang Anda inginkan, lalu unduh PDF barunya.",
+          "q2": "Bisakah saya memutar satu halaman saja?",
+          "a2": "Bisa. Pilih halamannya lalu putar ke kiri atau ke kanan. Klik beberapa halaman untuk memutar, menduplikat, atau menghapusnya sekaligus.",
+          "q3": "Bisakah saya menambahkan halaman ke PDF?",
+          "a3": "Bisa. Sisipkan halaman kosong, sisipkan halaman dari PDF lain, atau duplikat halaman yang sudah ada.",
+          "q4": "Apakah mengatur halaman mengubah file asli saya?",
+          "a4": "Tidak. Paperwork membuat PDF baru untuk Anda unduh, dan file asli Anda tetap seperti semula."
+        }
+      },
+      "security": {
+        "step1": "Pilih buka kunci, lindungi, atau hapus informasi tersembunyi, lalu pilih PDF Anda.",
+        "step2": "Masukkan kata sandi saat ini jika diperlukan. Untuk melindungi file, masukkan dan konfirmasi kata sandi baru.",
+        "step3": "Proses dokumen dan unduh PDF hasilnya.",
+        "limitation": "Membuka kunci memerlukan kata sandi jika dokumen memilikinya; alat ini tidak memulihkan kata sandi yang terlupa. Simpan kata sandi baru di tempat yang aman.",
+        "faq": {
+          "q1": "Bisakah saya menghapus kata sandi dari PDF?",
+          "a1": "Bisa, jika Anda mengetahuinya. Masukkan kata sandi saat ini dan Paperwork menyimpan salinan tanpa perlindungan kata sandi. Alat ini tidak bisa memulihkan atau membobol kata sandi yang terlupa.",
+          "q2": "Bagaimana cara melindungi PDF dengan kata sandi?",
+          "a2": "Pilih Lindungi PDF, masukkan kata sandi baru dua kali, lalu unduh salinan yang dilindungi. Siapa pun yang membukanya akan memerlukan kata sandi, jadi simpan di tempat yang aman.",
+          "q3": "Apa fungsi menghapus informasi tersembunyi?",
+          "a3": "Fitur ini menyimpan salinan tanpa properti dokumen, metadata XMP, bookmark, tag, skrip, dan lampiran, yang bisa mengungkap lebih dari yang Anda maksud. Konten halaman, tautan, dan kolom formulir tetap dipertahankan.",
+          "q4": "Apakah kata sandi saya dikirim ke mana pun?",
+          "a4": "Tidak. Kata sandi dan PDF Anda hanya digunakan di dalam browser, di perangkat Anda."
+        }
+      },
+      "redact": {
+        "step1": "Pilih PDF dan buka halaman yang berisi teks sensitif.",
+        "step2": "Pilih teks yang ingin Anda hapus dan tinjau area yang ditandai.",
+        "step3": "Unduh PDF yang sudah disensor dan periksa sebelum dibagikan.",
+        "limitation": "Alat ini mendukung sensor teks dan menolak area yang tumpang tindih dengan gambar. Alat ini tidak cocok untuk menghapus informasi dari gambar hasil pindaian. Tinjau setiap halaman untuk konten sensitif lainnya.",
+        "faq": {
+          "q1": "Apakah teks yang disensor benar-benar dihapus dari PDF?",
+          "a1": "Ya. Teks yang dipilih dihapus dari PDF dan blok hitam digambar di tempatnya, sehingga teks tidak bisa disalin, dicari, atau dimunculkan dengan menggeser blok. Kotak hitam yang digambar di editor biasa sering kali masih menyisakan teks di bawahnya.",
+          "q2": "Bisakah saya mencari dan menyensor semua alamat email atau nomor telepon?",
+          "a2": "Bisa. Cari teks atau pola (ekspresi reguler), atau gunakan cari cepat untuk email, nomor telepon, nomor KTP Thailand, dan nomor kartu. Tinjau hasilnya, lalu sensor semuanya sekaligus.",
+          "q3": "Bisakah saya menyensor dokumen hasil pindaian?",
+          "a3": "Tidak. Sensor bekerja pada teks PDF yang bisa dipilih, jadi tidak bisa menghapus konten dari halaman hasil pindaian atau gambar lainnya.",
+          "q4": "Apakah sensor juga bisa menghapus metadata?",
+          "a4": "Bisa. Aktifkan Hapus informasi tersembunyi untuk juga menghapus properti dokumen, metadata XMP, bookmark, tag, skrip, dan lampiran, yang bisa mengulang teks yang Anda sensor."
+        }
+      },
+      "watermark": {
+        "step1": "Pilih PDF dan masukkan teks untuk watermark Anda.",
+        "step2": "Atur tampilannya dan pilih halaman yang akan diberi watermark.",
+        "step3": "Terapkan watermark dan unduh hasilnya.",
+        "limitation": "Watermark menambahkan teks yang terlihat; watermark tidak mencegah penyalinan atau menghapus konten di bawahnya. Gunakan sensor untuk teks sensitif yang didukung.",
+        "faq": {
+          "q1": "Bisakah saya menggunakan logo sebagai watermark?",
+          "a1": "Bisa. Pilih Gambar atau logo, pilih gambarnya, lalu seret dan ubah ukurannya. Gambar ditambahkan di posisi yang sama pada setiap halaman yang Anda pilih.",
+          "q2": "Bisakah saya mengulang watermark teks di seluruh halaman?",
+          "a2": "Bisa. Pilih Ulangi untuk memenuhi setiap halaman dengan teks, atau Tengah untuk satu watermark saja. Anda juga bisa mengatur font, ukuran, sudut, warna, dan opasitas.",
+          "q3": "Apakah watermark mencegah orang menyalin PDF saya?",
+          "a3": "Tidak. Watermark menambahkan teks atau gambar yang terlihat, tetapi konten asli tetap ada di file. Gunakan untuk menandai pemilik atau status dokumen, seperti RAHASIA atau DRAF.",
+          "q4": "Bisakah saya menulis watermark dalam bahasa Thailand atau bahasa lain?",
+          "a4": "Bisa. Watermark teks mendukung bahasa Thailand, Mandarin, Arab, dan bahasa lainnya. Tekan Enter untuk menambah baris baru."
+        }
+      },
+      "pageNumbers": {
+        "step1": "Pilih PDF yang ingin Anda beri nomor halaman.",
+        "step2": "Pilih format nomor, posisi, nomor awal, dan rentang halaman.",
+        "step3": "Terapkan penomoran dan unduh PDF Anda.",
+        "limitation": "Nomor baru ditambahkan di atas konten halaman. Nomor ini tidak menggantikan nomor halaman yang sudah ada, jadi periksa posisinya sebelum dibagikan.",
+        "faq": {
+          "q1": "Bisakah saya menggunakan format seperti “Halaman 1 dari 10”?",
+          "a1": "Bisa. Tulis format apa pun dengan {n} untuk nomor halaman dan {total} untuk nomor terakhir. Anda bisa menulisnya dalam bahasa apa pun.",
+          "q2": "Bisakah halaman sampul dibiarkan tanpa nomor?",
+          "a2": "Bisa. Pilih rentang halaman yang diberi nomor dan nomor awalnya. Misalnya, beri nomor halaman 2- dan mulai dari 1.",
+          "q3": "Di mana nomor halaman bisa ditempatkan?",
+          "a3": "Di bagian atas atau bawah halaman, di kiri, tengah, atau kanan. Anda juga bisa mengubah ukuran font dan warnanya.",
+          "q4": "Apakah ini akan menggantikan nomor halaman yang sudah ada di PDF saya?",
+          "a4": "Tidak. Nomor baru ditambahkan di atas konten halaman. Jika PDF Anda sudah memiliki nomor, periksa hasilnya agar tidak bertumpuk."
+        }
+      }
+    }
+  },
+  "footer": {
+    "copyright": "© {{year}} Paperwork. Dibuat dengan 💖 dan 😠 oleh",
+    "navigation": "Footer",
+    "about": "Tentang Paperwork",
+    "pricing": "Harga",
+    "changelog": "Catatan perubahan",
+    "privacy": "Privasi",
+    "sponsor": "Dukung"
+  },
+  "about": {
+    "title": "Semuanya berawal dari KTP.",
+    "intro": "Pacar saya meminta saya menandatangani fotokopi KTP saya. Entah bagaimana, saya malah membuat sebuah aplikasi web utuh.",
+    "context": "Dia membutuhkan salinan itu untuk mengurus beberapa dokumen untuk saya. Saya sudah menyimpan PDF-nya di Google Drive, jadi seharusnya mudah. Di Thailand, kami biasa menulis catatan di atas fotokopi KTP yang menyebutkan untuk apa salinan itu boleh digunakan, lalu menandatanganinya. Yang saya butuhkan hanya beberapa kata dalam bahasa Thailand dan sebuah tanda tangan.",
+    "problem": "Tapi alat PDF online yang saya coba kesulitan menangani huruf Thailand atau mengunci fitur yang saya butuhkan di balik batasan dan langganan. Saya berpindah-pindah antara situs web dan ponsel sampai akhirnya berhasil. Butuh waktu jauh lebih lama daripada yang seharusnya untuk satu dokumen.",
+    "girlfriend": "Saat saya bertanya kepada pacar saya bagaimana biasanya dia melakukannya, dia bilang itu mudah. Lalu dia mencoba, mengalami batasan yang sama, dan juga tidak berhasil menyelesaikannya. Kami hanya bisa tertawa.",
+    "question": "Mengapa tugas sehari-hari harus berarti mempelajari perangkat lunak baru atau membayar langganan bulanan?",
+    "solution": "Jadi saya membuat Paperwork: alat sederhana dan gratis untuk urusan PDF sehari-hari. Tambahkan teks, termasuk bahasa Thailand, tanda tangani dokumen, gabungkan atau pisahkan file, dan atur ulang halaman, langsung di browser Anda. Tanpa daftar, dan dokumen Anda tetap di perangkat Anda. Saya membuatnya untuk diri sendiri dulu, dan ingin orang lain juga bisa menggunakannya.",
+    "invitation": "Jika tugas PDF yang katanya sederhana pernah menyita terlalu banyak waktu Anda, ceritakan kepada saya. Mungkin itu yang akan saya buat berikutnya.",
+    "creator": "Pembuat Paperwork",
+    "originalPost": "Baca cerita aslinya di X"
+  },
+  "app": {
+    "name": "Paperwork"
+  },
+  "header": {
+    "language": "Bahasa",
+    "theme": "Tema",
+    "themes": {
+      "light": "Terang",
+      "dark": "Gelap",
+      "system": "Sistem"
+    }
+  },
+  "home": {
+    "title": "Alat PDF sehari-hari, langsung di browser Anda",
+    "subtitle": "Atur, gabungkan, pisahkan, kompres, tanda tangani, dan beri anotasi PDF. Tanpa perlu daftar."
+  },
+  "common": {
+    "custom": "Kustom",
+    "privacy": "File Anda tidak pernah meninggalkan perangkat Anda",
+    "allTools": "Semua alat",
+    "save": "Simpan",
+    "download": "Unduh",
+    "cancel": "Batal",
+    "delete": "Hapus",
+    "remove": "Buang",
+    "reset": "Atur ulang",
+    "done": "Selesai! File Anda telah diunduh.",
+    "loading": "Membuka…",
+    "closeFile": "Tutup file",
+    "pageCount_other": "{{count}} halaman",
+    "pages": "Halaman",
+    "allPages": "Semua halaman",
+    "pagesList": "Halaman {{pages}}",
+    "rangeHint": "Kosongkan untuk semua halaman, atau masukkan misalnya 1-3, 5, 8-",
+    "selectAll": "Pilih semua",
+    "selectNone": "Batalkan pilihan",
+    "selectPage": "Pilih halaman {{n}}",
+    "selectedCount_other": "{{count}} halaman dipilih",
+    "dragToReorder": "Seret untuk mengurutkan",
+    "color": "Warna",
+    "fontSize": "Ukuran font",
+    "previewOfPage": "Pratinjau halaman {{n}}",
+    "missingChars": "Beberapa karakter tidak dapat digambar dan diganti dengan “?”: {{chars}}",
+    "downloadingFont": "Mengunduh font…",
+    "continueIn": "Lanjutkan di…"
+  },
+  "open": {
+    "title": "Buka dengan Paperwork",
+    "subtitle": "Pilih alat untuk digunakan dengan PDF Anda.",
+    "none": "Tidak ada PDF yang diterima. Pilih alat dari halaman beranda, lalu pilih file.",
+    "multiple": "Anda membuka {{n}} file. Gabungkan PDF menggunakan semuanya; alat lain menggunakan file pertama."
+  },
+  "dropzone": {
+    "title": "Pilih file PDF",
+    "titleMultiple": "Pilih file PDF",
+    "titleImages": "Pilih gambar",
+    "orDrop": "atau letakkan di sini",
+    "addMore": "Tambah file lagi",
+    "notPdf": "Hanya file PDF yang bisa digunakan di sini.",
+    "notImage": "Hanya file gambar yang bisa digunakan di sini."
+  },
+  "errors": {
+    "encrypted": "PDF ini dilindungi kata sandi. Hapus kata sandinya lalu coba lagi.",
+    "invalid": "File ini tidak dapat dibuka. Mungkin file rusak atau bukan PDF.",
+    "generic": "Terjadi kesalahan. Silakan coba lagi.",
+    "range": {
+      "invalid": "“{{part}}” bukan halaman atau rentang yang valid.",
+      "outOfRange_other": "Halaman {{page}} tidak ada. Dokumen ini memiliki {{count}} halaman.",
+      "empty": "Masukkan setidaknya satu halaman.",
+      "chunkSize": "Masukkan bilangan bulat minimal 1."
+    }
+  },
+  "editor": {
+    "tools": {
+      "select": "Pilih",
+      "text": "Teks",
+      "image": "Gambar",
+      "rect": "Persegi panjang",
+      "ellipse": "Elips",
+      "line": "Garis",
+      "arrow": "Panah",
+      "pen": "Pena",
+      "highlight": "Sorot",
+      "note": "Catatan tempel"
+    },
+    "props": {
+      "opacity": "Opasitas",
+      "bold": "Tebal",
+      "stroke": "Garis tepi",
+      "strokeWidth": "Ketebalan garis",
+      "fill": "Isian",
+      "align": {
+        "left": "Rata kiri",
+        "center": "Rata tengah",
+        "right": "Rata kanan"
+      }
+    },
+    "undo": "Urungkan",
+    "redo": "Ulangi",
+    "clear": "Bersihkan",
+    "clearPage": "Bersihkan halaman {{page}}",
+    "clearAll": "Bersihkan semua halaman",
+    "cleared_other": "{{count}} anotasi dihapus",
+    "zoomIn": "Perbesar",
+    "zoomOut": "Perkecil",
+    "fitPage": "Sesuaikan halaman",
+    "pages": "Halaman",
+    "nothingSelected": "Pilih objek untuk mengubahnya, atau pilih alat untuk menambahkan sesuatu yang baru.",
+    "newObjectStyle": "{{tool}} baru",
+    "hint": "Klik dua kali teks untuk mengeditnya. Delete menghapus objek yang dipilih; tombol panah menggesernya.",
+    "imageError": "Gambar itu tidak dapat dibuka.",
+    "editNote": "Edit komentar",
+    "noteTitle": "Catatan tempel",
+    "noteDescription": "Disimpan sebagai komentar PDF yang muncul di panel komentar penampil PDF.",
+    "notePlaceholder": "Tulis komentar…"
+  },
+  "tools": {
+    "organize": {
+      "title": "Atur halaman",
+      "description": "Urutkan ulang, putar, dan hapus halaman.",
+      "hint": "Seret halaman untuk mengurutkannya. Klik untuk memilih beberapa halaman.",
+      "selectHint": "Klik halaman untuk memilihnya",
+      "rotateLeft": "Putar ke kiri",
+      "rotateRight": "Putar ke kanan",
+      "was": "sebelumnya {{n}}",
+      "keepOne": "PDF harus memiliki setidaknya satu halaman.",
+      "duplicate": "Duplikat",
+      "insertBlank": "Sisipkan halaman kosong",
+      "insertPdf": "Sisipkan PDF…",
+      "blankPage": "kosong"
+    },
+    "toImages": {
+      "title": "PDF ke gambar",
+      "description": "Simpan halaman PDF sebagai gambar PNG atau JPG.",
+      "format": "Format gambar",
+      "formats": {
+        "png": "PNG",
+        "pngHint": "Teks dan grafik tajam. File lebih besar.",
+        "jpg": "JPG",
+        "jpgHint": "File lebih kecil, terbaik untuk foto."
+      },
+      "resolution": "Resolusi",
+      "dpi": {
+        "72": "72 dpi · Layar",
+        "150": "150 dpi · Standar",
+        "300": "300 dpi · Cetak"
+      },
+      "quality": "Kualitas JPG",
+      "summary_other": "{{count}} gambar · sekitar {{width}} × {{height}} px per gambar",
+      "memoryWarning": "Data gambarnya sangat banyak dan browser Anda bisa kehabisan memori. Coba lebih sedikit halaman atau resolusi yang lebih rendah.",
+      "action": "Konversi ke gambar"
+    },
+    "fromImages": {
+      "title": "Gambar ke PDF",
+      "description": "Ubah foto dan hasil pindaian menjadi satu PDF.",
+      "pageSize": "Ukuran halaman",
+      "pageSizes": {
+        "a4": "A4",
+        "a4Hint": "Setiap gambar disesuaikan ke halaman A4, diputar agar pas.",
+        "letter": "Letter",
+        "letterHint": "Setiap gambar disesuaikan ke halaman Letter, diputar agar pas.",
+        "fit": "Sama dengan gambar",
+        "fitHint": "Setiap halaman berukuran sama dengan gambarnya."
+      },
+      "margin": "Margin",
+      "margins": {
+        "none": "Tanpa margin",
+        "small": "Kecil",
+        "large": "Besar"
+      },
+      "unreadable": "Gambar ini tidak dapat dibuka di browser Anda.",
+      "action": "Buat PDF"
+    },
+    "merge": {
+      "title": "Gabungkan PDF",
+      "description": "Gabungkan beberapa PDF menjadi satu file.",
+      "action": "Gabungkan PDF",
+      "summary": "{{files}} file · total {{pages}} halaman",
+      "needTwo": "Tambahkan setidaknya dua file untuk digabungkan."
+    },
+    "split": {
+      "title": "Pisahkan PDF",
+      "description": "Bagi PDF menjadi beberapa file terpisah.",
+      "modes": {
+        "ranges": "Berdasarkan rentang halaman",
+        "rangesHint": "Pilih dengan tepat halaman mana yang masuk ke setiap file.",
+        "every": "Setiap beberapa halaman",
+        "everyHint": "Buat file baru setiap N halaman.",
+        "single": "Setiap halaman",
+        "singleHint": "Buat satu file untuk setiap halaman."
+      },
+      "rangesLabel": "Rentang halaman",
+      "rangesHint": "Setiap koma membuat file baru, misalnya 1-3, 4-6, 7",
+      "everyLabel": "Halaman per file",
+      "fileN": "File {{n}}",
+      "andMore_other": "…dan {{count}} file lainnya",
+      "action_other": "Buat {{count}} file"
+    },
+    "compress": {
+      "title": "Kompres PDF",
+      "description": "Perkecil PDF untuk email dan unggahan.",
+      "levels": {
+        "light": "Ringan",
+        "lightHint": "Pembersihan tanpa kehilangan kualitas. Perubahan ukuran paling kecil.",
+        "medium": "Disarankan",
+        "mediumHint": "Mengecilkan foto besar. Teks tetap tajam dan bisa dipilih.",
+        "strong": "Kuat",
+        "strongHint": "Mengubah halaman menjadi gambar. File paling kecil.",
+        "custom": "Kustom",
+        "customHint": "Pilih sendiri ukuran dan kualitas gambar."
+      },
+      "maxSize": "Sisi gambar terpanjang",
+      "quality": "Kualitas gambar",
+      "customNote": "Gambar yang lebih besar dari ini akan diperkecil dan disimpan ulang dengan kualitas ini. Teks tetap tajam dan bisa dipilih.",
+      "strongWarning": "Kompresi kuat mengubah setiap halaman menjadi gambar. Teks tidak bisa lagi dipilih, dicari, atau disalin.",
+      "action": "Kompres",
+      "before": "Sebelum",
+      "after": "Sesudah",
+      "saved": "Hemat",
+      "noGain": "PDF ini sudah terkompresi dengan baik. Coba tingkat yang lebih kuat."
+    },
+    "pageNumbers": {
+      "title": "Nomor halaman",
+      "description": "Tambahkan nomor halaman dalam bahasa apa pun.",
+      "position": "Posisi",
+      "positions": {
+        "top-left": "Kiri atas",
+        "top-center": "Tengah atas",
+        "top-right": "Kanan atas",
+        "bottom-left": "Kiri bawah",
+        "bottom-center": "Tengah bawah",
+        "bottom-right": "Kanan bawah"
+      },
+      "template": "Format",
+      "templateHint": "{n} adalah nomor halaman, {total} adalah nomor terakhir.",
+      "defaultTemplate": "Halaman {n} dari {total}",
+      "startAt": "Mulai dari",
+      "action": "Tambahkan nomor halaman"
+    },
+    "watermark": {
+      "title": "Watermark",
+      "description": "Bubuhkan teks atau logo di halaman Anda.",
+      "textTab": "Teks",
+      "imageTab": "Gambar atau logo",
+      "text": "Teks watermark",
+      "textHint": "Tekan Enter untuk baris baru. Bahasa Thailand, Mandarin, Arab, dan bahasa lain didukung.",
+      "defaultText": "RAHASIA",
+      "layout": "Tata letak",
+      "center": "Tengah",
+      "tile": "Ulangi",
+      "font": "Font",
+      "fonts": {
+        "sans": "Sans",
+        "serif": "Serif",
+        "mono": "Mono",
+        "signature": "Tulisan tangan"
+      },
+      "angle": "Sudut",
+      "action": "Tambahkan watermark",
+      "chooseImage": "Pilih gambar",
+      "replaceImage": "Ganti gambar",
+      "imageHint": "Seret gambar ke posisinya dan ubah ukurannya. Gambar ditambahkan di posisi yang sama pada setiap halaman yang dipilih."
+    },
+    "sign": {
+      "title": "Tanda tangan",
+      "description": "Gambar, ketik, atau unggah tanda tangan Anda.",
+      "create": "Tanda tangan Anda",
+      "draw": "Gambar",
+      "type": "Ketik",
+      "upload": "Unggah",
+      "drawHere": "Gambar tanda tangan Anda di sini",
+      "clear": "Bersihkan",
+      "use": "Letakkan di halaman",
+      "typePlaceholder": "Ketik nama Anda",
+      "uploadHint": "PNG dengan latar belakang transparan memberikan hasil terbaik.",
+      "chooseImage": "Pilih gambar",
+      "saved": "Tersimpan di perangkat ini — klik untuk meletakkan lagi",
+      "placeAgain": "Letakkan di halaman",
+      "saveAs": "Simpan sebagai",
+      "categories": {
+        "signature": "Tanda tangan",
+        "initials": "Paraf",
+        "stamp": "Stempel"
+      },
+      "rename": "Ganti nama",
+      "unnamed": "Tanpa judul",
+      "addStamp": "Tambahkan gambar stempel"
+    },
+    "annotate": {
+      "title": "Anotasi",
+      "description": "Tambahkan teks, sorotan, bentuk, gambar, dan komentar.",
+      "restored_other": "{{count}} anotasi yang belum disimpan telah dipulihkan.",
+      "discard": "Buang"
+    },
+    "redact": {
+      "title": "Sensor PDF",
+      "description": "Hapus teks sensitif dari PDF secara permanen dan ganti dengan blok hitam.",
+      "notice": "Saat disimpan, teks PDF yang dipilih dihapus secara permanen dan diganti blok hitam. Teks lain tetap bisa dicari dan dipilih. Gambar latar dipertahankan; tautan di atas teks yang disensor dihapus. File asli Anda tidak berubah.",
+      "removeHiddenInfo": "Hapus informasi tersembunyi",
+      "removeHiddenInfoHint": "Hapus juga properti dokumen, metadata XMP, bookmark, tag, skrip, dan lampiran, yang bisa mengulang teks yang Anda sensor.",
+      "instructions": "Pilih teks di halaman, lalu pilih “Sensor teks yang dipilih”. Tinjau setiap halaman sebelum menyimpan. Area teks yang ditandai: {{count}}.",
+      "previous": "Halaman sebelumnya",
+      "next": "Halaman berikutnya",
+      "undo": "Urungkan pilihan terakhir",
+      "clear": "Bersihkan semua",
+      "save": "Simpan PDF yang disensor",
+      "textOnly": "Pilihan teks ini melewati gambar, kolom formulir, atau komentar yang tidak dapat disensor sebagai teks PDF.",
+      "markSelection": "Sensor teks yang dipilih",
+      "loadingText": "Menyiapkan teks yang bisa dipilih…",
+      "noText": "Halaman ini tidak memiliki teks PDF yang bisa dipilih.",
+      "textError": "Tidak dapat memuat teks yang bisa dipilih. Buka ulang PDF dan coba lagi.",
+      "selectText": "Seret di atas teks untuk memilihnya.",
+      "search": {
+        "title": "Cari teks untuk disensor",
+        "placeholderText": "Teks yang dicari di setiap halaman",
+        "placeholderRegex": "Pola yang dicari (ekspresi reguler)",
+        "modeText": "Teks",
+        "modeRegex": "Pola",
+        "find": "Cari",
+        "presetsLabel": "Cari cepat:",
+        "presets": {
+          "email": "Email",
+          "phone": "Nomor telepon",
+          "thaiId": "Nomor KTP Thailand",
+          "card": "Nomor kartu"
+        },
+        "searching": "Mencari…",
+        "found_other": "{{count}} hasil",
+        "noMatches": "Tidak ada teks yang cocok.",
+        "note": "Tinjau area yang disorot di setiap halaman sebelum menyensor. Kotak diperkirakan dari tata letak teks dan menyertakan sedikit margin.",
+        "markAll_other": "Sensor semua {{count}} hasil",
+        "clearResults": "Bersihkan hasil",
+        "failed": "Tidak dapat mencari di PDF ini.",
+        "errors": {
+          "empty": "Masukkan sesuatu untuk dicari.",
+          "invalid": "Pola itu tidak valid."
+        }
+      }
+    },
+    "security": {
+      "title": "Buka kunci dan lindungi PDF",
+      "description": "Hapus kata sandi PDF, tambahkan perlindungan kata sandi, atau hapus informasi tersembunyi.",
+      "unlock": "Buka kunci PDF",
+      "protect": "Lindungi PDF",
+      "clean": "Hapus info tersembunyi",
+      "unlockHint": "Masukkan kata sandi saat ini untuk menyimpan salinan tanpa perlindungan kata sandi.",
+      "protectHint": "Tetapkan kata sandi yang akan diminta untuk membuka PDF. Simpan di tempat yang aman.",
+      "cleanHint": "Simpan salinan tanpa properti dokumen, metadata XMP, bookmark, tag, skrip, atau lampiran. Konten halaman, tautan, dan kolom formulir tetap dipertahankan. Jika PDF memiliki kata sandi, masukkan; salinannya tidak akan dilindungi kata sandi.",
+      "currentPassword": "Kata sandi saat ini",
+      "currentHint": "Kosongkan jika PDF bisa dibuka tanpa kata sandi.",
+      "newPassword": "Kata sandi baru",
+      "confirmPassword": "Konfirmasi kata sandi baru",
+      "mismatch": "Kata sandi tidak cocok.",
+      "weakPassword": "Kata sandi pendek mudah ditebak. Gunakan setidaknya {{count}} karakter.",
+      "unlockSuccess": "PDF Anda siap tanpa perlindungan kata sandi.",
+      "protectSuccess": "PDF Anda yang dilindungi kata sandi sudah siap.",
+      "cleanSuccess": "PDF Anda siap tanpa informasi tersembunyi.",
+      "errors": {
+        "password": "Kata sandi salah. Silakan coba lagi.",
+        "invalid": "File ini tidak dapat dibuka. Mungkin file rusak atau bukan PDF.",
+        "failed": "Tidak dapat mengubah perlindungan kata sandi. Coba kata sandi pemilik jika PDF ini memiliki batasan pengeditan.",
+        "emptyPassword": "Masukkan kata sandi hingga 127 byte UTF-8, tanpa karakter null."
+      }
+    }
+  },
+  "feedback": {
+    "title": "Masukan"
+  },
+  "pricing": {
+    "title": "Satu paket. Nol rupiah.",
+    "subtitle": "Halaman harga ini sebenarnya cukup lewat email. Email yang sangat singkat.",
+    "plan": "Seluruh kotak peralatan",
+    "badge": "Satu-satunya paket",
+    "period": "/ serius",
+    "finePrint": "Tanpa langganan. Tanpa kartu kredit. Tanpa jebakan.",
+    "features": {
+      "tools": "Semua alat PDF sudah termasuk",
+      "signup": "Tidak perlu membuat akun",
+      "privacy": "File Anda tetap di perangkat Anda"
+    },
+    "cta": "Ayo selesaikan urusan dokumen",
+    "checkout": "Lewati checkout. Memang tidak ada.",
+    "note": "Saya membuat ini untuk diri sendiri. Silakan gunakan. Jika ini membuat hari Anda sedikit lebih mudah, itu sudah cukup bagi saya.",
+    "story": "Bagaimana semua ini terjadi"
+  },
+  "changelog": {
+    "title": "Catatan perubahan",
+    "subtitle": "Yang baru di Paperwork, dari yang terbaru.",
+    "types": {
+      "new": "Baru",
+      "improved": "Ditingkatkan"
+    },
+    "entries": {
+      "annotateClear": {
+        "title": "Bersihkan anotasi",
+        "items": {
+          "clear": "Anotasi kini punya tombol Bersihkan di bilah alat. Bersihkan halaman saat ini atau semua halaman sekaligus, dan urungkan jika Anda berubah pikiran."
+        }
+      },
+      "watermarkControls": {
+        "title": "Kontrol watermark yang lebih mudah",
+        "items": {
+          "fonts": "Pilih Sans, Serif, Mono, atau Tulisan tangan untuk watermark teks. Serif dan Tulisan tangan mendukung huruf Thailand dan Latin; aksara lain menggunakan font cadangan yang didukung.",
+          "controls": "Pilih teks S, M, L, atau XL, sudut dan opasitas siap pakai, serta contoh warna. Pilih Kustom untuk nilai yang presisi atau warna Anda sendiri. Kontrol lebih mudah diketuk di ponsel dan lebih ringkas di desktop."
+        }
+      },
+      "appUpdates": {
+        "title": "Pembaruan aplikasi terpasang",
+        "items": {
+          "updates": "Paperwork memeriksa versi baru saat Anda membuka ulang aplikasi atau tersambung kembali, lalu menampilkan tombol Perbarui sekarang. Unduh pekerjaan Anda sebelum memperbarui, atau pilih Nanti untuk terus bekerja."
+        }
+      },
+      "privacy": {
+        "title": "Privasi dan keamanan",
+        "items": {
+          "privacy": "Halaman privasi menjelaskan apa saja yang disimpan Paperwork di perangkat Anda, dengan tombol untuk menghapusnya.",
+          "clean": "Hapus informasi tersembunyi, seperti properti, metadata, bookmark, dan lampiran, di Buka kunci dan lindungi.",
+          "redact": "Sensor juga menghapus informasi tersembunyi yang bisa mengulang teks yang disensor.",
+          "autosave": "Anotasi yang tersimpan otomatis dihapus setelah 7 hari.",
+          "security": "Kebijakan keamanan yang lebih ketat mencegah aplikasi mengirim data Anda ke situs lain."
+        }
+      },
+      "imagesToPdf": {
+        "title": "Gambar ke PDF",
+        "items": {
+          "imagesToPdf": "Ubah foto dan hasil pindaian menjadi PDF, satu halaman per gambar, dalam ukuran A4, Letter, atau seukuran setiap gambar."
+        }
+      },
+      "workflows": {
+        "title": "Lebih banyak cara bekerja dengan PDF",
+        "items": {
+          "languages": "Gunakan Paperwork dalam bahasa Jepang, Mandarin Sederhana, Vietnam, dan Spanyol, selain bahasa Inggris dan Thailand.",
+          "images": "Ekspor halaman PDF sebagai gambar PNG atau JPG, dengan pilihan resolusi dan rentang halaman.",
+          "files": "Buka PDF dari perangkat Anda atau bagikan ke aplikasi terpasang di browser yang didukung, lalu pilih alat.",
+          "continue": "Kirim PDF yang sudah jadi langsung ke alat lain dengan Lanjutkan di….",
+          "signatures": "Tanda tangan, paraf, dan stempel yang disimpan tetap ada di perangkat Anda dan tersedia di Tanda tangan maupun Anotasi.",
+          "redact": "Temukan dan sensor setiap kecocokan teks, pola, atau format nomor umum.",
+          "compress": "Kompresi berjalan di latar belakang, dengan pengaturan kustom untuk ukuran gambar dan kualitas JPEG.",
+          "organize": "Sisipkan halaman kosong atau PDF lain, dan duplikat halaman di Atur halaman.",
+          "merge": "PDF yang digabungkan tetap mempertahankan bookmark dan metadatanya.",
+          "changelog": "Ikuti fitur dan peningkatan baru di halaman catatan perubahan publik."
+        }
+      },
+      "offline": {
+        "title": "Bisa digunakan offline",
+        "items": {
+          "install": "Pasang Paperwork di ponsel atau komputer Anda dan tetap gunakan alatnya tanpa koneksi.",
+          "pricing": "Halaman harga, kalau Anda penasaran. Bacaannya singkat.",
+          "previews": "Tautan ke Paperwork kini menampilkan pratinjau yang layak saat Anda membagikannya.",
+          "prerender": "Halaman muncul seketika dan bisa dibaca mesin pencari, bahkan sebelum aplikasi selesai dimuat."
+        }
+      },
+      "protect": {
+        "title": "Sensor, lindungi, dan buka kunci",
+        "items": {
+          "redact": "Sensor teks sensitif dari PDF agar benar-benar hilang, bukan sekadar ditutupi.",
+          "security": "Tambahkan kata sandi ke PDF, atau hapus kata sandi yang sudah Anda ketahui.",
+          "feedback": "Kirim masukan langsung dari aplikasi, dalam bahasa Inggris atau Thailand.",
+          "about": "Halaman Tentang yang berisi cerita awal mula Paperwork.",
+          "preload": "Alat terbuka lebih cepat. Paperwork memuatnya diam-diam di latar belakang saat Anda menjelajah."
+        }
+      },
+      "launch": {
+        "title": "Paperwork diluncurkan",
+        "items": {
+          "tools": "Delapan alat PDF: gabungkan, pisahkan, kompres, atur halaman, nomor halaman, watermark, tanda tangan, dan anotasi.",
+          "thai": "Dukungan teks Thailand yang baik saat Anda menambahkan teks ke dokumen, plus antarmuka bahasa Inggris dan Thailand.",
+          "private": "Semuanya berjalan di browser Anda. Tanpa daftar, dan file Anda tidak pernah meninggalkan perangkat Anda."
+        }
+      }
+    }
+  },
+  "privacy": {
+    "title": "File Anda tetap di perangkat Anda",
+    "intro": "Paperwork tidak punya akun atau iklan, dan file Anda tidak pernah meninggalkan perangkat Anda. Berikut yang terjadi pada data Anda.",
+    "files": {
+      "title": "PDF dan gambar Anda",
+      "body": "Setiap alat berjalan di dalam browser Anda. PDF dan gambar Anda tidak pernah diunggah: kebijakan keamanan situs hanya mengizinkan aplikasi terhubung ke Paperwork sendiri, dan aplikasi tidak pernah mengirim file Anda ke sana."
+    },
+    "stored": {
+      "title": "Yang disimpan di perangkat ini",
+      "body": "Tanda tangan, paraf, dan stempel yang Anda pilih untuk disimpan, anotasi yang sedang Anda kerjakan (dihapus setelah 7 hari), serta tema dan bahasa Anda. Semuanya hanya disimpan di browser ini."
+    },
+    "feedback": {
+      "title": "Masukan",
+      "body": "Jika Anda mengirim masukan, formulirnya disediakan oleh Shipped (shipped.tools) dan pesan Anda sampai ke pengembang melalui layanan tersebut. Formulir hanya dimuat saat Anda membukanya, dan tidak pernah menerima PDF Anda. Jangan sertakan informasi pribadi."
+    },
+    "hosting": {
+      "title": "Hosting",
+      "body": "Paperwork di-hosting di Cloudflare, yang menangani informasi permintaan standar seperti alamat IP Anda untuk menayangkan situs dan melindunginya dari penyalahgunaan."
+    },
+    "analytics": {
+      "title": "Statistik penggunaan",
+      "body": "Untuk mengetahui alat mana yang digunakan orang dan seberapa cepat halaman dimuat, Paperwork menggunakan Google Analytics (dimuat melalui Cloudflare Zaraz) dan Cloudflare Web Analytics. Keduanya mencatat halaman yang Anda kunjungi, jenis browser dan perangkat, perkiraan lokasi, serta waktu muat halaman. Keduanya tidak pernah menerima file Anda, nama file, atau apa pun yang Anda tambahkan ke dokumen. Google Analytics dapat menyimpan pengenal di browser Anda untuk mengenali kunjungan berulang."
+    },
+    "clear": {
+      "title": "Hapus data lokal",
+      "body": "Hapus tanda tangan tersimpan, anotasi yang tersimpan otomatis, dan pengaturan dari browser ini. Tindakan ini tidak dapat dibatalkan.",
+      "action": "Hapus data lokal",
+      "done": "Data lokal telah dihapus."
+    },
+    "clearConfirm": "Hapus semua yang disimpan Paperwork di browser ini?"
+  },
+  "meta": {
+    "home": {
+      "title": "Paperwork — Alat PDF gratis dan privat",
+      "description": "Gabungkan, pisahkan, kompres, tanda tangani, dan beri anotasi PDF langsung di browser. Gratis, tanpa daftar, dan file Anda tidak pernah meninggalkan perangkat."
+    },
+    "pricing": {
+      "title": "Harga — Paperwork gratis",
+      "description": "Satu paket. Nol rupiah. Saya membuat Paperwork untuk diri sendiri; silakan gunakan. Alat PDF gratis, tanpa daftar, dan file tetap di perangkat Anda."
+    },
+    "about": {
+      "title": "Tentang Paperwork — Alat PDF untuk urusan sehari-hari",
+      "description": "Sebuah KTP, sebuah tanda tangan, dan cerita di balik Paperwork: alat PDF gratis yang menjaga dokumen Anda tetap di perangkat Anda."
+    },
+    "changelog": {
+      "title": "Catatan perubahan — Yang baru di Paperwork",
+      "description": "Lihat yang baru di Paperwork: alat PDF baru, dukungan offline, dan peningkatan lainnya, dari yang terbaru."
+    },
+    "privacy": {
+      "title": "Privasi — Paperwork",
+      "description": "Cara Paperwork menangani data Anda: PDF diproses di browser dan tidak pernah diunggah. Lihat apa yang disimpan di perangkat Anda dan hapus."
+    },
+    "merge": {
+      "title": "Gabungkan PDF — Paperwork",
+      "description": "Gabungkan beberapa PDF menjadi satu dokumen di browser Anda. Gratis, tanpa daftar, dan file tetap di perangkat Anda."
+    },
+    "split": {
+      "title": "Pisahkan PDF — Paperwork",
+      "description": "Ambil halaman atau pisahkan PDF menjadi beberapa file di browser Anda. Gratis, tanpa daftar, dan tanpa unggah."
+    },
+    "compress": {
+      "title": "Kompres PDF — Paperwork",
+      "description": "Perkecil ukuran file PDF di browser Anda. Pilih tingkat kompresi lalu unduh file, tanpa daftar atau unggah."
+    },
+    "sign": {
+      "title": "Tanda tangan PDF — Paperwork",
+      "description": "Tambahkan tanda tangan ke PDF langsung di browser. Gratis, tanpa daftar, dan dokumen tetap di perangkat Anda."
+    },
+    "annotate": {
+      "title": "Anotasi PDF — Paperwork",
+      "description": "Tambahkan teks, sorotan, dan catatan ke PDF di browser Anda. Gratis, tanpa daftar, dan tanpa unggah."
+    },
+    "organize": {
+      "title": "Atur halaman PDF — Paperwork",
+      "description": "Urutkan ulang, putar, dan hapus halaman PDF langsung di browser. Gratis, tanpa daftar, dan file tetap di perangkat Anda."
+    },
+    "security": {
+      "title": "Buka kunci dan lindungi PDF — Paperwork",
+      "description": "Hapus kata sandi PDF yang Anda ketahui atau tambahkan perlindungan kata sandi di browser. Dokumen tetap di perangkat Anda."
+    },
+    "redact": {
+      "title": "Sensor PDF — Paperwork",
+      "description": "Hapus konten sensitif dari PDF di browser Anda. Gratis, tanpa daftar, dan dokumen tetap di perangkat Anda."
+    },
+    "watermark": {
+      "title": "Tambah watermark PDF — Paperwork",
+      "description": "Tambahkan watermark teks ke PDF di browser Anda. Gratis, tanpa daftar, dan file tidak pernah meninggalkan perangkat Anda."
+    },
+    "pageNumbers": {
+      "title": "Tambah nomor halaman PDF — Paperwork",
+      "description": "Beri nomor halaman pada PDF langsung di browser. Gratis, tanpa daftar, dan file tetap di perangkat Anda."
+    },
+    "toImages": {
+      "title": "PDF ke JPG dan PNG — Paperwork",
+      "description": "Simpan halaman PDF sebagai gambar PNG atau JPG langsung di browser. Gratis, tanpa daftar, dan file tidak pernah meninggalkan perangkat Anda."
+    },
+    "fromImages": {
+      "title": "Gambar ke PDF — Paperwork",
+      "description": "Ubah foto dan hasil pindaian menjadi satu PDF langsung di browser. Gratis, tanpa daftar, dan gambar tidak pernah meninggalkan perangkat Anda."
+    },
+    "notFound": {
+      "title": "Halaman tidak ditemukan — Paperwork",
+      "description": "Halaman ini tidak ada. Jelajahi alat PDF gratis dan privat dari Paperwork untuk menemukan yang Anda butuhkan."
+    },
+    "open": {
+      "title": "Buka dengan Paperwork",
+      "description": "Pilih alat untuk PDF yang Anda buka dengan Paperwork."
+    }
+  }
+}

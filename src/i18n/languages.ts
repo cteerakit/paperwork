@@ -6,6 +6,11 @@ export const LANGUAGES = [
   { code: "zh", hreflang: "zh-Hans", label: "简体中文", locale: "zh_CN" },
   { code: "vi", hreflang: "vi", label: "Tiếng Việt", locale: "vi_VN" },
   { code: "es", hreflang: "es", label: "Español", locale: "es_ES" },
+  { code: "pt", hreflang: "pt-BR", label: "Português (Brasil)", locale: "pt_BR" },
+  { code: "id", hreflang: "id", label: "Bahasa Indonesia", locale: "id_ID" },
+  { code: "fr", hreflang: "fr", label: "Français", locale: "fr_FR" },
+  { code: "de", hreflang: "de", label: "Deutsch", locale: "de_DE" },
+  { code: "ko", hreflang: "ko", label: "한국어", locale: "ko_KR" },
 ] as const
 
 export type LanguageCode = (typeof LANGUAGES)[number]["code"]
