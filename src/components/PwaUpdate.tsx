@@ -41,7 +41,36 @@ export function PwaUpdate() {
     setUpdating(true)
     setFailed(false)
     try {
+      const current =
+        registration ?? (await navigator.serviceWorker.getRegistration())
+      const waiting = current?.waiting
+      // No waiting worker: another tab already activated it, so a reload loads the new version.
+      if (!waiting) {
+        window.location.reload()
+        return
+      }
+      // The plugin only reloads when this page was already controlled at load time. A first visit
+      // or a hard refresh leaves it uncontrolled, so reload ourselves once the new worker is live.
+      let reloading = false
+      const reload = () => {
+        if (reloading) return
+        reloading = true
+        window.location.reload()
+      }
+      waiting.addEventListener("statechange", () => {
+        if (waiting.state === "activated" || waiting.state === "redundant") {
+          reload()
+        }
+      })
+      navigator.serviceWorker.addEventListener("controllerchange", reload, {
+        once: true,
+      })
       await updateServiceWorker(true)
+      window.setTimeout(() => {
+        if (reloading) return
+        setFailed(true)
+        setUpdating(false)
+      }, 10_000)
     } catch {
       setFailed(true)
       setUpdating(false)

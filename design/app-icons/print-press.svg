@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Paperwork — Print Press">
+  <rect width="128" height="128" rx="29" fill="#ffd7bc"/>
+  <path d="M31 47a9 9 0 0 1 9-9h48a9 9 0 0 1 9 9v25a9 9 0 0 1-9 9H40a9 9 0 0 1-9-9Z" fill="#65274c"/>
+  <path d="M46 25h30l8 8v19H46Z" fill="#fff4de"/>
+  <path d="M44 64h40v32a7 7 0 0 1-7 7H51a7 7 0 0 1-7-7Z" fill="#fff4de"/>
+  <path d="M55 79h18m-18 10h11" stroke="#a34262" stroke-width="5" stroke-linecap="round"/>
+</svg>

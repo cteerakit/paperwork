@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Paperwork — Paper Kite">
+  <rect width="128" height="128" rx="29" fill="#36236b"/>
+  <path d="m26 64 38-40 38 40-38 40Z" fill="#ffdf77"/>
+  <path d="M64 24v40H26Z" fill="#fff2bb"/>
+  <path d="M64 64h38l-38 40Z" fill="#ef935f"/>
+  <path d="M64 64 44 83l20 21Z" fill="#ffc75f"/>
+</svg>

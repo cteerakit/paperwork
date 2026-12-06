@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Paperwork — Fold">
+  <rect width="128" height="128" rx="28" fill="#291d27"/>
+  <path d="M40 23h34l23 23v48a9 9 0 0 1-9 9H40a9 9 0 0 1-9-9V32a9 9 0 0 1 9-9Z" fill="#fff1e8"/>
+  <path d="M74 23v15a8 8 0 0 0 8 8h15Z" fill="#ff9c86"/>
+  <path d="M47 81h14l8-13h12" fill="none" stroke="#a83531" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Paperwork — Paper Spark">
+  <rect width="128" height="128" rx="29" fill="#fae9ca"/>
+  <path d="M37 24h28l19 19v49a9 9 0 0 1-9 9H37a9 9 0 0 1-9-9V33a9 9 0 0 1 9-9Z" fill="#af2936"/>
+  <path d="M65 24v13a6 6 0 0 0 6 6h13Z" fill="#f6a685"/>
+  <path d="M84 47c4 16 10 22 26 26-16 4-22 10-26 26-4-16-10-22-26-26 16-4 22-10 26-26Z" fill="#fae9ca"/>
+  <path d="M84 58c3 9 6 12 15 15-9 3-12 6-15 15-3-9-6-12-15-15 9-3 12-6 15-15Z" fill="#af2936"/>
+</svg>

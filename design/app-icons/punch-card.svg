@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Paperwork — Punch Card">
+  <rect width="128" height="128" rx="29" fill="#1a2350"/>
+  <path d="M27 43a9 9 0 0 1 9-9h55l10 10v41a9 9 0 0 1-9 9H36a9 9 0 0 1-9-9Z" fill="#a6baff"/>
+  <path d="M42 52h12m10 0h12M42 64h12m10 0h22M42 76h22m10 0h12" stroke="#1a2350" stroke-width="6" stroke-linecap="round"/>
+  <path d="M91 34v6a4 4 0 0 0 4 4h6Z" fill="#edf1ff"/>
+</svg>

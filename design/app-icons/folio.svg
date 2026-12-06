@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Paperwork — Folio">
+  <rect width="128" height="128" rx="28" fill="#30276d"/>
+  <path d="M36 24h45a7 7 0 0 1 7 7v61H36a7 7 0 0 1-7-7V31a7 7 0 0 1 7-7Z" fill="#ada3fa"/>
+  <path d="M49 36h32l18 18v43a7 7 0 0 1-7 7H49a7 7 0 0 1-7-7V43a7 7 0 0 1 7-7Z" fill="#fffaff"/>
+  <path d="M81 36v12a6 6 0 0 0 6 6h12Z" fill="#ada3fa"/>
+  <path d="M56 68h29M56 82h19" stroke="#504298" stroke-width="7" stroke-linecap="round"/>
+</svg>
