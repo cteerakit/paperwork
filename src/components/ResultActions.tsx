@@ -1,6 +1,6 @@
 import { ArrowRight, Download } from "lucide-react"
 import { useTranslation } from "react-i18next"
-import { useNavigate } from "react-router"
+import { useNavigate } from "@/lib/routing"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,

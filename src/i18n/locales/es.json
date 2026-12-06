@@ -595,10 +595,10 @@
   },
   "privacy": {
     "title": "Tus archivos se quedan en tu dispositivo",
-    "intro": "Paperwork no tiene cuentas, analíticas ni anuncios. Esto es lo que pasa con tus datos.",
+    "intro": "Paperwork no tiene cuentas ni anuncios, y tus archivos nunca salen de tu dispositivo. Esto es lo que pasa con tus datos.",
     "files": {
       "title": "Tus PDF e imágenes",
-      "body": "Todas las herramientas funcionan en tu navegador. Tus archivos nunca se suben, y la política de seguridad del sitio impide que la aplicación envíe datos a cualquier lugar que no sea Paperwork."
+      "body": "Todas las herramientas funcionan dentro de tu navegador. Tus PDF e imágenes nunca se suben: la política de seguridad del sitio solo permite que la app se conecte con Paperwork, y la app nunca envía tus archivos allí."
     },
     "stored": {
       "title": "Qué se guarda en este dispositivo",
@@ -612,6 +612,10 @@
       "title": "Alojamiento",
       "body": "Paperwork está alojado en Cloudflare, que procesa información habitual de las solicitudes, como tu dirección IP, para servir el sitio y protegerlo de abusos."
     },
+    "analytics": {
+      "title": "Estadísticas de uso",
+      "body": "Para saber qué herramientas se usan y qué tan rápido cargan las páginas, Paperwork usa Google Analytics (cargado a través de Cloudflare Zaraz) y Cloudflare Web Analytics. Registran las páginas que visitas, tu tipo de navegador y dispositivo, tu ubicación aproximada y los tiempos de carga. Nunca reciben tus archivos, sus nombres ni nada de lo que agregas a un documento. Google Analytics puede guardar un identificador en tu navegador para reconocer visitas repetidas."
+    },
     "clear": {
       "title": "Borrar datos locales",
       "body": "Elimina de este navegador las firmas guardadas, las anotaciones guardadas automáticamente y los ajustes. No se puede deshacer.",
@@ -619,5 +623,83 @@
       "done": "Datos locales borrados."
     },
     "clearConfirm": "¿Eliminar todo lo que Paperwork ha guardado en este navegador?"
+  },
+  "meta": {
+    "home": {
+      "title": "Paperwork — Herramientas PDF gratis y privadas",
+      "description": "Une, divide, comprime, firma y anota PDF en tu navegador. Gratis, sin registro, y tus archivos nunca salen de tu dispositivo."
+    },
+    "pricing": {
+      "title": "Precios — Paperwork es gratis",
+      "description": "Un plan. Cero dólares. Hice Paperwork para mí; úsalo con confianza. Herramientas PDF gratis, sin registro, y tus archivos se quedan en tu dispositivo."
+    },
+    "about": {
+      "title": "Acerca de Paperwork — Herramientas PDF para el día a día",
+      "description": "Un documento de identidad, una firma y la historia detrás de Paperwork: herramientas PDF gratis que mantienen tus documentos en tu dispositivo."
+    },
+    "changelog": {
+      "title": "Novedades — Qué hay de nuevo en Paperwork",
+      "description": "Descubre las novedades de Paperwork: nuevas herramientas PDF, uso sin conexión y otras mejoras, de la más reciente a la más antigua."
+    },
+    "privacy": {
+      "title": "Privacidad — Paperwork",
+      "description": "Cómo trata Paperwork tus datos: los PDF se procesan en tu navegador y nunca se suben. Mira qué se guarda en tu dispositivo y bórralo."
+    },
+    "merge": {
+      "title": "Unir PDF — Paperwork",
+      "description": "Combina varios PDF en un solo documento desde tu navegador. Gratis, sin registro, y tus archivos se quedan en tu dispositivo."
+    },
+    "split": {
+      "title": "Dividir PDF — Paperwork",
+      "description": "Extrae páginas o divide un PDF en archivos separados desde tu navegador. Gratis, sin registro y sin subir nada."
+    },
+    "compress": {
+      "title": "Comprimir PDF — Paperwork",
+      "description": "Reduce el tamaño de tus PDF en el navegador. Elige el nivel de compresión y descarga el archivo, sin registro ni subidas."
+    },
+    "sign": {
+      "title": "Firmar PDF — Paperwork",
+      "description": "Añade tu firma a un PDF directamente en tu navegador. Gratis, sin registro, y tus documentos se quedan en tu dispositivo."
+    },
+    "annotate": {
+      "title": "Anotar PDF — Paperwork",
+      "description": "Añade texto, resaltados y notas a tus PDF en el navegador. Gratis, sin registro y sin subir nada."
+    },
+    "organize": {
+      "title": "Organizar páginas PDF — Paperwork",
+      "description": "Reordena, gira y elimina páginas de un PDF en tu navegador. Gratis, sin registro, y tus archivos se quedan en tu dispositivo."
+    },
+    "security": {
+      "title": "Desbloquear y proteger PDF — Paperwork",
+      "description": "Quita una contraseña de PDF que conoces o añade protección con contraseña en tu navegador. Tus documentos se quedan en tu dispositivo."
+    },
+    "redact": {
+      "title": "Tachar PDF — Paperwork",
+      "description": "Elimina contenido sensible de tus PDF en el navegador. Gratis, sin registro, y tus documentos se quedan en tu dispositivo."
+    },
+    "watermark": {
+      "title": "Marca de agua en PDF — Paperwork",
+      "description": "Añade una marca de agua de texto a tu PDF en el navegador. Gratis, sin registro, y tus archivos nunca salen de tu dispositivo."
+    },
+    "pageNumbers": {
+      "title": "Numerar páginas PDF — Paperwork",
+      "description": "Añade números de página a tu PDF directamente en el navegador. Gratis, sin registro, y tus archivos se quedan en tu dispositivo."
+    },
+    "toImages": {
+      "title": "PDF a imágenes — Paperwork",
+      "description": "Guarda páginas de PDF como imágenes PNG o JPG en tu navegador. Gratis, sin registro, y tus archivos nunca salen de tu dispositivo."
+    },
+    "fromImages": {
+      "title": "Imágenes a PDF — Paperwork",
+      "description": "Convierte fotos y escaneos en un solo PDF desde tu navegador. Gratis, sin registro, y tus imágenes nunca salen de tu dispositivo."
+    },
+    "notFound": {
+      "title": "Página no encontrada — Paperwork",
+      "description": "Esta página no existe. Explora las herramientas PDF gratis y privadas de Paperwork para encontrar lo que necesitas."
+    },
+    "open": {
+      "title": "Abrir con Paperwork",
+      "description": "Elige una herramienta para el PDF que abriste con Paperwork."
+    }
   }
 }

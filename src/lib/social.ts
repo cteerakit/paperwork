@@ -1,125 +1,94 @@
+import en from "../i18n/locales/en.json" with { type: "json" }
+import {
+  DEFAULT_LANGUAGE,
+  LANGUAGES,
+  localizedPath,
+  type LanguageCode,
+} from "../i18n/languages.ts"
+
 export const SITE_URL = "https://paperwork.tools"
 export const SOCIAL_IMAGE = `${SITE_URL}/og.png`
 export const SOCIAL_IMAGE_ALT =
   "Paperwork — Everyday PDF tools. No sign-up. Your files stay on your device."
 
-export const SOCIAL_PAGES = [
-  {
-    path: "/",
-    title: "Paperwork — Free, private PDF tools",
-    description:
-      "Merge, split, compress, sign and annotate PDFs right in your browser. Free, no sign-up, and your files never leave your device.",
-  },
-  {
-    path: "/pricing",
-    title: "Pricing — Paperwork is free",
-    description:
-      "One plan. Zero dollars. I built Paperwork for myself. Feel free to use it. Free PDF tools, no sign-up, and your files stay on your device.",
-  },
-  {
-    path: "/about",
-    title: "About Paperwork — PDF tools for everyday jobs",
-    description:
-      "An ID card, a signature, and the story behind Paperwork: free PDF tools that keep your documents on your device.",
-  },
-  {
-    path: "/changelog",
-    title: "Changelog — What’s new in Paperwork",
-    description:
-      "See what’s new in Paperwork: new PDF tools, offline support and other improvements, newest first.",
-  },
-  {
-    path: "/privacy",
-    title: "Privacy — Paperwork",
-    description:
-      "How Paperwork handles your data: PDFs are processed in your browser and never uploaded. See what's saved on your device and clear it.",
-  },
-  {
-    path: "/merge",
-    title: "Merge PDFs — Paperwork",
-    description:
-      "Combine multiple PDFs into one document in your browser. Free, no sign-up, and your files stay on your device.",
-  },
-  {
-    path: "/split",
-    title: "Split PDFs — Paperwork",
-    description:
-      "Extract pages or split a PDF into separate files in your browser. Free, no sign-up, and no uploads.",
-  },
-  {
-    path: "/compress",
-    title: "Compress PDFs — Paperwork",
-    description:
-      "Reduce PDF file size in your browser. Choose your compression level and download your file, with no sign-up or uploads.",
-  },
-  {
-    path: "/sign",
-    title: "Sign PDFs — Paperwork",
-    description:
-      "Add your signature to a PDF right in your browser. Free, no sign-up, and your documents stay on your device.",
-  },
-  {
-    path: "/annotate",
-    title: "Annotate PDFs — Paperwork",
-    description:
-      "Add text, highlights and notes to PDFs in your browser, with support for Thai text. Free, no sign-up, and no uploads.",
-  },
-  {
-    path: "/organize",
-    title: "Organize PDF pages — Paperwork",
-    description:
-      "Reorder, rotate and remove PDF pages right in your browser. Free, no sign-up, and your files stay on your device.",
-  },
-  {
-    path: "/unlock-protect",
-    title: "Unlock & protect PDFs — Paperwork",
-    description:
-      "Remove a PDF password you know or add password protection in your browser. Your documents stay on your device.",
-  },
-  {
-    path: "/redact",
-    title: "Redact PDFs — Paperwork",
-    description:
-      "Remove sensitive content from PDFs in your browser. Free, no sign-up, and your documents stay on your device.",
-  },
-  {
-    path: "/watermark",
-    title: "Watermark PDFs — Paperwork",
-    description:
-      "Add a text watermark to your PDF in your browser. Free, no sign-up, and your files never leave your device.",
-  },
-  {
-    path: "/page-numbers",
-    title: "Add PDF page numbers — Paperwork",
-    description:
-      "Number the pages of your PDF right in your browser. Free, no sign-up, and your files stay on your device.",
-  },
-  {
-    path: "/pdf-to-images",
-    title: "PDF to images — Paperwork",
-    description:
-      "Save PDF pages as PNG or JPG images right in your browser. Free, no sign-up, and your files never leave your device.",
-  },
-  {
-    path: "/images-to-pdf",
-    title: "Images to PDF — Paperwork",
-    description:
-      "Turn photos and scans into one PDF right in your browser. Free, no sign-up, and your images never leave your device.",
-  },
-]
+type MetaKey = keyof typeof en.meta
 
-export const NOT_FOUND_PAGE = {
-  path: "/404",
-  title: "Page not found — Paperwork",
-  description:
-    "This page doesn’t exist. Browse Paperwork’s free, private PDF tools to find what you need.",
+/** Paths the routes know, with the key of their title and description under "meta" in each locale. */
+function page(path: string, key: MetaKey) {
+  return { path, key, ...en.meta[key] }
 }
 
+export type PublicPage = ReturnType<typeof page>
+
+/** A page's title and description in one language. */
+export interface PageText {
+  title: string
+  description: string
+}
+
+export const SOCIAL_PAGES: PublicPage[] = [
+  page("/", "home"),
+  page("/pricing", "pricing"),
+  page("/about", "about"),
+  page("/changelog", "changelog"),
+  page("/privacy", "privacy"),
+  page("/merge", "merge"),
+  page("/split", "split"),
+  page("/compress", "compress"),
+  page("/sign", "sign"),
+  page("/annotate", "annotate"),
+  page("/organize", "organize"),
+  page("/unlock-protect", "security"),
+  page("/redact", "redact"),
+  page("/watermark", "watermark"),
+  page("/page-numbers", "pageNumbers"),
+  page("/pdf-to-images", "toImages"),
+  page("/images-to-pdf", "fromImages"),
+]
+
+export const NOT_FOUND_PAGE = page("/404", "notFound")
+
 /** Where PDFs opened with or shared to the installed app land. A real page, but not for search. */
-export const OPEN_PAGE = {
-  path: "/open",
-  title: "Open with Paperwork",
-  description: "Choose a tool for the PDF you opened with Paperwork.",
+export const OPEN_PAGE = page("/open", "open")
+
+/** Whether search engines should index the page; the 404 and /open pages are left out. */
+export const isIndexable = (page: PublicPage) =>
+  page !== NOT_FOUND_PAGE && page !== OPEN_PAGE
+
+/** The page's text in a language, from that language's strings; English when a string is missing. */
+export function pageText(
+  page: PublicPage,
+  messages?: { meta?: Partial<Record<MetaKey, Partial<PageText>>> }
+): PageText {
+  const own = messages?.meta?.[page.key]
+  return {
+    title: own?.title || page.title,
+    description: own?.description || page.description,
+  }
+}
+
+export const pageUrl = (page: PublicPage, language: LanguageCode) =>
+  `${SITE_URL}${localizedPath(page.path, language)}`
+
+/** The canonical URL and the other language versions of a page, for <link> tags. */
+export function pageLinks(
+  page: PublicPage,
+  language: LanguageCode
+): { rel: string; href: string; hreflang?: string }[] {
+  if (!isIndexable(page)) return []
+  return [
+    { rel: "canonical", href: pageUrl(page, language) },
+    ...LANGUAGES.map(({ code, hreflang }) => ({
+      rel: "alternate",
+      hreflang,
+      href: pageUrl(page, code),
+    })),
+    {
+      rel: "alternate",
+      hreflang: "x-default",
+      href: pageUrl(page, DEFAULT_LANGUAGE),
+    },
+  ]
 }
 
 /** WebSite gives Google the site name shown above search results; WebApplication describes the app. */
@@ -160,25 +129,26 @@ export function socialPage(pathname: string) {
 }
 
 export function socialTags(
-  page: (typeof SOCIAL_PAGES)[number]
+  page: PublicPage,
+  language: LanguageCode = DEFAULT_LANGUAGE,
+  text: PageText = page
 ): (
   { name: string; content: string } | { property: string; content: string }
 )[] {
-  const url = `${SITE_URL}${page.path}`
+  const url = pageUrl(page, language)
+  const locale =
+    LANGUAGES.find(({ code }) => code === language)?.locale ?? "en_US"
   return [
-    { name: "description", content: page.description },
+    { name: "description", content: text.description },
     {
       name: "robots",
-      content:
-        page === NOT_FOUND_PAGE || page === OPEN_PAGE
-          ? "noindex, follow"
-          : "index, follow",
+      content: isIndexable(page) ? "index, follow" : "noindex, follow",
     },
     { property: "og:type", content: "website" },
     { property: "og:site_name", content: "Paperwork" },
-    { property: "og:locale", content: "en_US" },
-    { property: "og:title", content: page.title },
-    { property: "og:description", content: page.description },
+    { property: "og:locale", content: locale },
+    { property: "og:title", content: text.title },
+    { property: "og:description", content: text.description },
     { property: "og:url", content: url },
     { property: "og:image", content: SOCIAL_IMAGE },
     { property: "og:image:type", content: "image/png" },
@@ -186,8 +156,8 @@ export function socialTags(
     { property: "og:image:height", content: "630" },
     { property: "og:image:alt", content: SOCIAL_IMAGE_ALT },
     { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:title", content: page.title },
-    { name: "twitter:description", content: page.description },
+    { name: "twitter:title", content: text.title },
+    { name: "twitter:description", content: text.description },
     { name: "twitter:image", content: SOCIAL_IMAGE },
     { name: "twitter:image:alt", content: SOCIAL_IMAGE_ALT },
   ]

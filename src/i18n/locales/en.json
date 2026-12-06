@@ -595,10 +595,10 @@
   },
   "privacy": {
     "title": "Your files stay on your device",
-    "intro": "Paperwork has no accounts, analytics or ads. Here's what happens to your data.",
+    "intro": "Paperwork has no accounts or ads, and your files never leave your device. Here's what happens to your data.",
     "files": {
       "title": "Your PDFs and images",
-      "body": "Every tool runs inside your browser. Your files are never uploaded, and the site's security policy stops the app from sending data anywhere except Paperwork itself."
+      "body": "Every tool runs inside your browser. Your PDFs and images are never uploaded: the site's security policy only lets the app connect to Paperwork itself, and the app never sends your files there."
     },
     "stored": {
       "title": "What's saved on this device",
@@ -612,6 +612,10 @@
       "title": "Hosting",
       "body": "Paperwork is hosted on Cloudflare, which handles standard request information such as your IP address to deliver the site and protect it from abuse."
     },
+    "analytics": {
+      "title": "Usage statistics",
+      "body": "To learn which tools people use and how quickly pages load, Paperwork uses Google Analytics (loaded through Cloudflare Zaraz) and Cloudflare Web Analytics. They record the pages you visit, your browser and device type, your approximate location and page-load times. They never receive your files, their names or anything you add to a document. Google Analytics may store an identifier in your browser to recognize repeat visits."
+    },
     "clear": {
       "title": "Clear local data",
       "body": "Delete saved signatures, autosaved annotations and settings from this browser. This can't be undone.",
@@ -619,5 +623,83 @@
       "done": "Local data cleared."
     },
     "clearConfirm": "Delete everything Paperwork has saved in this browser?"
+  },
+  "meta": {
+    "home": {
+      "title": "Paperwork — Free, private PDF tools",
+      "description": "Merge, split, compress, sign and annotate PDFs right in your browser. Free, no sign-up, and your files never leave your device."
+    },
+    "pricing": {
+      "title": "Pricing — Paperwork is free",
+      "description": "One plan. Zero dollars. I built Paperwork for myself. Feel free to use it. Free PDF tools, no sign-up, and your files stay on your device."
+    },
+    "about": {
+      "title": "About Paperwork — PDF tools for everyday jobs",
+      "description": "An ID card, a signature, and the story behind Paperwork: free PDF tools that keep your documents on your device."
+    },
+    "changelog": {
+      "title": "Changelog — What’s new in Paperwork",
+      "description": "See what’s new in Paperwork: new PDF tools, offline support and other improvements, newest first."
+    },
+    "privacy": {
+      "title": "Privacy — Paperwork",
+      "description": "How Paperwork handles your data: PDFs are processed in your browser and never uploaded. See what's saved on your device and clear it."
+    },
+    "merge": {
+      "title": "Merge PDFs — Paperwork",
+      "description": "Combine multiple PDFs into one document in your browser. Free, no sign-up, and your files stay on your device."
+    },
+    "split": {
+      "title": "Split PDFs — Paperwork",
+      "description": "Extract pages or split a PDF into separate files in your browser. Free, no sign-up, and no uploads."
+    },
+    "compress": {
+      "title": "Compress PDFs — Paperwork",
+      "description": "Reduce PDF file size in your browser. Choose your compression level and download your file, with no sign-up or uploads."
+    },
+    "sign": {
+      "title": "Sign PDFs — Paperwork",
+      "description": "Add your signature to a PDF right in your browser. Free, no sign-up, and your documents stay on your device."
+    },
+    "annotate": {
+      "title": "Annotate PDFs — Paperwork",
+      "description": "Add text, highlights and notes to PDFs in your browser, with support for Thai text. Free, no sign-up, and no uploads."
+    },
+    "organize": {
+      "title": "Organize PDF pages — Paperwork",
+      "description": "Reorder, rotate and remove PDF pages right in your browser. Free, no sign-up, and your files stay on your device."
+    },
+    "security": {
+      "title": "Unlock & protect PDFs — Paperwork",
+      "description": "Remove a PDF password you know or add password protection in your browser. Your documents stay on your device."
+    },
+    "redact": {
+      "title": "Redact PDFs — Paperwork",
+      "description": "Remove sensitive content from PDFs in your browser. Free, no sign-up, and your documents stay on your device."
+    },
+    "watermark": {
+      "title": "Watermark PDFs — Paperwork",
+      "description": "Add a text watermark to your PDF in your browser. Free, no sign-up, and your files never leave your device."
+    },
+    "pageNumbers": {
+      "title": "Add PDF page numbers — Paperwork",
+      "description": "Number the pages of your PDF right in your browser. Free, no sign-up, and your files stay on your device."
+    },
+    "toImages": {
+      "title": "PDF to images — Paperwork",
+      "description": "Save PDF pages as PNG or JPG images right in your browser. Free, no sign-up, and your files never leave your device."
+    },
+    "fromImages": {
+      "title": "Images to PDF — Paperwork",
+      "description": "Turn photos and scans into one PDF right in your browser. Free, no sign-up, and your images never leave your device."
+    },
+    "notFound": {
+      "title": "Page not found — Paperwork",
+      "description": "This page doesn’t exist. Browse Paperwork’s free, private PDF tools to find what you need."
+    },
+    "open": {
+      "title": "Open with Paperwork",
+      "description": "Choose a tool for the PDF you opened with Paperwork."
+    }
   }
 }

@@ -4,13 +4,25 @@ import { initReactI18next } from "react-i18next"
 import en from "./locales/en.json"
 import th from "./locales/th.json"
 
-import { LANGUAGES, type LanguageCode } from "./languages"
+import { LANGUAGES, splitLanguage, type LanguageCode } from "./languages"
 import { changeLanguage as changeLanguageOf, loadLocale } from "./loadLocale"
 
 export { LANGUAGES, type LanguageCode }
 
+/** Reads the language prefix of the URL (/th/merge). Unprefixed URLs leave the choice to the next detectors. */
+const detector = new LanguageDetector()
+detector.addDetector({
+  name: "urlPrefix",
+  lookup: () => {
+    const pathname = globalThis.location?.pathname
+    if (!pathname) return undefined
+    const { language, path } = splitLanguage(pathname)
+    return path === pathname ? undefined : language
+  },
+})
+
 void i18n
-  .use(LanguageDetector)
+  .use(detector)
   .use(initReactI18next)
   .init({
     resources: { en: { translation: en }, th: { translation: th } },
@@ -21,7 +33,7 @@ void i18n
     load: "languageOnly",
     interpolation: { escapeValue: false },
     detection: {
-      order: ["localStorage", "navigator"],
+      order: ["urlPrefix", "localStorage", "navigator"],
       lookupLocalStorage: "paperwork.lang",
       caches: ["localStorage"],
     },

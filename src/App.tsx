@@ -1,5 +1,6 @@
-import { lazy, Suspense } from "react"
-import { Route, Routes } from "react-router"
+import { lazy, Suspense, useEffect } from "react"
+import { useTranslation } from "react-i18next"
+import { Route, Routes, useLocation } from "react-router"
 import { AppHeader } from "@/components/AppHeader"
 import { AppFooter } from "@/components/AppFooter"
 import { LaunchHandler } from "@/components/LaunchHandler"
@@ -15,6 +16,8 @@ import { toolLoaders } from "@/tools/loaders"
 import { PageMetadata } from "@/components/PageMetadata"
 import { ScrollToTop } from "@/components/ScrollToTop"
 import { PwaUpdate } from "@/components/PwaUpdate"
+import { changeLanguage } from "@/i18n/loadLocale"
+import { splitLanguage } from "@/i18n/languages"
 
 const Security = lazy(toolLoaders.security)
 const Organize = lazy(toolLoaders.organize)
@@ -30,6 +33,14 @@ const Redact = lazy(toolLoaders.redact)
 const Annotate = lazy(toolLoaders.annotate)
 
 export function App() {
+  const location = useLocation()
+  const { language, path } = splitLanguage(location.pathname)
+  const { i18n } = useTranslation()
+  // The URL decides the language: switching languages, and Back and Forward, change the URL.
+  useEffect(() => {
+    if (i18n.resolvedLanguage !== language) void changeLanguage(i18n, language)
+  }, [i18n, language])
+
   return (
     <div className="flex min-h-svh flex-col">
       <PageMetadata />
@@ -45,7 +56,8 @@ export function App() {
           }
         >
           <ScrollToTop />
-          <Routes>
+          {/* Routes match the path without its language, so /th/merge and /merge are one page. */}
+          <Routes location={{ ...location, pathname: path }}>
             <Route index element={<Home />} />
             <Route caseSensitive path="about" element={<About />} />
             <Route caseSensitive path="pricing" element={<Pricing />} />

@@ -1,7 +1,7 @@
 import { ShieldCheck } from "lucide-react"
 import { useEffect } from "react"
 import { useTranslation } from "react-i18next"
-import { Link } from "react-router"
+import { Link } from "@/lib/routing"
 import { TOOLS } from "./registry"
 import { preloadTool } from "./loaders"
 

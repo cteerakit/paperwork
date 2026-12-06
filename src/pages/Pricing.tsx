@@ -1,6 +1,6 @@
 import { ArrowRight, Check, Smile } from "lucide-react"
 import { useTranslation } from "react-i18next"
-import { Link } from "react-router"
+import { Link } from "@/lib/routing"
 import { buttonVariants } from "@/components/ui/button"
 
 export function Pricing() {

@@ -1,12 +1,13 @@
 import { useLayoutEffect } from "react"
-import { useLocation } from "react-router"
+import { useRouteLanguage } from "@/lib/routing"
 
 export function ScrollToTop() {
-  const { pathname } = useLocation()
+  // The path without its language: switching languages keeps your place on the page.
+  const { path } = useRouteLanguage()
 
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" })
-  }, [pathname])
+  }, [path])
 
   return null
 }

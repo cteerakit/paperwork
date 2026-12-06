@@ -1,6 +1,6 @@
 import { Check, Languages, Monitor, Moon, Sun } from "lucide-react"
 import { useTranslation } from "react-i18next"
-import { Link } from "react-router"
+import { Link, useRouteLanguage, useSwitchLanguage } from "@/lib/routing"
 import { useTheme } from "@/components/theme-provider"
 import { Button } from "@/components/ui/button"
 import {
@@ -10,7 +10,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { LANGUAGES } from "@/i18n/languages"
-import { changeLanguage } from "@/i18n/loadLocale"
 import { FeedbackButton } from "@/components/FeedbackButton"
 
 export function AppHeader() {
@@ -36,8 +35,9 @@ export function AppHeader() {
 }
 
 function LanguageSwitcher() {
-  const { t, i18n } = useTranslation()
-  const current = i18n.resolvedLanguage
+  const { t } = useTranslation()
+  const current = useRouteLanguage().language
+  const switchLanguage = useSwitchLanguage()
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -55,7 +55,7 @@ function LanguageSwitcher() {
           <DropdownMenuItem
             key={lang.code}
             lang={lang.code}
-            onClick={() => void changeLanguage(i18n, lang.code)}
+            onClick={() => void switchLanguage(lang.code)}
           >
             <Check
               className={lang.code === current ? "opacity-100" : "opacity-0"}

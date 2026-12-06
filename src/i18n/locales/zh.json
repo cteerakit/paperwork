@@ -585,10 +585,10 @@
   },
   "privacy": {
     "title": "您的文件保留在您的设备上",
-    "intro": "Paperwork 没有账户、分析工具或广告。以下是我们如何处理您的数据。",
+    "intro": "Paperwork 没有账户或广告，您的文件也从不离开您的设备。以下是我们如何处理您的数据。",
     "files": {
       "title": "您的 PDF 和图片",
-      "body": "所有工具都在您的浏览器中运行。您的文件不会被上传，网站的安全策略也会阻止应用将数据发送到 Paperwork 以外的任何地方。"
+      "body": "所有工具都在您的浏览器中运行。您的 PDF 和图片从不上传：网站的安全策略只允许应用连接 Paperwork 本身，而应用也从不把您的文件发送到那里。"
     },
     "stored": {
       "title": "此设备上保存的内容",
@@ -602,6 +602,10 @@
       "title": "托管",
       "body": "Paperwork 托管在 Cloudflare 上。Cloudflare 会处理 IP 地址等常规请求信息，用于提供网站服务并防止滥用。"
     },
+    "analytics": {
+      "title": "使用统计",
+      "body": "为了了解大家使用哪些工具以及页面加载速度，Paperwork 使用 Google Analytics（通过 Cloudflare Zaraz 加载）和 Cloudflare Web Analytics。它们会记录您访问的页面、浏览器和设备类型、大致位置以及页面加载时间，但从不会收到您的文件、文件名或您添加到文档中的任何内容。Google Analytics 可能会在您的浏览器中保存一个标识符，以识别重复访问。"
+    },
     "clear": {
       "title": "清除本地数据",
       "body": "从此浏览器中删除已保存的签名、自动保存的批注和设置。此操作无法撤销。",
@@ -609,5 +613,83 @@
       "done": "已清除本地数据。"
     },
     "clearConfirm": "要删除 Paperwork 在此浏览器中保存的所有内容吗？"
+  },
+  "meta": {
+    "home": {
+      "title": "Paperwork — 免费、私密的 PDF 工具",
+      "description": "在浏览器中合并、拆分、压缩、签名和批注 PDF。免费，无需注册，文件从不离开您的设备。"
+    },
+    "pricing": {
+      "title": "价格 — Paperwork 免费使用",
+      "description": "只有一个方案，零元。这是我为自己做的工具，欢迎使用。免费的 PDF 工具，无需注册，文件留在您的设备上。"
+    },
+    "about": {
+      "title": "关于 Paperwork — 日常 PDF 工具",
+      "description": "一张身份证、一个签名，以及 Paperwork 背后的故事：让文件留在您设备上的免费 PDF 工具。"
+    },
+    "changelog": {
+      "title": "更新日志 — Paperwork 有哪些新功能",
+      "description": "查看 Paperwork 的新功能：新的 PDF 工具、离线支持及其他改进，按时间倒序排列。"
+    },
+    "privacy": {
+      "title": "隐私 — Paperwork",
+      "description": "Paperwork 如何处理您的数据：PDF 在浏览器中处理，从不上传。查看并清除保存在您设备上的内容。"
+    },
+    "merge": {
+      "title": "合并 PDF — Paperwork",
+      "description": "在浏览器中将多个 PDF 合并为一个文档。免费，无需注册，文件留在您的设备上。"
+    },
+    "split": {
+      "title": "拆分 PDF — Paperwork",
+      "description": "在浏览器中提取页面或将 PDF 拆分为多个文件。免费，无需注册，无需上传。"
+    },
+    "compress": {
+      "title": "压缩 PDF — Paperwork",
+      "description": "在浏览器中减小 PDF 文件大小。选择压缩级别后即可下载，无需注册或上传。"
+    },
+    "sign": {
+      "title": "PDF 签名 — Paperwork",
+      "description": "直接在浏览器中为 PDF 添加签名。免费，无需注册，文件留在您的设备上。"
+    },
+    "annotate": {
+      "title": "PDF 批注 — Paperwork",
+      "description": "在浏览器中为 PDF 添加文字、高亮和备注。免费，无需注册，无需上传。"
+    },
+    "organize": {
+      "title": "整理 PDF 页面 — Paperwork",
+      "description": "在浏览器中重新排序、旋转和删除 PDF 页面。免费，无需注册，文件留在您的设备上。"
+    },
+    "security": {
+      "title": "解锁与保护 PDF — Paperwork",
+      "description": "在浏览器中移除您知道的 PDF 密码，或添加密码保护。文件留在您的设备上。"
+    },
+    "redact": {
+      "title": "涂黑 PDF — Paperwork",
+      "description": "在浏览器中删除 PDF 中的敏感内容。免费，无需注册，文件留在您的设备上。"
+    },
+    "watermark": {
+      "title": "PDF 加水印 — Paperwork",
+      "description": "在浏览器中为 PDF 添加文字水印。免费，无需注册，文件从不离开您的设备。"
+    },
+    "pageNumbers": {
+      "title": "PDF 添加页码 — Paperwork",
+      "description": "直接在浏览器中为 PDF 添加页码。免费，无需注册，文件留在您的设备上。"
+    },
+    "toImages": {
+      "title": "PDF 转图片 — Paperwork",
+      "description": "在浏览器中将 PDF 页面保存为 PNG 或 JPG 图片。免费，无需注册，文件从不离开您的设备。"
+    },
+    "fromImages": {
+      "title": "图片转 PDF — Paperwork",
+      "description": "在浏览器中将照片和扫描件合成一个 PDF。免费，无需注册，图片从不离开您的设备。"
+    },
+    "notFound": {
+      "title": "页面未找到 — Paperwork",
+      "description": "此页面不存在。浏览 Paperwork 免费、私密的 PDF 工具，找到您需要的功能。"
+    },
+    "open": {
+      "title": "用 Paperwork 打开",
+      "description": "为您用 Paperwork 打开的 PDF 选择一个工具。"
+    }
   }
 }

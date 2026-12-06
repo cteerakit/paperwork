@@ -1,7 +1,7 @@
 import { ArrowLeft } from "lucide-react"
 import type { ReactNode } from "react"
 import { useTranslation } from "react-i18next"
-import { Link } from "react-router"
+import { Link } from "@/lib/routing"
 import { cn } from "@/lib/utils"
 import { TOOLS, type ToolInfo } from "@/tools/registry"
 import { ToolGuide } from "@/components/ToolGuide"

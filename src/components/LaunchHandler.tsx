@@ -1,5 +1,5 @@
 import { useEffect } from "react"
-import { useNavigate } from "react-router"
+import { useNavigate } from "@/lib/routing"
 import { setHandoff, type HandoffFile } from "@/lib/handoff"
 
 /** The File Handling API: PDFs the operating system opened with the installed app. */

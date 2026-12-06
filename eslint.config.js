@@ -20,6 +20,23 @@ export default defineConfig([
     },
     rules: {
       'react-refresh/only-export-components': 'off',
+      // Links must keep the visitor's language prefix (/th/merge); see src/lib/routing.tsx.
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'react-router',
+              importNames: ['Link', 'NavLink', 'useNavigate', 'Navigate'],
+              message: 'Use Link and useNavigate from @/lib/routing, which keep the language prefix.',
+            },
+          ],
+        },
+      ],
     },
+  },
+  {
+    files: ['src/lib/routing.tsx'],
+    rules: { 'no-restricted-imports': 'off' },
   },
 ])

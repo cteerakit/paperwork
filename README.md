@@ -46,6 +46,18 @@ Service workers are disabled during `pnpm dev`; validate offline behavior with
 a production build. Regenerate install icons with
 `node scripts/generate-pwa-icons.mjs` after changing the favicon artwork.
 
+## Languages and public pages
+
+English pages live at the site root (`/merge`); the other languages live under their code
+(`/th/merge`, `/ja`). The build renders every public page in every language to static HTML, with
+translated titles and descriptions (`meta` in each locale file), canonical and `hreflang` links, and
+a sitemap that lists them all. `pnpm check:seo` verifies the output after `pnpm build`.
+
+In the app the URL decides the language. An unprefixed URL opens in English unless the visitor saved
+another language or their browser prefers one, in which case it moves to that language's URL before
+the first render. Link to plain paths with `Link` and `useNavigate` from `src/lib/routing.tsx`, which
+add the current prefix; ESLint rejects the react-router versions.
+
 ## Cloudflare Workers deployment
 
 The `paperwork` Worker belongs to the Personal Cloudflare account, selected in

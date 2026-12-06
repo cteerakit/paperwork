@@ -1,38 +1,57 @@
 import { useEffect } from "react"
-import { useLocation } from "react-router"
+import { useTranslation } from "react-i18next"
+import { useRouteLanguage } from "@/lib/routing"
 import {
   applicationJsonLd,
-  NOT_FOUND_PAGE,
-  OPEN_PAGE,
-  SITE_URL,
+  isIndexable,
+  pageLinks,
+  pageText,
   socialPage,
   socialTags,
 } from "@/lib/social"
 
 export function PageMetadata() {
-  const { pathname } = useLocation()
+  const { language, path } = useRouteLanguage()
+  const { t, i18n } = useTranslation()
   useEffect(() => {
-    const page = socialPage(pathname)
-    document.title = page.title
-    const canonical = document.querySelector('link[rel="canonical"]')
-    const structuredData = document.getElementById("application-jsonld")
-    if (page === NOT_FOUND_PAGE || page === OPEN_PAGE) {
-      canonical?.remove()
-      structuredData?.remove()
-    } else {
-      const link = canonical ?? document.createElement("link")
-      link.setAttribute("rel", "canonical")
-      link.setAttribute("href", `${SITE_URL}${page.path}`)
-      if (!canonical) document.head.appendChild(link)
-      if (!structuredData) {
-        const script = document.createElement("script")
-        script.id = "application-jsonld"
-        script.type = "application/ld+json"
-        script.textContent = applicationJsonLd()
-        document.head.appendChild(script)
-      }
+    const page = socialPage(path)
+    // The strings follow the URL; until a language's strings load, the page keeps English text.
+    const text =
+      i18n.resolvedLanguage === language
+        ? pageText(page, {
+            meta: {
+              [page.key]: {
+                title: t(`meta.${page.key}.title`),
+                description: t(`meta.${page.key}.description`),
+              },
+            },
+          })
+        : pageText(page)
+    document.title = text.title
+
+    for (const link of document.querySelectorAll(
+      'link[rel="canonical"], link[rel="alternate"][hreflang]'
+    ))
+      link.remove()
+    for (const { rel, href, hreflang } of pageLinks(page, language)) {
+      const link = document.createElement("link")
+      link.rel = rel
+      link.href = href
+      if (hreflang) link.hreflang = hreflang
+      document.head.appendChild(link)
     }
-    for (const tag of socialTags(page)) {
+
+    const structuredData = document.getElementById("application-jsonld")
+    if (!isIndexable(page)) structuredData?.remove()
+    else if (!structuredData) {
+      const script = document.createElement("script")
+      script.id = "application-jsonld"
+      script.type = "application/ld+json"
+      script.textContent = applicationJsonLd()
+      document.head.appendChild(script)
+    }
+
+    for (const tag of socialTags(page, language, text)) {
       const attribute = "property" in tag ? "property" : "name"
       const key = "property" in tag ? tag.property : tag.name
       const existing = document.querySelector(`meta[${attribute}="${key}"]`)
@@ -41,6 +60,6 @@ export function PageMetadata() {
       meta.setAttribute("content", tag.content)
       if (!existing) document.head.appendChild(meta)
     }
-  }, [pathname])
+  }, [path, language, t, i18n.resolvedLanguage])
   return null
 }

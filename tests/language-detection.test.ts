@@ -5,7 +5,7 @@ afterEach(() => {
   vi.resetModules()
 })
 
-async function openSite(languages: string[], savedLanguage?: string) {
+async function openSite(languages: string[], savedLanguage?: string, pathname = "/") {
   const stored = new Map<string, string>()
   if (savedLanguage) stored.set("paperwork.lang", savedLanguage)
   const localStorage = {
@@ -16,6 +16,7 @@ async function openSite(languages: string[], savedLanguage?: string) {
   vi.stubGlobal("window", { localStorage })
   vi.stubGlobal("navigator", { languages, language: languages[0] })
   vi.stubGlobal("document", { documentElement: { lang: "" } })
+  vi.stubGlobal("location", { pathname })
   const { default: i18n, i18nReady, changeLanguage } = await import("@/i18n")
   await i18nReady
   return { i18n, localStorage, changeLanguage }
@@ -38,6 +39,16 @@ describe("initial language selection", () => {
     const { i18n } = await openSite(languages)
     expect(i18n.resolvedLanguage).toBe(expected)
     expect(document.documentElement.lang).toBe(expected)
+  })
+
+  it.each([
+    { pathname: "/ja/merge", saved: "th", expected: "ja" },
+    { pathname: "/es", saved: undefined, expected: "es" },
+    { pathname: "/merge", saved: "vi", expected: "vi" },
+    { pathname: "/merge", saved: undefined, expected: "th" },
+  ])("on $pathname with $saved saved, selects $expected", async ({ pathname, saved, expected }) => {
+    const { i18n } = await openSite(["th-TH"], saved, pathname)
+    expect(i18n.resolvedLanguage).toBe(expected)
   })
 
   it("keeps a saved choice ahead of browser preferences", async () => {

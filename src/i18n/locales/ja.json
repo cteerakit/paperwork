@@ -585,10 +585,10 @@
   },
   "privacy": {
     "title": "ファイルはお使いのデバイスに残ります",
-    "intro": "Paperwork にはアカウント、アクセス解析、広告はありません。データの扱いについて説明します。",
+    "intro": "Paperwork にはアカウントも広告もなく、ファイルがデバイスの外に出ることはありません。データの扱いについて説明します。",
     "files": {
       "title": "PDF と画像",
-      "body": "すべてのツールはブラウザー内で動作します。ファイルがアップロードされることはなく、サイトのセキュリティポリシーにより、アプリは Paperwork 以外にデータを送信できません。"
+      "body": "すべてのツールはブラウザ内で動作します。PDF や画像がアップロードされることはありません。サイトのセキュリティポリシーにより、アプリは Paperwork 自体にしか接続できず、アプリがそこへファイルを送ることもありません。"
     },
     "stored": {
       "title": "このデバイスに保存されるもの",
@@ -602,6 +602,10 @@
       "title": "ホスティング",
       "body": "Paperwork は Cloudflare でホストされています。Cloudflare はサイトの配信と不正利用の防止のため、IP アドレスなどの一般的なリクエスト情報を処理します。"
     },
+    "analytics": {
+      "title": "利用状況の統計",
+      "body": "どのツールが使われているか、ページの読み込み速度を把握するため、Paperwork は Google アナリティクス（Cloudflare Zaraz 経由で読み込み）と Cloudflare Web Analytics を使用しています。記録されるのは、閲覧したページ、ブラウザとデバイスの種類、おおよその地域、ページの読み込み時間です。ファイルやファイル名、文書に追加した内容が送られることはありません。Google アナリティクスは再訪問を識別するため、ブラウザに識別子を保存することがあります。"
+    },
     "clear": {
       "title": "ローカルデータを消去",
       "body": "保存した署名、自動保存された注釈、設定をこのブラウザーから削除します。元に戻すことはできません。",
@@ -609,5 +613,83 @@
       "done": "ローカルデータを消去しました。"
     },
     "clearConfirm": "Paperwork がこのブラウザーに保存したすべてのデータを削除しますか？"
+  },
+  "meta": {
+    "home": {
+      "title": "Paperwork — 無料でプライベートな PDF ツール",
+      "description": "PDF の結合、分割、圧縮、署名、注釈付けをブラウザーで。無料、登録不要で、ファイルがデバイスの外に出ることはありません。"
+    },
+    "pricing": {
+      "title": "料金 — Paperwork は無料です",
+      "description": "プランは 1 つ、料金はゼロ円。自分のために作ったツールです。気軽に使ってください。無料の PDF ツール、登録不要、ファイルはデバイスに残ります。"
+    },
+    "about": {
+      "title": "Paperwork について — 毎日の PDF 作業のためのツール",
+      "description": "身分証のコピー、署名、そして Paperwork が生まれた話。書類をデバイスに残したまま使える無料の PDF ツールです。"
+    },
+    "changelog": {
+      "title": "更新履歴 — Paperwork の新機能",
+      "description": "Paperwork の新機能をチェック：新しい PDF ツール、オフライン対応などの改善を新しい順に掲載しています。"
+    },
+    "privacy": {
+      "title": "プライバシー — Paperwork",
+      "description": "Paperwork のデータの扱い：PDF はブラウザー内で処理され、アップロードされません。デバイスに保存される内容の確認と削除ができます。"
+    },
+    "merge": {
+      "title": "PDF 結合 — Paperwork",
+      "description": "複数の PDF をブラウザーで 1 つにまとめます。無料、登録不要で、ファイルはデバイスに残ります。"
+    },
+    "split": {
+      "title": "PDF 分割 — Paperwork",
+      "description": "PDF からページを抽出したり、複数のファイルに分割したりできます。無料、登録不要、アップロードなし。"
+    },
+    "compress": {
+      "title": "PDF 圧縮 — Paperwork",
+      "description": "ブラウザーで PDF のファイルサイズを小さくします。圧縮レベルを選んでダウンロード。登録もアップロードも不要です。"
+    },
+    "sign": {
+      "title": "PDF に署名 — Paperwork",
+      "description": "ブラウザーで PDF に署名を追加します。無料、登録不要で、書類はデバイスに残ります。"
+    },
+    "annotate": {
+      "title": "PDF に注釈 — Paperwork",
+      "description": "ブラウザーで PDF にテキスト、ハイライト、メモを追加できます。無料、登録不要、アップロードなし。"
+    },
+    "organize": {
+      "title": "PDF ページの整理 — Paperwork",
+      "description": "PDF のページの並べ替え、回転、削除をブラウザーで。無料、登録不要で、ファイルはデバイスに残ります。"
+    },
+    "security": {
+      "title": "PDF のロック解除と保護 — Paperwork",
+      "description": "わかっている PDF のパスワードを解除したり、パスワード保護を追加したりできます。書類はデバイスに残ります。"
+    },
+    "redact": {
+      "title": "PDF の墨消し — Paperwork",
+      "description": "ブラウザーで PDF から機密情報を削除します。無料、登録不要で、書類はデバイスに残ります。"
+    },
+    "watermark": {
+      "title": "PDF に透かしを追加 — Paperwork",
+      "description": "ブラウザーで PDF にテキストの透かしを追加します。無料、登録不要で、ファイルがデバイスの外に出ることはありません。"
+    },
+    "pageNumbers": {
+      "title": "PDF にページ番号を追加 — Paperwork",
+      "description": "ブラウザーで PDF にページ番号を付けます。無料、登録不要で、ファイルはデバイスに残ります。"
+    },
+    "toImages": {
+      "title": "PDF を画像に変換 — Paperwork",
+      "description": "PDF のページを PNG や JPG 画像として保存します。無料、登録不要で、ファイルがデバイスの外に出ることはありません。"
+    },
+    "fromImages": {
+      "title": "画像を PDF に変換 — Paperwork",
+      "description": "写真やスキャン画像を 1 つの PDF にまとめます。無料、登録不要で、画像がデバイスの外に出ることはありません。"
+    },
+    "notFound": {
+      "title": "ページが見つかりません — Paperwork",
+      "description": "このページは存在しません。Paperwork の無料でプライベートな PDF ツールから目的のものを探してください。"
+    },
+    "open": {
+      "title": "Paperwork で開く",
+      "description": "Paperwork で開いた PDF に使うツールを選んでください。"
+    }
   }
 }

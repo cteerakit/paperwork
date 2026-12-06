@@ -585,10 +585,10 @@
   },
   "privacy": {
     "title": "Tệp của bạn ở lại trên thiết bị của bạn",
-    "intro": "Paperwork không có tài khoản, công cụ phân tích hay quảng cáo. Dưới đây là cách dữ liệu của bạn được xử lý.",
+    "intro": "Paperwork không có tài khoản hay quảng cáo, và tệp của bạn không bao giờ rời khỏi thiết bị. Dưới đây là cách dữ liệu của bạn được xử lý.",
     "files": {
       "title": "Tệp PDF và hình ảnh",
-      "body": "Mọi công cụ đều chạy trong trình duyệt của bạn. Tệp không bao giờ được tải lên, và chính sách bảo mật của trang web ngăn ứng dụng gửi dữ liệu đến bất kỳ đâu ngoài Paperwork."
+      "body": "Mọi công cụ đều chạy trong trình duyệt của bạn. PDF và hình ảnh của bạn không bao giờ được tải lên: chính sách bảo mật của trang chỉ cho phép ứng dụng kết nối với chính Paperwork, và ứng dụng không bao giờ gửi tệp của bạn đến đó."
     },
     "stored": {
       "title": "Những gì được lưu trên thiết bị này",
@@ -602,6 +602,10 @@
       "title": "Lưu trữ",
       "body": "Paperwork được lưu trữ trên Cloudflare, nơi xử lý thông tin yêu cầu thông thường như địa chỉ IP để phân phối trang web và chống lạm dụng."
     },
+    "analytics": {
+      "title": "Thống kê sử dụng",
+      "body": "Để biết mọi người dùng công cụ nào và trang tải nhanh đến đâu, Paperwork dùng Google Analytics (tải qua Cloudflare Zaraz) và Cloudflare Web Analytics. Các công cụ này ghi lại những trang bạn truy cập, loại trình duyệt và thiết bị, vị trí gần đúng và thời gian tải trang. Chúng không bao giờ nhận được tệp, tên tệp hay bất cứ thứ gì bạn thêm vào tài liệu. Google Analytics có thể lưu một mã định danh trong trình duyệt để nhận ra lượt truy cập lặp lại."
+    },
     "clear": {
       "title": "Xóa dữ liệu cục bộ",
       "body": "Xóa chữ ký đã lưu, chú thích tự động lưu và cài đặt khỏi trình duyệt này. Không thể hoàn tác.",
@@ -609,5 +613,83 @@
       "done": "Đã xóa dữ liệu cục bộ."
     },
     "clearConfirm": "Xóa mọi thứ Paperwork đã lưu trong trình duyệt này?"
+  },
+  "meta": {
+    "home": {
+      "title": "Paperwork — Công cụ PDF miễn phí và riêng tư",
+      "description": "Ghép, tách, nén, ký và chú thích PDF ngay trong trình duyệt. Miễn phí, không cần đăng ký, và tệp của bạn không bao giờ rời khỏi thiết bị."
+    },
+    "pricing": {
+      "title": "Bảng giá — Paperwork miễn phí",
+      "description": "Một gói. Không đồng nào. Tôi làm Paperwork cho chính mình, cứ thoải mái dùng. Công cụ PDF miễn phí, không cần đăng ký, tệp ở nguyên trên thiết bị."
+    },
+    "about": {
+      "title": "Giới thiệu Paperwork — Công cụ PDF cho việc hằng ngày",
+      "description": "Một tấm căn cước, một chữ ký và câu chuyện đằng sau Paperwork: công cụ PDF miễn phí giữ tài liệu trên thiết bị của bạn."
+    },
+    "changelog": {
+      "title": "Nhật ký thay đổi — Có gì mới trong Paperwork",
+      "description": "Xem những điểm mới trong Paperwork: công cụ PDF mới, hỗ trợ ngoại tuyến và các cải tiến khác, mới nhất trước."
+    },
+    "privacy": {
+      "title": "Quyền riêng tư — Paperwork",
+      "description": "Cách Paperwork xử lý dữ liệu của bạn: PDF được xử lý trong trình duyệt và không bao giờ được tải lên. Xem và xóa những gì được lưu trên thiết bị."
+    },
+    "merge": {
+      "title": "Ghép PDF — Paperwork",
+      "description": "Ghép nhiều tệp PDF thành một tài liệu ngay trong trình duyệt. Miễn phí, không cần đăng ký, tệp ở nguyên trên thiết bị."
+    },
+    "split": {
+      "title": "Tách PDF — Paperwork",
+      "description": "Trích trang hoặc tách PDF thành nhiều tệp trong trình duyệt. Miễn phí, không cần đăng ký, không tải lên."
+    },
+    "compress": {
+      "title": "Nén PDF — Paperwork",
+      "description": "Giảm dung lượng tệp PDF trong trình duyệt. Chọn mức nén rồi tải xuống, không cần đăng ký hay tải lên."
+    },
+    "sign": {
+      "title": "Ký PDF — Paperwork",
+      "description": "Thêm chữ ký vào PDF ngay trong trình duyệt. Miễn phí, không cần đăng ký, tài liệu ở nguyên trên thiết bị."
+    },
+    "annotate": {
+      "title": "Chú thích PDF — Paperwork",
+      "description": "Thêm chữ, tô sáng và ghi chú vào PDF trong trình duyệt. Miễn phí, không cần đăng ký, không tải lên."
+    },
+    "organize": {
+      "title": "Sắp xếp trang PDF — Paperwork",
+      "description": "Sắp xếp lại, xoay và xóa trang PDF ngay trong trình duyệt. Miễn phí, không cần đăng ký, tệp ở nguyên trên thiết bị."
+    },
+    "security": {
+      "title": "Mở khóa và bảo vệ PDF — Paperwork",
+      "description": "Gỡ mật khẩu PDF bạn đã biết hoặc thêm mật khẩu bảo vệ trong trình duyệt. Tài liệu ở nguyên trên thiết bị."
+    },
+    "redact": {
+      "title": "Che thông tin PDF — Paperwork",
+      "description": "Xóa nội dung nhạy cảm khỏi PDF trong trình duyệt. Miễn phí, không cần đăng ký, tài liệu ở nguyên trên thiết bị."
+    },
+    "watermark": {
+      "title": "Thêm hình mờ vào PDF — Paperwork",
+      "description": "Thêm hình mờ dạng chữ vào PDF trong trình duyệt. Miễn phí, không cần đăng ký, tệp không bao giờ rời khỏi thiết bị."
+    },
+    "pageNumbers": {
+      "title": "Đánh số trang PDF — Paperwork",
+      "description": "Đánh số trang cho PDF ngay trong trình duyệt. Miễn phí, không cần đăng ký, tệp ở nguyên trên thiết bị."
+    },
+    "toImages": {
+      "title": "Chuyển PDF sang ảnh — Paperwork",
+      "description": "Lưu các trang PDF thành ảnh PNG hoặc JPG ngay trong trình duyệt. Miễn phí, không cần đăng ký, tệp không bao giờ rời khỏi thiết bị."
+    },
+    "fromImages": {
+      "title": "Chuyển ảnh sang PDF — Paperwork",
+      "description": "Gộp ảnh chụp và bản quét thành một tệp PDF ngay trong trình duyệt. Miễn phí, không cần đăng ký, ảnh không bao giờ rời khỏi thiết bị."
+    },
+    "notFound": {
+      "title": "Không tìm thấy trang — Paperwork",
+      "description": "Trang này không tồn tại. Hãy xem các công cụ PDF miễn phí, riêng tư của Paperwork để tìm thứ bạn cần."
+    },
+    "open": {
+      "title": "Mở bằng Paperwork",
+      "description": "Chọn công cụ cho tệp PDF bạn đã mở bằng Paperwork."
+    }
   }
 }

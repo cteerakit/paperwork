@@ -1,11 +1,11 @@
 import { useState } from "react"
 import { ArrowLeft, Trash2 } from "lucide-react"
 import { useTranslation } from "react-i18next"
-import { Link } from "react-router"
+import { Link } from "@/lib/routing"
 import { Button } from "@/components/ui/button"
 import { clearLocalData } from "@/lib/storage"
 
-const SECTIONS = ["files", "stored", "feedback", "hosting"] as const
+const SECTIONS = ["files", "stored", "analytics", "feedback", "hosting"] as const
 
 export function Privacy() {
   const { t } = useTranslation()

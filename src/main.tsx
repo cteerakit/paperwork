@@ -3,7 +3,8 @@ import { createRoot } from "react-dom/client"
 import { BrowserRouter } from "react-router"
 
 import "./index.css"
-import { i18nReady } from "./i18n"
+import i18n, { i18nReady } from "./i18n"
+import { localizedPath, splitLanguage, type LanguageCode } from "./i18n/languages"
 import App from "./App.tsx"
 import { ThemeProvider } from "@/components/theme-provider.tsx"
 import { Toaster } from "@/components/ui/sonner"
@@ -13,6 +14,15 @@ import { pruneSessions } from "@/lib/storage"
 
 // Wait for the language's strings so the first screen isn't drawn in English.
 await i18nReady
+
+// Unprefixed URLs are English. A visitor who chose another language, or whose browser prefers one,
+// moves to that language's URL before the first render, so the URL and the strings always agree.
+{
+  const { language, path } = splitLanguage(location.pathname)
+  const chosen = (i18n.resolvedLanguage ?? language) as LanguageCode
+  if (chosen !== language)
+    history.replaceState(history.state, "", `${localizedPath(path, chosen)}${location.search}${location.hash}`)
+}
 
 // Shared PDFs are only meant to live until /open reads them; clear any a closed tab left behind.
 if (!new URLSearchParams(location.search).has("shared")) void discardSharedFiles()

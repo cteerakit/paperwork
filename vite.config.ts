@@ -6,6 +6,7 @@ import { cloudflare } from "@cloudflare/vite-plugin"
 import { VitePWA } from "vite-plugin-pwa"
 import { socialMetadata } from "./scripts/social-metadata.ts"
 import { SOCIAL_PAGES } from "./src/lib/social.ts"
+import { LANGUAGES, localizedPath } from "./src/i18n/languages.ts"
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -51,9 +52,10 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/api(?:\/|$)/],
         // Answers the share target's POST to /open (see public/share-target-sw.js).
         importScripts: ["share-target-sw.js"],
-        navigateFallbackAllowlist: [...SOCIAL_PAGES.map(({ path }) => path), "/open"].map(
-          (path) => new RegExp(`^${path === "/" ? "/" : `${path}/?`}(?:\\?.*)?$`)
-        ),
+        // Every page in every language (/merge, /th/merge, /th).
+        navigateFallbackAllowlist: LANGUAGES.flatMap(({ code }) =>
+          [...SOCIAL_PAGES.map(({ path }) => path), "/open"].map((path) => localizedPath(path, code))
+        ).map((path) => new RegExp(`^${path === "/" ? "/" : `${path}/?`}(?:\\?.*)?$`)),
         runtimeCaching: [
           {
             urlPattern: ({ url, sameOrigin }) => sameOrigin && /^\/fonts\/NotoSans(?:SC|TC|JP|KR)-.*\.otf$/.test(url.pathname),
