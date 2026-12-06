@@ -4,6 +4,8 @@ import { useTranslation } from "react-i18next"
 import { useSearchParams } from "react-router"
 import { Link, useNavigate } from "@/lib/routing"
 import { useFormat } from "@/hooks/useFormat"
+import { track } from "@/lib/analytics"
+import { MAX_COUNT } from "@/lib/events"
 import { peekHandoff, setHandoff, subscribeHandoff } from "@/lib/handoff"
 import { takeSharedFiles } from "@/lib/sharedFiles"
 import { TOOLS } from "@/tools/registry"
@@ -26,7 +28,9 @@ export function Open() {
     // No cancellation: React runs this twice in development, and the first run is the one that
     // reads (and deletes) the files.
     void takeSharedFiles().then((received) => {
-      if (received.length) setHandoff(received)
+      if (!received.length) return
+      track("app_launched", { source: "share", count: Math.min(received.length, MAX_COUNT) })
+      setHandoff(received)
     })
   }, [shared])
 

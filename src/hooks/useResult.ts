@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react"
+import { trackTaskCompleted } from "@/lib/analytics"
 import { downloadPdf } from "@/lib/download"
 
 export interface ToolResult {
@@ -13,6 +14,7 @@ export interface ToolResult {
 export function useResult() {
   const [result, setResult] = useState<ToolResult>()
   const deliver = useCallback((bytes: Uint8Array, name: string, download = true) => {
+    trackTaskCompleted()
     if (download) downloadPdf(bytes, name)
     setResult({ bytes, name })
   }, [])

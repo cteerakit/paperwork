@@ -92,9 +92,39 @@ export function subscribe(listener: () => void) {
   return () => void listeners.delete(listener)
 }
 
+/**
+ * The offer waits until the visitor has finished this many tasks, so it comes once Paperwork has
+ * proved useful rather than on arrival. Only whether the threshold was reached is kept, in this browser.
+ */
+export const TASKS_BEFORE_OFFER = 2
+const TASKS_KEY = "paperwork:tasks-completed"
+// Fallback when storage is unavailable, so the offer can still come later in the same visit.
+let tasksThisVisit = 0
+
+export function tasksCompleted() {
+  try {
+    return Math.max(tasksThisVisit, Number(localStorage.getItem(TASKS_KEY)) || 0)
+  } catch {
+    return tasksThisVisit
+  }
+}
+
+export function noteTaskCompleted() {
+  const done = tasksCompleted()
+  if (done >= TASKS_BEFORE_OFFER) return
+  tasksThisVisit = done + 1
+  try {
+    localStorage.setItem(TASKS_KEY, String(tasksThisVisit))
+  } catch {
+    // Kept for this visit only.
+  }
+  notify()
+}
+
 /** The install offer this browser supports right now, or null. */
 export function getInstallMethod(): InstallMethod | null {
   if (__NATIVE_APP__ || isSettled() || isInstalledApp()) return null
+  if (tasksCompleted() < TASKS_BEFORE_OFFER) return null
   if (deferred) return "prompt"
   const { userAgent, maxTouchPoints } = navigator
   if (isIos(userAgent, maxTouchPoints)) return "ios"

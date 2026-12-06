@@ -16,6 +16,7 @@ import { usePdfFile, useTask } from "@/hooks/usePdfFile"
 import { downloadPdf, downloadZip, outputName } from "@/lib/download"
 import { splitPdf } from "@/lib/pdf/pages"
 import { chunkPages, formatRanges, PageRangeError, parseRangeGroups } from "@/lib/pdf/ranges"
+import { trackTaskCompleted } from "@/lib/analytics"
 
 type Mode = "ranges" | "every" | "single"
 
@@ -52,6 +53,7 @@ export default function Split() {
       }))
       if (named.length === 1) downloadPdf(named[0].bytes, named[0].name)
       else downloadZip(named, outputName(pdf!.name, "split", "zip"))
+      trackTaskCompleted()
       toast.success(t("common.done"))
     })
 

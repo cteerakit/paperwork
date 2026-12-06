@@ -758,7 +758,7 @@
     },
     "stored": {
       "title": "What's saved on this device",
-      "body": "Signatures, initials and stamps you choose to keep, annotations you're working on (deleted after 7 days), and your theme and language. They're stored only in this browser."
+      "body": "Signatures, initials and stamps you choose to keep, annotations you're working on (deleted after 7 days), your theme and language, and whether you've finished two tasks, so the offer to install the app waits until then. They're stored only in this browser."
     },
     "feedback": {
       "title": "Feedback",
@@ -770,7 +770,7 @@
     },
     "analytics": {
       "title": "Usage statistics",
-      "body": "To learn which pages people visit and how quickly they load, Paperwork uses Cloudflare Web Analytics. It records the page you visit, the site that linked you here, your browser and device type, your country and page-load times. It uses no cookies and stores no identifier in your browser, so it can't recognize you across visits. It never receives your files, their names or anything you add to a document."
+      "body": "To learn which pages people visit and how quickly they load, Paperwork uses Cloudflare Web Analytics. It records the page you visit, the site that linked you here, your browser and device type, your country and page-load times. Paperwork also counts how its tools are used: when a tool opens, files are added, a task finishes, a result is downloaded or the app is installed. Each count holds only the tool, the interface language, whether Paperwork runs as an installed app, and your country; it's sent to Paperwork itself and stored with Cloudflare. Neither uses cookies or stores an identifier in your browser, so they can't recognize you across visits or link counts together. They never receive your files, their names or anything you add to a document."
     },
     "clear": {
       "title": "Clear local data",

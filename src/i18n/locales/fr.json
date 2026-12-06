@@ -758,7 +758,7 @@
     },
     "stored": {
       "title": "Ce qui est enregistré sur cet appareil",
-      "body": "Les signatures, paraphes et tampons que vous choisissez de garder, les annotations en cours (supprimées au bout de 7 jours), ainsi que votre thème et votre langue. Ils sont stockés uniquement dans ce navigateur."
+      "body": "Les signatures, paraphes et tampons que vous choisissez de garder, les annotations en cours (supprimées au bout de 7 jours), votre thème et votre langue, et le fait d’avoir terminé deux tâches, pour que la proposition d’installer l’app attende jusque-là. Ils sont stockés uniquement dans ce navigateur."
     },
     "feedback": {
       "title": "Votre avis",
@@ -770,7 +770,7 @@
     },
     "analytics": {
       "title": "Statistiques d’utilisation",
-      "body": "Pour savoir quelles pages sont consultées et à quelle vitesse elles se chargent, Paperwork utilise Cloudflare Web Analytics. Il enregistre la page visitée, le site qui vous a amené ici, votre type de navigateur et d’appareil, votre pays et les temps de chargement. Il n’utilise aucun cookie et n’enregistre aucun identifiant dans votre navigateur : il ne peut donc pas vous reconnaître d’une visite à l’autre. Il ne reçoit jamais vos fichiers, leurs noms ni ce que vous ajoutez à un document."
+      "body": "Pour savoir quelles pages sont consultées et à quelle vitesse elles se chargent, Paperwork utilise Cloudflare Web Analytics. Il enregistre la page visitée, le site qui vous a amené ici, votre type de navigateur et d’appareil, votre pays et les temps de chargement. Paperwork compte aussi l’utilisation de ses outils : ouverture d’un outil, ajout de fichiers, tâche terminée, téléchargement d’un résultat ou installation de l’app. Chaque comptage contient uniquement l’outil, la langue de l’interface, le fait que Paperwork tourne ou non comme app installée, et votre pays ; il est envoyé à Paperwork lui-même et stocké chez Cloudflare. Aucun des deux n’utilise de cookie ni n’enregistre d’identifiant dans votre navigateur : ils ne peuvent donc pas vous reconnaître d’une visite à l’autre ni relier les comptages entre eux. Ils ne reçoivent jamais vos fichiers, leurs noms ni ce que vous ajoutez à un document."
     },
     "clear": {
       "title": "Effacer les données locales",

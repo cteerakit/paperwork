@@ -748,7 +748,7 @@
     },
     "stored": {
       "title": "Những gì được lưu trên thiết bị này",
-      "body": "Chữ ký, chữ viết tắt và con dấu bạn chọn lưu, chú thích đang làm dở (xóa sau 7 ngày), cùng giao diện và ngôn ngữ. Chúng chỉ được lưu trong trình duyệt này."
+      "body": "Chữ ký, chữ viết tắt và con dấu bạn chọn lưu, chú thích đang làm dở (xóa sau 7 ngày), giao diện và ngôn ngữ, cùng việc bạn đã hoàn thành hai tác vụ hay chưa, để lời mời cài ứng dụng chờ đến lúc đó. Chúng chỉ được lưu trong trình duyệt này."
     },
     "feedback": {
       "title": "Góp ý",
@@ -760,7 +760,7 @@
     },
     "analytics": {
       "title": "Thống kê sử dụng",
-      "body": "Để biết mọi người truy cập trang nào và trang tải nhanh đến đâu, Paperwork dùng Cloudflare Web Analytics. Công cụ này ghi lại trang bạn truy cập, trang web đã dẫn bạn đến đây, loại trình duyệt và thiết bị, quốc gia của bạn và thời gian tải trang. Công cụ không dùng cookie và không lưu mã định danh nào trong trình duyệt, nên không thể nhận ra bạn ở các lần truy cập sau. Công cụ không bao giờ nhận được tệp, tên tệp hay bất cứ thứ gì bạn thêm vào tài liệu."
+      "body": "Để biết mọi người truy cập trang nào và trang tải nhanh đến đâu, Paperwork dùng Cloudflare Web Analytics. Công cụ này ghi lại trang bạn truy cập, trang web đã dẫn bạn đến đây, loại trình duyệt và thiết bị, quốc gia của bạn và thời gian tải trang. Paperwork cũng đếm cách các công cụ được dùng: khi mở một công cụ, thêm tệp, hoàn thành tác vụ, tải kết quả xuống hoặc cài ứng dụng. Mỗi lượt đếm chỉ gồm công cụ, ngôn ngữ giao diện, Paperwork có chạy dưới dạng ứng dụng đã cài hay không và quốc gia của bạn; lượt đếm được gửi đến chính Paperwork và lưu trữ tại Cloudflare. Cả hai đều không dùng cookie và không lưu mã định danh nào trong trình duyệt, nên không thể nhận ra bạn ở các lần truy cập sau hay liên kết các lượt đếm với nhau. Chúng không bao giờ nhận được tệp, tên tệp hay bất cứ thứ gì bạn thêm vào tài liệu."
     },
     "clear": {
       "title": "Xóa dữ liệu cục bộ",

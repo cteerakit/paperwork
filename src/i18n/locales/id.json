@@ -748,7 +748,7 @@
     },
     "stored": {
       "title": "Yang disimpan di perangkat ini",
-      "body": "Tanda tangan, paraf, dan stempel yang Anda pilih untuk disimpan, anotasi yang sedang Anda kerjakan (dihapus setelah 7 hari), serta tema dan bahasa Anda. Semuanya hanya disimpan di browser ini."
+      "body": "Tanda tangan, paraf, dan stempel yang Anda pilih untuk disimpan, anotasi yang sedang Anda kerjakan (dihapus setelah 7 hari), tema dan bahasa Anda, serta apakah Anda sudah menyelesaikan dua tugas, agar tawaran memasang aplikasi menunggu sampai saat itu. Semuanya hanya disimpan di browser ini."
     },
     "feedback": {
       "title": "Masukan",
@@ -760,7 +760,7 @@
     },
     "analytics": {
       "title": "Statistik penggunaan",
-      "body": "Untuk mengetahui halaman mana yang dikunjungi dan seberapa cepat halaman dimuat, Paperwork menggunakan Cloudflare Web Analytics. Layanan ini mencatat halaman yang Anda kunjungi, situs yang mengarahkan Anda ke sini, jenis browser dan perangkat, negara Anda, serta waktu muat halaman. Layanan ini tidak memakai cookie dan tidak menyimpan pengenal apa pun di browser Anda, sehingga tidak dapat mengenali Anda di kunjungan berikutnya. Layanan ini tidak pernah menerima file Anda, namanya, atau apa pun yang Anda tambahkan ke dokumen."
+      "body": "Untuk mengetahui halaman mana yang dikunjungi dan seberapa cepat halaman dimuat, Paperwork menggunakan Cloudflare Web Analytics. Layanan ini mencatat halaman yang Anda kunjungi, situs yang mengarahkan Anda ke sini, jenis browser dan perangkat, negara Anda, serta waktu muat halaman. Paperwork juga menghitung cara alat-alatnya digunakan: saat alat dibuka, file ditambahkan, tugas selesai, hasil diunduh, atau aplikasi dipasang. Setiap hitungan hanya berisi alat, bahasa antarmuka, apakah Paperwork berjalan sebagai aplikasi terpasang, dan negara Anda; hitungan dikirim ke Paperwork sendiri dan disimpan di Cloudflare. Keduanya tidak memakai cookie dan tidak menyimpan pengenal apa pun di browser Anda, sehingga tidak dapat mengenali Anda di kunjungan berikutnya atau menghubungkan hitungan satu sama lain. Keduanya tidak pernah menerima file Anda, namanya, atau apa pun yang Anda tambahkan ke dokumen."
     },
     "clear": {
       "title": "Hapus data lokal",

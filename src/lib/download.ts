@@ -1,8 +1,10 @@
 import { zipSync } from "fflate"
 import { toast } from "sonner"
 import i18n from "i18next"
+import { track } from "@/lib/analytics"
 
 export function downloadBlob(blob: Blob, filename: string) {
+  track("download")
   // The apps have no downloads folder: results go to the system save screen or share sheet (src/lib/platform/nativeFiles.ts).
   if (__NATIVE_APP__) {
     void import("@/lib/platform/nativeFiles")

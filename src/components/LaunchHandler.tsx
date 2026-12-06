@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react"
 import { useNavigate } from "@/lib/routing"
+import { track } from "@/lib/analytics"
+import { MAX_COUNT } from "@/lib/events"
 import { setHandoff, type HandoffFile } from "@/lib/handoff"
 
 /** The File Handling API: PDFs the operating system opened with the installed app. */
@@ -54,6 +56,7 @@ export function LaunchHandler() {
         }
       }
       if (!received.length) return
+      track("app_launched", { source: "open_with", count: Math.min(received.length, MAX_COUNT) })
       setHandoff(received)
       void navigate("/open")
     })

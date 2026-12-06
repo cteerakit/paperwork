@@ -758,7 +758,7 @@
     },
     "stored": {
       "title": "Qué se guarda en este dispositivo",
-      "body": "Las firmas, iniciales y sellos que decidas guardar, las anotaciones en curso (se eliminan a los 7 días) y tu tema e idioma. Solo se guardan en este navegador."
+      "body": "Las firmas, iniciales y sellos que decidas guardar, las anotaciones en curso (se eliminan a los 7 días), tu tema e idioma, y si ya completaste dos tareas, para que la invitación a instalar la app espere hasta entonces. Solo se guardan en este navegador."
     },
     "feedback": {
       "title": "Comentarios",
@@ -770,7 +770,7 @@
     },
     "analytics": {
       "title": "Estadísticas de uso",
-      "body": "Para saber qué páginas se visitan y qué tan rápido cargan, Paperwork usa Cloudflare Web Analytics. Registra la página que visitas, el sitio desde el que llegaste, tu tipo de navegador y dispositivo, tu país y los tiempos de carga. No usa cookies ni guarda ningún identificador en tu navegador, así que no puede reconocerte entre visitas. Nunca recibe tus archivos, sus nombres ni nada de lo que agregas a un documento."
+      "body": "Para saber qué páginas se visitan y qué tan rápido cargan, Paperwork usa Cloudflare Web Analytics. Registra la página que visitas, el sitio desde el que llegaste, tu tipo de navegador y dispositivo, tu país y los tiempos de carga. Paperwork también cuenta cómo se usan sus herramientas: cuando se abre una herramienta, se añaden archivos, se completa una tarea, se descarga un resultado o se instala la app. Cada recuento solo incluye la herramienta, el idioma de la interfaz, si Paperwork funciona como app instalada y tu país; se envía al propio Paperwork y se almacena en Cloudflare. Ninguno de los dos usa cookies ni guarda identificadores en tu navegador, así que no pueden reconocerte entre visitas ni relacionar los recuentos entre sí. Nunca reciben tus archivos, sus nombres ni nada de lo que agregas a un documento."
     },
     "clear": {
       "title": "Borrar datos locales",

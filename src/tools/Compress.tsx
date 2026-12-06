@@ -19,6 +19,7 @@ import type { CompressionLevel } from "@/lib/pdf/compress"
 import { compressInWorker } from "@/lib/pdf/compressClient"
 import { renderPageToJpeg } from "@/lib/render/pdfjs"
 import { cn } from "@/lib/utils"
+import { trackTaskCompleted } from "@/lib/analytics"
 
 const LEVELS: CompressionLevel[] = ["light", "medium", "strong", "custom"]
 
@@ -54,6 +55,7 @@ export default function Compress() {
           }
         )
         setResult({ bytes, level })
+        trackTaskCompleted()
       } finally {
         setProgress(undefined)
       }

@@ -758,7 +758,7 @@
     },
     "stored": {
       "title": "Was auf diesem Gerät gespeichert wird",
-      "body": "Unterschriften, Kürzel und Stempel, die du behalten möchtest, Anmerkungen, an denen du arbeitest (werden nach 7 Tagen gelöscht), sowie dein Design und deine Sprache. Sie werden nur in diesem Browser gespeichert."
+      "body": "Unterschriften, Kürzel und Stempel, die du behalten möchtest, Anmerkungen, an denen du arbeitest (werden nach 7 Tagen gelöscht), dein Design und deine Sprache sowie, ob du schon zwei Aufgaben abgeschlossen hast, damit das Angebot zur App-Installation bis dahin wartet. Sie werden nur in diesem Browser gespeichert."
     },
     "feedback": {
       "title": "Feedback",
@@ -770,7 +770,7 @@
     },
     "analytics": {
       "title": "Nutzungsstatistiken",
-      "body": "Um zu erfahren, welche Seiten besucht werden und wie schnell sie laden, verwendet Paperwork Cloudflare Web Analytics. Erfasst werden die besuchte Seite, die Website, über die du gekommen bist, Browser- und Gerätetyp, dein Land und die Ladezeiten. Es verwendet keine Cookies und speichert keine Kennung in deinem Browser, kann dich also bei späteren Besuchen nicht wiedererkennen. Es erhält nie deine Dateien, deren Namen oder Inhalte, die du einem Dokument hinzufügst."
+      "body": "Um zu erfahren, welche Seiten besucht werden und wie schnell sie laden, verwendet Paperwork Cloudflare Web Analytics. Erfasst werden die besuchte Seite, die Website, über die du gekommen bist, Browser- und Gerätetyp, dein Land und die Ladezeiten. Außerdem zählt Paperwork, wie seine Werkzeuge genutzt werden: wenn ein Werkzeug geöffnet, Dateien hinzugefügt, eine Aufgabe abgeschlossen, ein Ergebnis heruntergeladen oder die App installiert wird. Jede Zählung enthält nur das Werkzeug, die Sprache der Oberfläche, ob Paperwork als installierte App läuft, und dein Land; sie wird an Paperwork selbst gesendet und bei Cloudflare gespeichert. Beides verwendet keine Cookies und speichert keine Kennung in deinem Browser, kann dich also bei späteren Besuchen nicht wiedererkennen und Zählungen nicht miteinander verknüpfen. Es erhält nie deine Dateien, deren Namen oder Inhalte, die du einem Dokument hinzufügst."
     },
     "clear": {
       "title": "Lokale Daten löschen",

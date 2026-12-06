@@ -8,8 +8,9 @@ import { dismiss, getInstallMethod, install, subscribe } from "@/lib/installProm
 const DELAY = 4000
 
 /**
- * Offers to install Paperwork as an app, once per browser: dismissing it, or installing, hides it for
- * good. It never shows in the installed app, and in Chrome and Edge only while the app isn't installed.
+ * Offers to install Paperwork as an app, once per browser and only after the visitor's second finished
+ * task: dismissing it, or installing, hides it for good. It never shows in the installed app, and in
+ * Chrome and Edge only while the app isn't installed.
  */
 export function InstallPrompt() {
   const { t } = useTranslation()

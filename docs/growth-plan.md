@@ -13,13 +13,13 @@ Every item below either closes their lead or pushes our edge.
 
 | Phase | Done | Total |
 | --- | --- | --- |
-| 0. Measure | 1 | 9 |
+| 0. Measure | 4 | 9 |
 | 1. Win search | 0 | 16 |
 | 2. Close the tool gap | 0 | 13 |
 | 3. Distribution | 0 | 14 |
-| 4. Retention & virality | 0 | 9 |
+| 4. Retention & virality | 1 | 9 |
 | 5. Mobile stores | 0 | 7 |
-| **Total** | **1** | **68** |
+| **Total** | **5** | **68** |
 
 ### North-star metrics (fill in monthly)
 
@@ -31,11 +31,11 @@ Every item below either closes their lead or pushes our edge.
 
 ## Phase 0 — Measure (week 1). You can't grow what you don't count
 
-- [ ] `[me]` Verify paperwork.tools in Google Search Console and Bing Webmaster Tools; submit the sitemap
+- [x] `[me]` Verify paperwork.tools in Google Search Console and Bing Webmaster Tools; submit the sitemap
 - [ ] `[me]` Register with Yandex Webmaster and Naver Search Advisor (ko) — cheap wins for our locales
 - [x] `[both]` Pick privacy-friendly analytics — Cloudflare Web Analytics only (cookieless, injected at the edge). GA4/Zaraz dropped 2026-12-06: Zaraz's GA4 sets a 1-year cookie even with Consent Mode denied
-- [ ] `[claude]` Add cookieless custom events via our Worker + Workers Analytics Engine: `tool_opened`, `file_added`, `task_completed`, `download`, per tool and language (no file names or contents)
-- [ ] `[claude]` Track install (PWA `appinstalled`) and share-target/open-with launches
+- [x] `[claude]` Add cookieless custom events via our Worker + Workers Analytics Engine: `tool_opened`, `file_added`, `task_completed`, `download`, per tool and language (no file names or contents). Dataset is set up; counting starts with the next deploy. See [analytics.md](analytics.md)
+- [x] `[claude]` Track install (PWA `appinstalled`) and share-target/open-with launches
 - [ ] `[me]` Record the baseline row in the metrics table above
 - [ ] `[claude]` Run a Lighthouse/Core Web Vitals pass on home + every tool page; fix anything under 90
 - [ ] `[me]` Pull iLovePDF's top keywords per tool (Ahrefs/Semrush free tier or Search Console of competitors via Similarweb) into a sheet
@@ -109,7 +109,7 @@ Integrations (be where people already are)
 ## Phase 4 — Retention & virality (ongoing)
 
 - [ ] `[claude]` "Next step" suggestions after each task (merged → compress? sign?) to raise tasks per visit
-- [ ] `[claude]` Prompt to install the app after the 2nd completed task (not before)
+- [x] `[claude]` Prompt to install the app after the 2nd completed task (not before)
 - [ ] `[claude]` Remember recent tools on the home page (local only)
 - [ ] `[claude]` Shareable "made with Paperwork" link option on the success screen (opt-in, no tracking)
 - [ ] `[claude]` Keyboard shortcuts + drag-from-desktop polish; measure time-to-download

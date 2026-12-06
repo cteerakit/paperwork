@@ -12,6 +12,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { outputName } from "@/lib/download"
 import { handoffToFile, takeHandoff } from "@/lib/handoff"
 import { SecurityError } from "@/lib/pdf/security"
+import { trackTaskCompleted } from "@/lib/analytics"
 import {
   detectPdfProtection,
   exportCleanPdf,
@@ -83,6 +84,7 @@ export default function Security() {
                 : { kind: "protect", currentPassword, password }
             )
       setResult(output)
+      trackTaskCompleted()
       setCurrentPassword("")
       setPassword("")
       setConfirmation("")

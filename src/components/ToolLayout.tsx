@@ -1,6 +1,7 @@
 import { ArrowLeft } from "lucide-react"
-import type { ReactNode } from "react"
+import { useEffect, type ReactNode } from "react"
 import { useTranslation } from "react-i18next"
+import { setCurrentTool, track } from "@/lib/analytics"
 import { Link } from "@/lib/routing"
 import { cn } from "@/lib/utils"
 import { TOOLS, type ToolInfo } from "@/tools/registry"
@@ -19,6 +20,11 @@ export function ToolLayout({ tool, children, actions, wide }: ToolLayoutProps) {
   const { t } = useTranslation()
   const info = TOOLS.find((x) => x.id === tool)!
   const Icon = info.icon
+  useEffect(() => {
+    setCurrentTool(tool)
+    track("tool_opened", { tool })
+    return () => setCurrentTool(undefined)
+  }, [tool])
   return (
     <div
       className={cn(

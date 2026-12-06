@@ -3,6 +3,8 @@ import { useRef, useState, type DragEvent } from "react"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
+import { track } from "@/lib/analytics"
+import { MAX_COUNT } from "@/lib/events"
 import { isImageFile } from "@/lib/images"
 import { cn } from "@/lib/utils"
 
@@ -27,7 +29,10 @@ export function FileDropzone({ onFiles, multiple, accept: kind = "pdf", compact,
     const files = Array.from(list ?? [])
     const usable = files.filter(kind === "images" ? isImageFile : isPdf)
     if (usable.length < files.length) toast.warning(t(kind === "images" ? "dropzone.notImage" : "dropzone.notPdf"))
-    if (usable.length) onFiles(multiple ? usable : usable.slice(0, 1))
+    if (!usable.length) return
+    const added = multiple ? usable : usable.slice(0, 1)
+    track("file_added", { count: Math.min(added.length, MAX_COUNT) })
+    onFiles(added)
   }
 
   const onDrop = (event: DragEvent) => {

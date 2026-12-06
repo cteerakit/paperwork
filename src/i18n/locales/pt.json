@@ -758,7 +758,7 @@
     },
     "stored": {
       "title": "O que fica salvo neste dispositivo",
-      "body": "Assinaturas, rubricas e carimbos que você escolhe guardar, anotações em andamento (excluídas após 7 dias) e seu tema e idioma. Tudo fica salvo apenas neste navegador."
+      "body": "Assinaturas, rubricas e carimbos que você escolhe guardar, anotações em andamento (excluídas após 7 dias), seu tema e idioma, e se você já concluiu duas tarefas, para que o convite para instalar o app espere até lá. Tudo fica salvo apenas neste navegador."
     },
     "feedback": {
       "title": "Feedback",
@@ -770,7 +770,7 @@
     },
     "analytics": {
       "title": "Estatísticas de uso",
-      "body": "Para saber quais páginas são visitadas e com que rapidez carregam, o Paperwork usa o Cloudflare Web Analytics. Ele registra a página que você visita, o site que trouxe você até aqui, o tipo de navegador e dispositivo, seu país e os tempos de carregamento. Ele não usa cookies nem guarda nenhum identificador no seu navegador, por isso não consegue reconhecer você entre visitas. Ele nunca recebe seus arquivos, os nomes deles nem nada do que você adiciona a um documento."
+      "body": "Para saber quais páginas são visitadas e com que rapidez carregam, o Paperwork usa o Cloudflare Web Analytics. Ele registra a página que você visita, o site que trouxe você até aqui, o tipo de navegador e dispositivo, seu país e os tempos de carregamento. O Paperwork também conta como suas ferramentas são usadas: quando uma ferramenta é aberta, arquivos são adicionados, uma tarefa é concluída, um resultado é baixado ou o app é instalado. Cada contagem inclui apenas a ferramenta, o idioma da interface, se o Paperwork está rodando como app instalado e seu país; ela é enviada ao próprio Paperwork e armazenada na Cloudflare. Nenhum dos dois usa cookies nem guarda identificadores no seu navegador, por isso não conseguem reconhecer você entre visitas nem ligar as contagens entre si. Eles nunca recebem seus arquivos, os nomes deles nem nada do que você adiciona a um documento."
     },
     "clear": {
       "title": "Apagar dados locais",

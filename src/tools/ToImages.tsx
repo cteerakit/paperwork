@@ -17,6 +17,7 @@ import { usePdfFile, useTask } from "@/hooks/usePdfFile"
 import { downloadBlob, downloadZip, outputName } from "@/lib/download"
 import { exportSize, renderPageToBlob, type LoadedPdf } from "@/lib/render/pdfjs"
 import { cn } from "@/lib/utils"
+import { trackTaskCompleted } from "@/lib/analytics"
 
 type Format = "png" | "jpg"
 
@@ -82,6 +83,7 @@ function Settings({ pdf, onClose }: { pdf: LoadedPdf; onClose: () => void }) {
       }
       if (files.length === 1) downloadBlob(new Blob([files[0].bytes as BlobPart], { type }), files[0].name)
       else downloadZip(files, outputName(pdf.name, "images", "zip"))
+      trackTaskCompleted()
       toast.success(t("common.done"))
     })
 
