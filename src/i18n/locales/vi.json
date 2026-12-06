@@ -74,7 +74,7 @@
           "q3": "Dấu trang có được giữ lại sau khi ghép không?",
           "a3": "Có. PDF sau khi ghép giữ nguyên dấu trang và siêu dữ liệu của các tệp gốc.",
           "q4": "Có thể ghép PDF có mật khẩu không?",
-          "a4": "Không trực tiếp. Hãy gỡ mật khẩu trước bằng Mở khóa và bảo vệ PDF với mật khẩu bạn đã biết, rồi ghép bản đã mở khóa."
+          "a4": "Không trực tiếp. Hãy gỡ mật khẩu trước bằng Mở khóa PDF với mật khẩu bạn đã biết, rồi ghép bản đã mở khóa."
         }
       },
       "split": {
@@ -205,20 +205,52 @@
           "a4": "Không. Việc trích xuất diễn ra trong trình duyệt và PDF không rời khỏi thiết bị của bạn. Sau lần truy cập đầu tiên, công cụ còn dùng được khi không có mạng."
         }
       },
-      "security": {
-        "step1": "Chọn mở khóa, bảo vệ hoặc xóa thông tin ẩn, rồi chọn tệp PDF của bạn.",
-        "step2": "Nhập mật khẩu hiện tại khi cần. Để bảo vệ tệp, hãy nhập và xác nhận mật khẩu mới.",
-        "step3": "Xử lý tài liệu và tải về tệp PDF kết quả.",
-        "limitation": "Việc mở khóa cần mật khẩu nếu tài liệu yêu cầu; công cụ này không khôi phục được mật khẩu đã quên. Hãy cất mật khẩu mới ở nơi an toàn.",
+      "unlock": {
+        "step1": "Chọn tệp PDF có mật khẩu.",
+        "step2": "Nhập mật khẩu hiện tại.",
+        "step3": "Mở khóa PDF và tải bản sao xuống.",
+        "limitation": "Bạn cần có mật khẩu nếu PDF yêu cầu; công cụ này không khôi phục được mật khẩu đã quên. Chỉ mở khóa tài liệu mà bạn được phép.",
         "faq": {
           "q1": "Có thể gỡ mật khẩu khỏi PDF không?",
           "a1": "Có, nếu bạn biết mật khẩu. Nhập mật khẩu hiện tại và Paperwork sẽ lưu một bản không có mật khẩu. Công cụ không thể khôi phục hay vượt qua mật khẩu đã quên.",
-          "q2": "Làm sao để đặt mật khẩu cho PDF?",
-          "a2": "Chọn Bảo vệ PDF, nhập mật khẩu mới hai lần và tải xuống bản đã được bảo vệ. Ai mở tệp cũng cần mật khẩu này, vì vậy hãy cất giữ cẩn thận.",
-          "q3": "Xóa thông tin ẩn sẽ làm gì?",
-          "a3": "Công cụ lưu một bản không có thuộc tính tài liệu, siêu dữ liệu XMP, dấu trang, thẻ, tập lệnh và tệp đính kèm, vốn có thể tiết lộ nhiều hơn bạn muốn. Nội dung trang, liên kết và trường biểu mẫu được giữ lại.",
+          "q2": "Nếu không biết mật khẩu thì sao?",
+          "a2": "Hãy xem tin nhắn gửi kèm tệp, vì ngân hàng và công ty thường giải thích cách đặt mật khẩu. Nếu không có, hãy xin người gửi một bản mới.",
+          "q3": "PDF mở được nhưng không cho in hoặc sao chép. Có mở khóa được không?",
+          "a3": "Tệp như vậy có các hạn chế được đặt bằng mật khẩu chủ sở hữu. Hãy thử mở khóa và để trống ô mật khẩu. Nếu không được, bạn cần mật khẩu chủ sở hữu.",
           "q4": "Mật khẩu của tôi có bị gửi đi đâu không?",
           "a4": "Không. Mật khẩu và PDF của bạn chỉ được dùng trong trình duyệt, trên thiết bị của bạn."
+        }
+      },
+      "protect": {
+        "step1": "Chọn tệp PDF bạn muốn bảo vệ.",
+        "step2": "Nhập mật khẩu mới và xác nhận. Nếu PDF đã có mật khẩu, hãy nhập cả mật khẩu đó.",
+        "step3": "Bảo vệ PDF và tải bản sao xuống.",
+        "limitation": "Paperwork không thể khôi phục mật khẩu đã quên. Hãy cất mật khẩu ở nơi an toàn và giữ lại tệp gốc.",
+        "faq": {
+          "q1": "Làm sao để đặt mật khẩu cho PDF?",
+          "a1": "Chọn tệp PDF, nhập mật khẩu mới hai lần và tải xuống bản đã được bảo vệ. Ai mở tệp cũng cần mật khẩu này.",
+          "q2": "Mật khẩu PDF thế nào là tốt?",
+          "a2": "Mật khẩu dài, chẳng hạn bốn hoặc năm từ không liên quan đến nhau. Tránh ngày sinh và số điện thoại, đồng thời gửi mật khẩu riêng với tệp.",
+          "q3": "Có thể đổi mật khẩu của PDF không?",
+          "a3": "Có. Chọn tệp PDF đã được bảo vệ, nhập mật khẩu hiện tại rồi đặt mật khẩu mới. Các bản đã chia sẻ vẫn giữ mật khẩu cũ.",
+          "q4": "Mật khẩu của tôi có bị gửi đi đâu không?",
+          "a4": "Không. Mật khẩu và PDF của bạn chỉ được dùng trong trình duyệt, trên thiết bị của bạn."
+        }
+      },
+      "removeMetadata": {
+        "step1": "Chọn tệp PDF bạn muốn xóa thông tin ẩn.",
+        "step2": "Nếu PDF có mật khẩu, hãy nhập mật khẩu.",
+        "step3": "Xóa thông tin ẩn và tải bản sao xuống.",
+        "limitation": "Mọi nội dung hiển thị trên trang vẫn được giữ lại. Để xóa văn bản, hãy dùng Che thông tin PDF. Bản sao không có mật khẩu, kể cả khi tệp gốc có.",
+        "faq": {
+          "q1": "Xóa thông tin ẩn sẽ làm gì?",
+          "a1": "Công cụ lưu một bản không có thuộc tính tài liệu, siêu dữ liệu XMP, dấu trang, thẻ, tập lệnh và tệp đính kèm, vốn có thể tiết lộ nhiều hơn bạn muốn. Nội dung trang, liên kết và trường biểu mẫu được giữ lại.",
+          "q2": "PDF có thể chứa những siêu dữ liệu nào?",
+          "a2": "Thường là tên tác giả, tiêu đề, ứng dụng tạo tệp, cùng thời điểm tạo và chỉnh sửa.",
+          "q3": "Các trang có trông khác đi không?",
+          "a3": "Không. Tuy nhiên, dấu trang và các thẻ trợ năng giúp trình đọc màn hình sẽ bị xóa, vì vậy hãy giữ tệp gốc.",
+          "q4": "Tệp của tôi có bị tải lên khi xóa siêu dữ liệu không?",
+          "a4": "Không. Mọi việc diễn ra trong trình duyệt và PDF không rời khỏi thiết bị của bạn. Sau lần truy cập đầu tiên, công cụ còn dùng được khi không có mạng."
         }
       },
       "redact": {
@@ -308,6 +340,15 @@
     "title": "Công cụ PDF hằng ngày, ngay trong trình duyệt",
     "titleApp": "Công cụ PDF hằng ngày, ngay trên thiết bị của bạn",
     "subtitle": "Sắp xếp, ghép, tách, nén, ký và chú thích PDF. Không cần đăng ký."
+  },
+  "toolFilter": {
+    "label": "Lọc công cụ",
+    "all": "Tất cả",
+    "organize": "Sắp xếp",
+    "optimize": "Tối ưu hóa",
+    "convert": "Chuyển đổi",
+    "edit": "Chỉnh sửa",
+    "security": "Bảo mật"
   },
   "common": {
     "custom": "Tùy chỉnh",
@@ -651,29 +692,36 @@
       }
     },
     "security": {
-      "title": "Mở khóa và bảo vệ PDF",
-      "description": "Gỡ mật khẩu PDF, thêm bảo vệ bằng mật khẩu hoặc xóa thông tin ẩn.",
-      "unlock": "Mở khóa PDF",
-      "protect": "Bảo vệ PDF",
-      "clean": "Xóa thông tin ẩn",
-      "unlockHint": "Nhập mật khẩu hiện tại để lưu một bản sao không có mật khẩu.",
-      "protectHint": "Đặt mật khẩu sẽ được yêu cầu khi mở PDF. Hãy cất nó ở nơi an toàn.",
-      "cleanHint": "Lưu bản sao không có thuộc tính tài liệu, siêu dữ liệu XMP, dấu trang, thẻ, tập lệnh hoặc tệp đính kèm. Nội dung trang, liên kết và trường biểu mẫu được giữ lại. Nếu PDF có mật khẩu, hãy nhập mật khẩu; bản sao sẽ không được bảo vệ bằng mật khẩu.",
       "currentPassword": "Mật khẩu hiện tại",
       "currentHint": "Để trống nếu PDF mở được mà không cần mật khẩu.",
       "newPassword": "Mật khẩu mới",
       "confirmPassword": "Xác nhận mật khẩu mới",
       "mismatch": "Mật khẩu không khớp.",
       "weakPassword": "Mật khẩu ngắn rất dễ đoán. Hãy dùng ít nhất {{count}} ký tự.",
-      "unlockSuccess": "PDF của bạn đã sẵn sàng, không còn mật khẩu.",
-      "protectSuccess": "PDF được bảo vệ bằng mật khẩu của bạn đã sẵn sàng.",
-      "cleanSuccess": "Tệp PDF không còn thông tin ẩn của bạn đã sẵn sàng.",
       "errors": {
         "password": "Mật khẩu không đúng. Vui lòng thử lại.",
         "invalid": "Không thể mở tệp này. Tệp có thể bị hỏng hoặc không phải PDF.",
         "failed": "Không thể thay đổi bảo vệ bằng mật khẩu. Hãy thử mật khẩu chủ sở hữu nếu PDF này có hạn chế chỉnh sửa.",
         "emptyPassword": "Nhập mật khẩu dài tối đa 127 byte UTF-8 và không chứa ký tự null."
       }
+    },
+    "unlock": {
+      "title": "Mở khóa PDF",
+      "description": "Gỡ mật khẩu khỏi tệp PDF mà bạn mở được.",
+      "hint": "Nhập mật khẩu hiện tại để lưu một bản sao không có mật khẩu.",
+      "success": "PDF của bạn đã sẵn sàng, không còn mật khẩu."
+    },
+    "protect": {
+      "title": "Bảo vệ PDF",
+      "description": "Thêm mật khẩu cần có để mở PDF.",
+      "hint": "Đặt mật khẩu sẽ được yêu cầu khi mở PDF. Hãy cất nó ở nơi an toàn.",
+      "success": "PDF được bảo vệ bằng mật khẩu của bạn đã sẵn sàng."
+    },
+    "removeMetadata": {
+      "title": "Xóa thông tin ẩn",
+      "description": "Xóa siêu dữ liệu, dấu trang và tệp đính kèm khỏi PDF.",
+      "hint": "Lưu bản sao không có thuộc tính tài liệu, siêu dữ liệu XMP, dấu trang, thẻ, tập lệnh hoặc tệp đính kèm. Nội dung trang, liên kết và trường biểu mẫu được giữ lại. Nếu PDF có mật khẩu, hãy nhập mật khẩu; bản sao sẽ không được bảo vệ bằng mật khẩu.",
+      "success": "Tệp PDF không còn thông tin ẩn của bạn đã sẵn sàng."
     }
   },
   "feedback": {
@@ -704,6 +752,13 @@
       "improved": "Cải thiện"
     },
     "entries": {
+      "securityTools": {
+        "title": "Công cụ riêng cho mật khẩu và thông tin ẩn",
+        "items": {
+          "passwords": "Mở khóa PDF và Bảo vệ PDF giờ là hai công cụ riêng, để bạn vào thẳng công cụ mình cần.",
+          "metadata": "Xóa thông tin ẩn có trang riêng để xóa siêu dữ liệu, dấu trang và tệp đính kèm."
+        }
+      },
       "pageTools": {
         "title": "Xoay, xóa và trích xuất trang",
         "items": {
@@ -918,9 +973,17 @@
       "title": "Trích xuất trang từ PDF — Paperwork",
       "description": "Chọn các trang bạn cần và lưu thành tệp PDF mới ngay trong trình duyệt. Miễn phí, không cần đăng ký, tệp ở nguyên trên thiết bị."
     },
-    "security": {
-      "title": "Mở khóa và bảo vệ PDF — Paperwork",
-      "description": "Gỡ mật khẩu PDF bạn đã biết hoặc thêm mật khẩu bảo vệ trong trình duyệt. Tài liệu ở nguyên trên thiết bị."
+    "unlock": {
+      "title": "Mở khóa PDF: gỡ mật khẩu bạn đã biết — Paperwork",
+      "description": "Lưu một bản PDF mở được mà không cần mật khẩu. Miễn phí, ngay trong trình duyệt. Tệp và mật khẩu ở nguyên trên thiết bị."
+    },
+    "protect": {
+      "title": "Bảo vệ PDF bằng mật khẩu — Paperwork",
+      "description": "Đặt mật khẩu cho PDF ngay trong trình duyệt. Miễn phí, không cần đăng ký. Tệp và mật khẩu không rời khỏi thiết bị của bạn."
+    },
+    "removeMetadata": {
+      "title": "Xóa siêu dữ liệu khỏi PDF — Paperwork",
+      "description": "Xóa tên tác giả, ngày tháng, dấu trang, tệp đính kèm và thông tin ẩn khác khỏi PDF. Miễn phí, trong trình duyệt, không tải lên."
     },
     "redact": {
       "title": "Che thông tin PDF — Paperwork",

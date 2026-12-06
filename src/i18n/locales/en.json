@@ -74,7 +74,7 @@
           "q3": "Are bookmarks kept when I merge PDFs?",
           "a3": "Yes. The merged PDF keeps the bookmarks and document metadata of the original files.",
           "q4": "Can I merge password-protected PDFs?",
-          "a4": "Not directly. Remove the password first in Unlock and protect PDF, using the password you already know, then merge the unlocked copy."
+          "a4": "Not directly. Remove the password first in Unlock PDF, using the password you already know, then merge the unlocked copy."
         }
       },
       "split": {
@@ -205,20 +205,52 @@
           "a4": "No. Pages are extracted in your browser and your PDF never leaves your device. After your first visit, it also works offline."
         }
       },
-      "security": {
-        "step1": "Choose unlock, protect or remove hidden information, then select your PDF.",
-        "step2": "Enter the current password when required. To protect a file, enter and confirm a new password.",
-        "step3": "Process the document and download the resulting PDF.",
-        "limitation": "Unlocking requires the password when the document needs one; this tool doesn’t recover forgotten passwords. Keep any new password somewhere safe.",
+      "unlock": {
+        "step1": "Choose the password-protected PDF.",
+        "step2": "Enter its current password.",
+        "step3": "Unlock the PDF and download the copy.",
+        "limitation": "You need the password if the PDF asks for one; this tool doesn’t recover forgotten passwords. Only unlock documents you’re allowed to.",
         "faq": {
           "q1": "Can I remove a password from a PDF?",
           "a1": "Yes, if you know it. Enter the current password and Paperwork saves a copy without password protection. It can’t recover or bypass a forgotten password.",
-          "q2": "How do I password-protect a PDF?",
-          "a2": "Choose Protect PDF, enter a new password twice, and download the protected copy. Anyone opening it will need the password, so keep it somewhere safe.",
-          "q3": "What does removing hidden information do?",
-          "a3": "It saves a copy without document properties, XMP metadata, bookmarks, tags, scripts and attached files, which can reveal more than you intend. Page content, links and form fields are kept.",
+          "q2": "What if I don’t know the password?",
+          "a2": "Check the message that came with the file, since banks and employers often explain how the password is formed. Otherwise, ask the sender for a new copy.",
+          "q3": "The PDF opens but won’t let me print or copy. Can I unlock it?",
+          "a3": "Such a file has restrictions set by an owner password. Try unlocking it with the password field empty. If that doesn’t work, you need the owner password.",
           "q4": "Is my password sent anywhere?",
           "a4": "No. Your password and your PDF are used only inside your browser, on your device."
+        }
+      },
+      "protect": {
+        "step1": "Choose the PDF you want to protect.",
+        "step2": "Enter a new password and confirm it. If the PDF already has a password, enter that too.",
+        "step3": "Protect the PDF and download the copy.",
+        "limitation": "Paperwork can’t recover a forgotten password. Keep it somewhere safe, and keep the original file.",
+        "faq": {
+          "q1": "How do I password-protect a PDF?",
+          "a1": "Choose your PDF, enter a new password twice, and download the protected copy. Anyone opening it will need the password.",
+          "q2": "What makes a good PDF password?",
+          "a2": "A long one, such as four or five unrelated words. Avoid birthdays and phone numbers, and send the password separately from the file.",
+          "q3": "Can I change a PDF’s password?",
+          "a3": "Yes. Choose the protected PDF, enter its current password, and set a new one. Copies you’ve already shared keep the old password.",
+          "q4": "Is my password sent anywhere?",
+          "a4": "No. Your password and your PDF are used only inside your browser, on your device."
+        }
+      },
+      "removeMetadata": {
+        "step1": "Choose the PDF you want to clean.",
+        "step2": "If the PDF has a password, enter it.",
+        "step3": "Remove the hidden info and download the copy.",
+        "limitation": "Anything visible on the pages stays. To remove text, use Redact PDF. The copy has no password, even if the original did.",
+        "faq": {
+          "q1": "What does removing hidden information do?",
+          "a1": "It saves a copy without document properties, XMP metadata, bookmarks, tags, scripts and attached files, which can reveal more than you intend. Page content, links and form fields are kept.",
+          "q2": "What metadata can a PDF contain?",
+          "a2": "Often the author’s name, the title, the app that made the file, and when it was created and changed.",
+          "q3": "Does removing hidden info change how the pages look?",
+          "a3": "No. But bookmarks and accessibility tags, which help screen readers, are removed, so keep the original.",
+          "q4": "Are my files uploaded when I remove metadata?",
+          "a4": "No. Everything happens in your browser and your PDF never leaves your device. After your first visit, it also works offline."
         }
       },
       "redact": {
@@ -308,6 +340,15 @@
     "title": "Everyday PDF tools, right in your browser",
     "titleApp": "Everyday PDF tools, right on your device",
     "subtitle": "Organize, merge, split, compress, sign and annotate PDFs. No sign-up required."
+  },
+  "toolFilter": {
+    "label": "Filter tools",
+    "all": "All",
+    "organize": "Organize",
+    "optimize": "Optimize",
+    "convert": "Convert",
+    "edit": "Edit",
+    "security": "Security"
   },
   "common": {
     "custom": "Custom",
@@ -663,29 +704,36 @@
       }
     },
     "security": {
-      "title": "Unlock and protect PDF",
-      "description": "Remove a PDF password, add password protection, or remove hidden information.",
-      "unlock": "Unlock PDF",
-      "protect": "Protect PDF",
-      "clean": "Remove hidden info",
-      "unlockHint": "Enter the current password to save a copy without password protection.",
-      "protectHint": "Set a password that will be required to open the PDF. Keep it somewhere safe.",
-      "cleanHint": "Save a copy without document properties, XMP metadata, bookmarks, tags, scripts or attached files. Page content, links and form fields are kept. If the PDF has a password, enter it; the copy won't be password-protected.",
       "currentPassword": "Current password",
       "currentHint": "Leave empty if the PDF opens without a password.",
       "newPassword": "New password",
       "confirmPassword": "Confirm new password",
       "mismatch": "Passwords do not match.",
       "weakPassword": "Short passwords are easy to guess. Use at least {{count}} characters.",
-      "unlockSuccess": "Your PDF is ready without password protection.",
-      "protectSuccess": "Your password-protected PDF is ready.",
-      "cleanSuccess": "Your PDF is ready without hidden information.",
       "errors": {
         "password": "The password is incorrect. Please try again.",
         "invalid": "This file could not be opened. It may be damaged or not a PDF.",
         "failed": "Could not change password protection. Try the owner password if this PDF has editing restrictions.",
         "emptyPassword": "Enter a password of up to 127 UTF-8 bytes, without null characters."
       }
+    },
+    "unlock": {
+      "title": "Unlock PDF",
+      "description": "Remove the password from a PDF you can open.",
+      "hint": "Enter the current password to save a copy without password protection.",
+      "success": "Your PDF is ready without password protection."
+    },
+    "protect": {
+      "title": "Protect PDF",
+      "description": "Add a password that’s needed to open the PDF.",
+      "hint": "Set a password that will be required to open the PDF. Keep it somewhere safe.",
+      "success": "Your password-protected PDF is ready."
+    },
+    "removeMetadata": {
+      "title": "Remove hidden info",
+      "description": "Remove metadata, bookmarks and attached files from a PDF.",
+      "hint": "Save a copy without document properties, XMP metadata, bookmarks, tags, scripts or attached files. Page content, links and form fields are kept. If the PDF has a password, enter it; the copy won't be password-protected.",
+      "success": "Your PDF is ready without hidden information."
     }
   },
   "feedback": {
@@ -716,6 +764,13 @@
       "improved": "Improved"
     },
     "entries": {
+      "securityTools": {
+        "title": "Separate tools for passwords and hidden info",
+        "items": {
+          "passwords": "Unlock PDF and Protect PDF are now separate tools, so you can go straight to the one you need.",
+          "metadata": "Remove hidden info has its own page for clearing metadata, bookmarks and attached files."
+        }
+      },
       "pageTools": {
         "title": "Rotate, delete and extract pages",
         "items": {
@@ -930,9 +985,17 @@
       "title": "Extract pages from a PDF — Paperwork",
       "description": "Pick the pages you need and save them as a new PDF, right in your browser. Free, no sign-up, and your files stay on your device."
     },
-    "security": {
-      "title": "Unlock & protect PDFs — Paperwork",
-      "description": "Remove a PDF password you know or add password protection in your browser. Your documents stay on your device."
+    "unlock": {
+      "title": "Unlock PDF: remove a password you know — Paperwork",
+      "description": "Save a copy of a PDF that opens without its password. Free, in your browser. Your file and password stay on your device."
+    },
+    "protect": {
+      "title": "Protect PDF: add a password — Paperwork",
+      "description": "Password-protect a PDF in your browser. Free, no sign-up, and your file and password never leave your device."
+    },
+    "removeMetadata": {
+      "title": "Remove metadata from a PDF — Paperwork",
+      "description": "Remove the author, dates, bookmarks, attachments and other hidden information from a PDF. Free, in your browser, with no uploads."
     },
     "redact": {
       "title": "Redact PDFs — Paperwork",

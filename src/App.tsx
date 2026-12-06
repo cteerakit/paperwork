@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect } from "react"
 import { useTranslation } from "react-i18next"
 import { Route, Routes, useLocation } from "react-router"
 import { AppHeader } from "@/components/AppHeader"
@@ -21,6 +21,7 @@ import { PageMetadata } from "@/components/PageMetadata"
 import { ScrollToTop } from "@/components/ScrollToTop"
 import { PwaUpdate } from "@/components/PwaUpdate"
 import { InstallPrompt } from "@/components/InstallPrompt"
+import { useHydrated } from "@/hooks/useHydrated"
 import { changeLanguage } from "@/i18n/loadLocale"
 import { DEFAULT_LANGUAGE, splitLanguage } from "@/i18n/languages"
 
@@ -34,9 +35,8 @@ function ToolPage({ id }: { id: ToolKey }) {
 
 /** Browser-only effects and floating UI, mounted after hydration so the prerendered DOM stays intact. */
 function ClientOverlays() {
-  const [mounted, setMounted] = useState(false)
-  useEffect(() => setMounted(true), [])
-  if (!mounted) return null
+  const hydrated = useHydrated()
+  if (!hydrated) return null
   return (
     <>
       <PageMetadata />
@@ -72,7 +72,9 @@ export function App() {
           <Route caseSensitive path="pricing" element={<Pricing />} />
           <Route caseSensitive path="changelog" element={<Changelog />} />
           <Route caseSensitive path="privacy" element={<Privacy />} />
-          <Route caseSensitive path="unlock-protect" element={<ToolPage id="security" />} />
+          <Route caseSensitive path="unlock" element={<ToolPage id="unlock" />} />
+          <Route caseSensitive path="protect" element={<ToolPage id="protect" />} />
+          <Route caseSensitive path="remove-metadata" element={<ToolPage id="removeMetadata" />} />
           <Route caseSensitive path="organize" element={<ToolPage id="organize" />} />
           <Route caseSensitive path="rotate" element={<ToolPage id="rotate" />} />
           <Route caseSensitive path="delete-pages" element={<ToolPage id="deletePages" />} />

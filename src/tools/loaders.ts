@@ -1,7 +1,9 @@
 import type { ComponentType } from "react"
 
 export const toolLoaders = {
-  security: () => import("./Security"),
+  unlock: () => import("./Unlock"),
+  protect: () => import("./Protect"),
+  removeMetadata: () => import("./RemoveMetadata"),
   redact: () => import("./Redact"),
   organize: () => import("./Organize"),
   rotate: () => import("./Rotate"),

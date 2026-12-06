@@ -9,6 +9,7 @@ import { VitePWA } from "vite-plugin-pwa"
 import { socialMetadata } from "./scripts/social-metadata.ts"
 import { ARTICLE_PAGES, pageLanguages, SOCIAL_PAGES } from "./src/lib/social.ts"
 import { LANGUAGES, localizedPath } from "./src/i18n/languages.ts"
+import { MOVED_PAGES } from "./src/lib/movedPages.ts"
 
 /** Website-only files in public/ that the apps don't ship: hosting headers, PWA icons, social image. */
 const WEB_ONLY_FILES = [
@@ -128,7 +129,10 @@ export default defineConfig(({ mode }) => {
                     localizedPath(page.path, code)
                   )
                 ),
-                ...LANGUAGES.map(({ code }) => localizedPath("/open", code)),
+                // Old addresses too, so they still lead to the right page offline (see src/main.tsx).
+                ...["/open", ...Object.keys(MOVED_PAGES)].flatMap((path) =>
+                  LANGUAGES.map(({ code }) => localizedPath(path, code))
+                ),
               ].map(
                 (path) =>
                   new RegExp(`^${path === "/" ? "/" : `${path}/?`}(?:\\?.*)?$`)

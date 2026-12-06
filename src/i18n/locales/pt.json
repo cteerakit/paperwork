@@ -74,7 +74,7 @@
           "q3": "Os marcadores são mantidos quando junto PDFs?",
           "a3": "Sim. O PDF juntado mantém os marcadores e os metadados dos arquivos originais.",
           "q4": "Posso juntar PDFs protegidos por senha?",
-          "a4": "Não diretamente. Remova a senha antes em Desbloquear e proteger PDF, usando a senha que você já sabe, e depois junte a cópia desbloqueada."
+          "a4": "Não diretamente. Remova a senha antes em Desbloquear PDF, usando a senha que você já sabe, e depois junte a cópia desbloqueada."
         }
       },
       "split": {
@@ -205,20 +205,52 @@
           "a4": "Não. As páginas são extraídas no seu navegador e o PDF nunca sai do seu dispositivo. Depois da primeira visita, também funciona off-line."
         }
       },
-      "security": {
-        "step1": "Escolha desbloquear, proteger ou remover informações ocultas e selecione seu PDF.",
-        "step2": "Digite a senha atual quando necessário. Para proteger um arquivo, digite e confirme uma nova senha.",
-        "step3": "Processe o documento e baixe o PDF resultante.",
-        "limitation": "Desbloquear exige a senha quando o documento tiver uma; esta ferramenta não recupera senhas esquecidas. Guarde qualquer senha nova em um lugar seguro.",
+      "unlock": {
+        "step1": "Escolha o PDF protegido por senha.",
+        "step2": "Digite a senha atual.",
+        "step3": "Desbloqueie o PDF e baixe a cópia.",
+        "limitation": "Você precisa da senha se o PDF pedir uma; esta ferramenta não recupera senhas esquecidas. Desbloqueie apenas documentos para os quais você tem permissão.",
         "faq": {
           "q1": "Posso remover a senha de um PDF?",
           "a1": "Sim, se você souber a senha. Digite a senha atual e o Paperwork salva uma cópia sem proteção. Ele não recupera nem contorna senhas esquecidas.",
-          "q2": "Como protejo um PDF com senha?",
-          "a2": "Escolha Proteger PDF, digite uma nova senha duas vezes e baixe a cópia protegida. Quem abrir o arquivo vai precisar da senha, então guarde-a em um lugar seguro.",
-          "q3": "O que faz a remoção de informações ocultas?",
-          "a3": "Ela salva uma cópia sem propriedades do documento, metadados XMP, marcadores, tags, scripts e anexos, que podem revelar mais do que você pretende. O conteúdo das páginas, os links e os campos de formulário são mantidos.",
+          "q2": "E se eu não souber a senha?",
+          "a2": "Veja a mensagem que veio com o arquivo: bancos e empresas costumam explicar como a senha é formada. Se não encontrar, peça uma nova cópia a quem enviou.",
+          "q3": "O PDF abre, mas não me deixa imprimir nem copiar. Posso desbloquear?",
+          "a3": "Esse arquivo tem restrições definidas por uma senha do proprietário. Tente desbloquear com o campo de senha vazio. Se não funcionar, você precisa da senha do proprietário.",
           "q4": "Minha senha é enviada para algum lugar?",
           "a4": "Não. Sua senha e seu PDF são usados apenas dentro do navegador, no seu dispositivo."
+        }
+      },
+      "protect": {
+        "step1": "Escolha o PDF que você quer proteger.",
+        "step2": "Digite uma nova senha e confirme. Se o PDF já tiver senha, digite-a também.",
+        "step3": "Proteja o PDF e baixe a cópia.",
+        "limitation": "O Paperwork não recupera senhas esquecidas. Guarde a senha em um lugar seguro e mantenha o arquivo original.",
+        "faq": {
+          "q1": "Como protejo um PDF com senha?",
+          "a1": "Escolha seu PDF, digite uma nova senha duas vezes e baixe a cópia protegida. Quem abrir o arquivo vai precisar da senha.",
+          "q2": "Como é uma boa senha para PDF?",
+          "a2": "Longa, como quatro ou cinco palavras sem relação entre si. Evite aniversários e números de telefone, e envie a senha separada do arquivo.",
+          "q3": "Posso trocar a senha de um PDF?",
+          "a3": "Sim. Escolha o PDF protegido, digite a senha atual e defina uma nova. As cópias que você já compartilhou continuam com a senha antiga.",
+          "q4": "Minha senha é enviada para algum lugar?",
+          "a4": "Não. Sua senha e seu PDF são usados apenas dentro do navegador, no seu dispositivo."
+        }
+      },
+      "removeMetadata": {
+        "step1": "Escolha o PDF que você quer limpar.",
+        "step2": "Se o PDF tiver senha, digite-a.",
+        "step3": "Remova as informações ocultas e baixe a cópia.",
+        "limitation": "Tudo o que está visível nas páginas é mantido. Para remover texto, use Tarjar PDF. A cópia não tem senha, mesmo que o original tenha.",
+        "faq": {
+          "q1": "O que faz a remoção de informações ocultas?",
+          "a1": "Ela salva uma cópia sem propriedades do documento, metadados XMP, marcadores, tags, scripts e anexos, que podem revelar mais do que você pretende. O conteúdo das páginas, os links e os campos de formulário são mantidos.",
+          "q2": "Quais metadados um PDF pode conter?",
+          "a2": "Muitas vezes, o nome do autor, o título, o aplicativo que criou o arquivo e as datas de criação e alteração.",
+          "q3": "A aparência das páginas muda?",
+          "a3": "Não. Mas os marcadores e as tags de acessibilidade, que ajudam leitores de tela, são removidos, então guarde o original.",
+          "q4": "Meus arquivos são enviados quando removo metadados?",
+          "a4": "Não. Tudo acontece no seu navegador e o PDF nunca sai do seu dispositivo. Depois da primeira visita, também funciona off-line."
         }
       },
       "redact": {
@@ -308,6 +340,15 @@
     "title": "Ferramentas de PDF do dia a dia, direto no navegador",
     "titleApp": "Ferramentas de PDF do dia a dia, direto no seu aparelho",
     "subtitle": "Organize, junte, divida, comprima, assine e anote PDFs. Sem cadastro."
+  },
+  "toolFilter": {
+    "label": "Filtrar ferramentas",
+    "all": "Todas",
+    "organize": "Organizar",
+    "optimize": "Otimizar",
+    "convert": "Converter",
+    "edit": "Editar",
+    "security": "Segurança"
   },
   "common": {
     "custom": "Personalizado",
@@ -663,29 +704,36 @@
       }
     },
     "security": {
-      "title": "Desbloquear e proteger PDF",
-      "description": "Remova a senha de um PDF, adicione proteção por senha ou remova informações ocultas.",
-      "unlock": "Desbloquear PDF",
-      "protect": "Proteger PDF",
-      "clean": "Remover informações ocultas",
-      "unlockHint": "Digite a senha atual para salvar uma cópia sem proteção por senha.",
-      "protectHint": "Defina uma senha que será exigida para abrir o PDF. Guarde-a em um lugar seguro.",
-      "cleanHint": "Salve uma cópia sem propriedades do documento, metadados XMP, marcadores, tags, scripts ou anexos. O conteúdo das páginas, os links e os campos de formulário são mantidos. Se o PDF tiver senha, digite-a; a cópia não será protegida por senha.",
       "currentPassword": "Senha atual",
       "currentHint": "Deixe vazio se o PDF abrir sem senha.",
       "newPassword": "Nova senha",
       "confirmPassword": "Confirme a nova senha",
       "mismatch": "As senhas não coincidem.",
       "weakPassword": "Senhas curtas são fáceis de adivinhar. Use pelo menos {{count}} caracteres.",
-      "unlockSuccess": "Seu PDF está pronto, sem proteção por senha.",
-      "protectSuccess": "Seu PDF protegido por senha está pronto.",
-      "cleanSuccess": "Seu PDF está pronto, sem informações ocultas.",
       "errors": {
         "password": "A senha está incorreta. Tente novamente.",
         "invalid": "Não foi possível abrir este arquivo. Ele pode estar danificado ou não ser um PDF.",
         "failed": "Não foi possível alterar a proteção por senha. Tente a senha do proprietário se este PDF tiver restrições de edição.",
         "emptyPassword": "Digite uma senha de até 127 bytes UTF-8, sem caracteres nulos."
       }
+    },
+    "unlock": {
+      "title": "Desbloquear PDF",
+      "description": "Remova a senha de um PDF que você consegue abrir.",
+      "hint": "Digite a senha atual para salvar uma cópia sem proteção por senha.",
+      "success": "Seu PDF está pronto, sem proteção por senha."
+    },
+    "protect": {
+      "title": "Proteger PDF",
+      "description": "Adicione uma senha exigida para abrir o PDF.",
+      "hint": "Defina uma senha que será exigida para abrir o PDF. Guarde-a em um lugar seguro.",
+      "success": "Seu PDF protegido por senha está pronto."
+    },
+    "removeMetadata": {
+      "title": "Remover informações ocultas",
+      "description": "Remova metadados, marcadores e anexos de um PDF.",
+      "hint": "Salve uma cópia sem propriedades do documento, metadados XMP, marcadores, tags, scripts ou anexos. O conteúdo das páginas, os links e os campos de formulário são mantidos. Se o PDF tiver senha, digite-a; a cópia não será protegida por senha.",
+      "success": "Seu PDF está pronto, sem informações ocultas."
     }
   },
   "feedback": {
@@ -716,6 +764,13 @@
       "improved": "Melhorado"
     },
     "entries": {
+      "securityTools": {
+        "title": "Ferramentas separadas para senhas e informações ocultas",
+        "items": {
+          "passwords": "Desbloquear PDF e Proteger PDF agora são ferramentas separadas, para você ir direto à que precisa.",
+          "metadata": "Remover informações ocultas tem uma página própria para apagar metadados, marcadores e anexos."
+        }
+      },
       "pageTools": {
         "title": "Girar, excluir e extrair páginas",
         "items": {
@@ -930,9 +985,17 @@
       "title": "Extrair páginas de um PDF — Paperwork",
       "description": "Escolha as páginas de que precisa e salve em um novo PDF, direto no navegador. Grátis, sem cadastro, e seus arquivos ficam no seu dispositivo."
     },
-    "security": {
-      "title": "Desbloquear e proteger PDF — Paperwork",
-      "description": "Remova uma senha de PDF que você sabe ou adicione proteção por senha no navegador. Seus documentos ficam no seu dispositivo."
+    "unlock": {
+      "title": "Desbloquear PDF: remova uma senha que você sabe — Paperwork",
+      "description": "Salve uma cópia do PDF que abre sem senha. Grátis e no navegador. O arquivo e a senha ficam no seu dispositivo."
+    },
+    "protect": {
+      "title": "Proteger PDF com senha — Paperwork",
+      "description": "Coloque senha em um PDF direto no navegador. Grátis e sem cadastro. O arquivo e a senha nunca saem do seu dispositivo."
+    },
+    "removeMetadata": {
+      "title": "Remover metadados de um PDF — Paperwork",
+      "description": "Remova autor, datas, marcadores, anexos e outras informações ocultas de um PDF. Grátis, no navegador e sem upload."
     },
     "redact": {
       "title": "Tarjar PDF — Paperwork",

@@ -18,8 +18,8 @@
       <stop offset="76%" stop-color="#d1fae5"/>
       <stop offset="100%" stop-color="#6ee7b7"/>
     </linearGradient>
-    <linearGradient id="cast" x1="196" y1="196" x2="452" y2="452" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#022c22" stop-opacity="0.46"/>
+    <linearGradient id="cast" x1="354" y1="354" x2="399" y2="399" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#022c22" stop-opacity="0.18"/>
       <stop offset="100%" stop-color="#022c22" stop-opacity="0"/>
     </linearGradient>
     <filter id="shadow" x="150" y="150" width="374" height="374" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
@@ -27,12 +27,13 @@
     </filter>
   </defs>
   <g clip-path="url(#clip)">
-    <rect width="512" height="512" fill="url(#under)"/>
-    <path d="M0 0 H512 V196 L196 512 H0 V0 Z" fill="url(#paper)"/>
+    <rect width="512" height="512" fill="url(#paper)"/>
+    <path d="M512 196 V512 H196 Z" fill="url(#under)"/>
     <path d="M512 196 L196 512 L286 512 L512 286 Z" fill="url(#cast)"/>
     <g filter="url(#shadow)">
       <path d="M512 196 C428 210 332 200 274 226 C230 246 216 274 206 326 C194 384 208 446 196 512 Z" fill="url(#curl)"/>
     </g>
+    <!-- Centred on the clip edge, so only the inner half shows and no fill peeks out around it -->
+    <rect width="512" height="512" rx="116" stroke="#6ee7b7" stroke-opacity="0.6" stroke-width="14"/>
   </g>
-  <rect x="4" y="4" width="504" height="504" rx="112" stroke="#6ee7b7" stroke-opacity="0.6" stroke-width="6"/>
 </svg>

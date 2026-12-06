@@ -74,7 +74,7 @@
           "q3": "Bleiben Lesezeichen beim Zusammenfügen erhalten?",
           "a3": "Ja. Das zusammengefügte PDF behält die Lesezeichen und Dokument-Metadaten der Originaldateien.",
           "q4": "Kann ich passwortgeschützte PDFs zusammenfügen?",
-          "a4": "Nicht direkt. Entferne das Passwort zuerst in „PDF entsperren und schützen“ mit dem Passwort, das du kennst, und füge dann die entsperrte Kopie zusammen."
+          "a4": "Nicht direkt. Entferne das Passwort zuerst in „PDF entsperren“ mit dem Passwort, das du kennst, und füge dann die entsperrte Kopie zusammen."
         }
       },
       "split": {
@@ -205,20 +205,52 @@
           "a4": "Nein. Die Seiten werden in deinem Browser extrahiert, und dein PDF verlässt nie dein Gerät. Nach dem ersten Besuch funktioniert es auch offline."
         }
       },
-      "security": {
-        "step1": "Wähle Entsperren, Schützen oder Versteckte Informationen entfernen und dann dein PDF.",
-        "step2": "Gib bei Bedarf das aktuelle Passwort ein. Um eine Datei zu schützen, gib ein neues Passwort ein und bestätige es.",
-        "step3": "Verarbeite das Dokument und lade das fertige PDF herunter.",
-        "limitation": "Zum Entsperren brauchst du das Passwort, wenn das Dokument eines hat; dieses Tool stellt vergessene Passwörter nicht wieder her. Bewahre neue Passwörter sicher auf.",
+      "unlock": {
+        "step1": "Wähle das passwortgeschützte PDF.",
+        "step2": "Gib das aktuelle Passwort ein.",
+        "step3": "Entsperre das PDF und lade die Kopie herunter.",
+        "limitation": "Wenn das PDF ein Passwort verlangt, brauchst du es; dieses Tool stellt vergessene Passwörter nicht wieder her. Entsperre nur Dokumente, bei denen du das darfst.",
         "faq": {
           "q1": "Kann ich das Passwort eines PDFs entfernen?",
           "a1": "Ja, wenn du es kennst. Gib das aktuelle Passwort ein, und Paperwork speichert eine Kopie ohne Passwortschutz. Vergessene Passwörter kann es weder wiederherstellen noch umgehen.",
-          "q2": "Wie schütze ich ein PDF mit einem Passwort?",
-          "a2": "Wähle „PDF schützen“, gib zweimal ein neues Passwort ein und lade die geschützte Kopie herunter. Wer sie öffnet, braucht das Passwort, bewahre es also sicher auf.",
-          "q3": "Was bewirkt das Entfernen versteckter Informationen?",
-          "a3": "Es speichert eine Kopie ohne Dokumenteigenschaften, XMP-Metadaten, Lesezeichen, Tags, Skripte und Anhänge, die mehr verraten können als beabsichtigt. Seiteninhalte, Links und Formularfelder bleiben erhalten.",
+          "q2": "Was, wenn ich das Passwort nicht kenne?",
+          "a2": "Sieh in der Nachricht nach, mit der die Datei kam. Banken und Arbeitgeber erklären dort oft, wie sich das Passwort zusammensetzt. Bitte sonst den Absender um eine neue Kopie.",
+          "q3": "Das PDF lässt sich öffnen, aber nicht drucken oder kopieren. Kann ich es entsperren?",
+          "a3": "Eine solche Datei hat Einschränkungen, die mit einem Besitzerpasswort festgelegt wurden. Versuche, sie mit leerem Passwortfeld zu entsperren. Klappt das nicht, brauchst du das Besitzerpasswort.",
           "q4": "Wird mein Passwort irgendwohin gesendet?",
           "a4": "Nein. Dein Passwort und dein PDF werden nur in deinem Browser auf deinem Gerät verwendet."
+        }
+      },
+      "protect": {
+        "step1": "Wähle das PDF, das du schützen möchtest.",
+        "step2": "Gib ein neues Passwort ein und bestätige es. Hat das PDF schon ein Passwort, gib auch dieses ein.",
+        "step3": "Schütze das PDF und lade die Kopie herunter.",
+        "limitation": "Paperwork kann ein vergessenes Passwort nicht wiederherstellen. Bewahre es sicher auf und behalte die Originaldatei.",
+        "faq": {
+          "q1": "Wie schütze ich ein PDF mit einem Passwort?",
+          "a1": "Wähle dein PDF, gib zweimal ein neues Passwort ein und lade die geschützte Kopie herunter. Wer sie öffnet, braucht das Passwort.",
+          "q2": "Was ist ein gutes PDF-Passwort?",
+          "a2": "Ein langes, zum Beispiel vier oder fünf Wörter ohne Zusammenhang. Vermeide Geburtstage und Telefonnummern und sende das Passwort getrennt von der Datei.",
+          "q3": "Kann ich das Passwort eines PDFs ändern?",
+          "a3": "Ja. Wähle das geschützte PDF, gib das aktuelle Passwort ein und lege ein neues fest. Bereits geteilte Kopien behalten das alte Passwort.",
+          "q4": "Wird mein Passwort irgendwohin gesendet?",
+          "a4": "Nein. Dein Passwort und dein PDF werden nur in deinem Browser auf deinem Gerät verwendet."
+        }
+      },
+      "removeMetadata": {
+        "step1": "Wähle das PDF, das du bereinigen möchtest.",
+        "step2": "Hat das PDF ein Passwort, gib es ein.",
+        "step3": "Entferne die versteckten Infos und lade die Kopie herunter.",
+        "limitation": "Alles, was auf den Seiten sichtbar ist, bleibt erhalten. Um Text zu entfernen, nutze „PDF schwärzen“. Die Kopie hat kein Passwort, auch wenn das Original eines hatte.",
+        "faq": {
+          "q1": "Was bewirkt das Entfernen versteckter Informationen?",
+          "a1": "Es speichert eine Kopie ohne Dokumenteigenschaften, XMP-Metadaten, Lesezeichen, Tags, Skripte und Anhänge, die mehr verraten können als beabsichtigt. Seiteninhalte, Links und Formularfelder bleiben erhalten.",
+          "q2": "Welche Metadaten kann ein PDF enthalten?",
+          "a2": "Oft den Namen des Autors, den Titel, die App, mit der die Datei erstellt wurde, und wann sie erstellt und geändert wurde.",
+          "q3": "Sehen die Seiten danach anders aus?",
+          "a3": "Nein. Allerdings werden Lesezeichen und Tags für Barrierefreiheit entfernt, die Screenreadern helfen. Behalte daher das Original.",
+          "q4": "Werden meine Dateien beim Entfernen von Metadaten hochgeladen?",
+          "a4": "Nein. Alles passiert in deinem Browser, und dein PDF verlässt nie dein Gerät. Nach dem ersten Besuch funktioniert es auch offline."
         }
       },
       "redact": {
@@ -308,6 +340,15 @@
     "title": "PDF-Tools für jeden Tag, direkt in deinem Browser",
     "titleApp": "PDF-Tools für jeden Tag, direkt auf deinem Gerät",
     "subtitle": "PDFs ordnen, zusammenfügen, teilen, komprimieren, unterschreiben und kommentieren. Ohne Anmeldung."
+  },
+  "toolFilter": {
+    "label": "Tools filtern",
+    "all": "Alle",
+    "organize": "Ordnen",
+    "optimize": "Optimieren",
+    "convert": "Umwandeln",
+    "edit": "Bearbeiten",
+    "security": "Sicherheit"
   },
   "common": {
     "custom": "Benutzerdefiniert",
@@ -663,29 +704,36 @@
       }
     },
     "security": {
-      "title": "PDF entsperren und schützen",
-      "description": "PDF-Passwort entfernen, Passwortschutz hinzufügen oder versteckte Informationen entfernen.",
-      "unlock": "PDF entsperren",
-      "protect": "PDF schützen",
-      "clean": "Versteckte Infos entfernen",
-      "unlockHint": "Gib das aktuelle Passwort ein, um eine Kopie ohne Passwortschutz zu speichern.",
-      "protectHint": "Lege ein Passwort fest, das zum Öffnen des PDFs nötig ist. Bewahre es sicher auf.",
-      "cleanHint": "Eine Kopie ohne Dokumenteigenschaften, XMP-Metadaten, Lesezeichen, Tags, Skripte oder Anhänge speichern. Seiteninhalte, Links und Formularfelder bleiben erhalten. Hat das PDF ein Passwort, gib es ein; die Kopie ist dann nicht passwortgeschützt.",
       "currentPassword": "Aktuelles Passwort",
       "currentHint": "Leer lassen, wenn sich das PDF ohne Passwort öffnet.",
       "newPassword": "Neues Passwort",
       "confirmPassword": "Neues Passwort bestätigen",
       "mismatch": "Die Passwörter stimmen nicht überein.",
       "weakPassword": "Kurze Passwörter sind leicht zu erraten. Verwende mindestens {{count}} Zeichen.",
-      "unlockSuccess": "Dein PDF ist ohne Passwortschutz bereit.",
-      "protectSuccess": "Dein passwortgeschütztes PDF ist bereit.",
-      "cleanSuccess": "Dein PDF ist ohne versteckte Informationen bereit.",
       "errors": {
         "password": "Das Passwort ist falsch. Bitte versuche es erneut.",
         "invalid": "Diese Datei konnte nicht geöffnet werden. Sie ist möglicherweise beschädigt oder kein PDF.",
         "failed": "Der Passwortschutz konnte nicht geändert werden. Versuche das Besitzerpasswort, falls dieses PDF Bearbeitungseinschränkungen hat.",
         "emptyPassword": "Gib ein Passwort mit höchstens 127 UTF-8-Bytes und ohne Nullzeichen ein."
       }
+    },
+    "unlock": {
+      "title": "PDF entsperren",
+      "description": "Das Passwort eines PDFs entfernen, das du öffnen kannst.",
+      "hint": "Gib das aktuelle Passwort ein, um eine Kopie ohne Passwortschutz zu speichern.",
+      "success": "Dein PDF ist ohne Passwortschutz bereit."
+    },
+    "protect": {
+      "title": "PDF schützen",
+      "description": "Ein Passwort festlegen, das zum Öffnen des PDFs nötig ist.",
+      "hint": "Lege ein Passwort fest, das zum Öffnen des PDFs nötig ist. Bewahre es sicher auf.",
+      "success": "Dein passwortgeschütztes PDF ist bereit."
+    },
+    "removeMetadata": {
+      "title": "Versteckte Infos entfernen",
+      "description": "Metadaten, Lesezeichen und Anhänge aus einem PDF entfernen.",
+      "hint": "Eine Kopie ohne Dokumenteigenschaften, XMP-Metadaten, Lesezeichen, Tags, Skripte oder Anhänge speichern. Seiteninhalte, Links und Formularfelder bleiben erhalten. Hat das PDF ein Passwort, gib es ein; die Kopie ist dann nicht passwortgeschützt.",
+      "success": "Dein PDF ist ohne versteckte Informationen bereit."
     }
   },
   "feedback": {
@@ -716,6 +764,13 @@
       "improved": "Verbessert"
     },
     "entries": {
+      "securityTools": {
+        "title": "Eigene Tools für Passwörter und versteckte Infos",
+        "items": {
+          "passwords": "„PDF entsperren“ und „PDF schützen“ sind jetzt getrennte Tools, damit du direkt zum richtigen kommst.",
+          "metadata": "„Versteckte Infos entfernen“ hat eine eigene Seite, auf der du Metadaten, Lesezeichen und Anhänge entfernst."
+        }
+      },
       "pageTools": {
         "title": "Seiten drehen, löschen und extrahieren",
         "items": {
@@ -930,9 +985,17 @@
       "title": "Seiten aus PDF extrahieren — Paperwork",
       "description": "Wähle die benötigten Seiten und speichere sie direkt im Browser als neues PDF. Kostenlos, ohne Anmeldung, und deine Dateien bleiben auf deinem Gerät."
     },
-    "security": {
-      "title": "PDF entsperren und schützen — Paperwork",
-      "description": "Ein bekanntes PDF-Passwort entfernen oder im Browser einen Passwortschutz hinzufügen. Deine Dokumente bleiben auf deinem Gerät."
+    "unlock": {
+      "title": "PDF entsperren: bekanntes Passwort entfernen — Paperwork",
+      "description": "Speichere eine Kopie deines PDFs, die sich ohne Passwort öffnet. Kostenlos im Browser. Datei und Passwort bleiben auf deinem Gerät."
+    },
+    "protect": {
+      "title": "PDF schützen: Passwort hinzufügen — Paperwork",
+      "description": "Schütze ein PDF im Browser mit einem Passwort. Kostenlos, ohne Anmeldung. Datei und Passwort verlassen nie dein Gerät."
+    },
+    "removeMetadata": {
+      "title": "Metadaten aus PDF entfernen — Paperwork",
+      "description": "Entferne Autor, Datumsangaben, Lesezeichen, Anhänge und andere versteckte Informationen aus einem PDF. Kostenlos im Browser, ohne Upload."
     },
     "redact": {
       "title": "PDF schwärzen — Paperwork",

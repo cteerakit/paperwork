@@ -29,6 +29,8 @@ describes exactly this; update it whenever an event or column changes.
 | `blob6` | Country (from Cloudflare) |
 | `double1` | Count (1, or the number of files) |
 
+Until December 2026, `unlock`, `protect` and `removeMetadata` were one tool, counted as `security`.
+
 Only append columns; never reorder them, or old rows change meaning.
 
 ## Setup

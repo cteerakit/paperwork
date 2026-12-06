@@ -2,6 +2,7 @@ import { FileText } from "lucide-react"
 import { useEffect, useSyncExternalStore } from "react"
 import { useTranslation } from "react-i18next"
 import { useSearchParams } from "react-router"
+import { ToolFilter, useToolFilter } from "@/components/ToolFilter"
 import { Link, useNavigate } from "@/lib/routing"
 import { useFormat } from "@/hooks/useFormat"
 import { track } from "@/lib/analytics"
@@ -19,6 +20,7 @@ export function Open() {
   const { t } = useTranslation()
   const { bytes: formatBytes } = useFormat()
   const navigate = useNavigate()
+  const [filter, setFilter] = useToolFilter()
   const [params] = useSearchParams()
   const files = useSyncExternalStore(subscribeHandoff, peekHandoff)
   const shared = params.has("shared")
@@ -58,8 +60,12 @@ export function Open() {
         </ul>
       )}
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {TOOLS.filter(({ fromImages }) => !fromImages).map(({ id, path, icon: Icon, accent }) => (
+      <ToolFilter value={filter} onChange={setFilter} />
+
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {TOOLS.filter(
+          ({ fromImages, category }) => !fromImages && (filter === "all" || category === filter)
+        ).map(({ id, path, icon: Icon, accent }) => (
           <button
             key={id}
             type="button"

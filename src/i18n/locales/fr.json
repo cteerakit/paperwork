@@ -74,7 +74,7 @@
           "q3": "Les signets sont-ils conservés lors de la fusion ?",
           "a3": "Oui. Le PDF fusionné conserve les signets et les métadonnées des fichiers d’origine.",
           "q4": "Puis-je fusionner des PDF protégés par mot de passe ?",
-          "a4": "Pas directement. Supprimez d’abord le mot de passe dans Déverrouiller et protéger un PDF, avec le mot de passe que vous connaissez, puis fusionnez la copie déverrouillée."
+          "a4": "Pas directement. Supprimez d’abord le mot de passe dans Déverrouiller un PDF, avec le mot de passe que vous connaissez, puis fusionnez la copie déverrouillée."
         }
       },
       "split": {
@@ -205,20 +205,52 @@
           "a4": "Non. Les pages sont extraites dans votre navigateur et votre PDF ne quitte jamais votre appareil. Après votre première visite, cela fonctionne aussi hors ligne."
         }
       },
-      "security": {
-        "step1": "Choisissez déverrouiller, protéger ou supprimer les informations cachées, puis sélectionnez votre PDF.",
-        "step2": "Saisissez le mot de passe actuel si nécessaire. Pour protéger un fichier, saisissez et confirmez un nouveau mot de passe.",
-        "step3": "Traitez le document et téléchargez le PDF obtenu.",
-        "limitation": "Le déverrouillage nécessite le mot de passe lorsque le document en a un ; cet outil ne récupère pas les mots de passe oubliés. Conservez tout nouveau mot de passe en lieu sûr.",
+      "unlock": {
+        "step1": "Choisissez le PDF protégé par mot de passe.",
+        "step2": "Saisissez son mot de passe actuel.",
+        "step3": "Déverrouillez le PDF et téléchargez la copie.",
+        "limitation": "Le mot de passe est nécessaire si le PDF en demande un ; cet outil ne récupère pas les mots de passe oubliés. Ne déverrouillez que les documents que vous avez le droit de déverrouiller.",
         "faq": {
           "q1": "Puis-je supprimer le mot de passe d’un PDF ?",
           "a1": "Oui, si vous le connaissez. Saisissez le mot de passe actuel et Paperwork enregistre une copie sans protection. Il ne peut ni récupérer ni contourner un mot de passe oublié.",
-          "q2": "Comment protéger un PDF par mot de passe ?",
-          "a2": "Choisissez Protéger, saisissez deux fois un nouveau mot de passe et téléchargez la copie protégée. Il faudra ce mot de passe pour l’ouvrir : conservez-le en lieu sûr.",
-          "q3": "À quoi sert la suppression des informations cachées ?",
-          "a3": "Elle enregistre une copie sans propriétés du document, métadonnées XMP, signets, balises, scripts ni pièces jointes, qui peuvent en révéler plus que prévu. Le contenu des pages, les liens et les champs de formulaire sont conservés.",
+          "q2": "Que faire si je ne connais pas le mot de passe ?",
+          "a2": "Consultez le message qui accompagnait le fichier : les banques et les employeurs y expliquent souvent comment le mot de passe est formé. Sinon, demandez une nouvelle copie à l’expéditeur.",
+          "q3": "Le PDF s’ouvre, mais je ne peux ni l’imprimer ni le copier. Puis-je le déverrouiller ?",
+          "a3": "Ce fichier a des restrictions définies par un mot de passe propriétaire. Essayez de le déverrouiller en laissant le champ du mot de passe vide. Si cela ne marche pas, il vous faut le mot de passe propriétaire.",
           "q4": "Mon mot de passe est-il envoyé quelque part ?",
           "a4": "Non. Votre mot de passe et votre PDF ne sont utilisés que dans votre navigateur, sur votre appareil."
+        }
+      },
+      "protect": {
+        "step1": "Choisissez le PDF à protéger.",
+        "step2": "Saisissez un nouveau mot de passe et confirmez-le. Si le PDF en a déjà un, saisissez-le aussi.",
+        "step3": "Protégez le PDF et téléchargez la copie.",
+        "limitation": "Paperwork ne peut pas récupérer un mot de passe oublié. Conservez-le en lieu sûr et gardez le fichier d’origine.",
+        "faq": {
+          "q1": "Comment protéger un PDF par mot de passe ?",
+          "a1": "Choisissez votre PDF, saisissez deux fois un nouveau mot de passe et téléchargez la copie protégée. Il faudra ce mot de passe pour l’ouvrir.",
+          "q2": "Qu’est-ce qu’un bon mot de passe pour un PDF ?",
+          "a2": "Un mot de passe long, par exemple quatre ou cinq mots sans lien entre eux. Évitez les dates de naissance et les numéros de téléphone, et envoyez le mot de passe séparément du fichier.",
+          "q3": "Puis-je changer le mot de passe d’un PDF ?",
+          "a3": "Oui. Choisissez le PDF protégé, saisissez son mot de passe actuel et définissez-en un nouveau. Les copies déjà partagées gardent l’ancien mot de passe.",
+          "q4": "Mon mot de passe est-il envoyé quelque part ?",
+          "a4": "Non. Votre mot de passe et votre PDF ne sont utilisés que dans votre navigateur, sur votre appareil."
+        }
+      },
+      "removeMetadata": {
+        "step1": "Choisissez le PDF à nettoyer.",
+        "step2": "Si le PDF a un mot de passe, saisissez-le.",
+        "step3": "Supprimez les infos cachées et téléchargez la copie.",
+        "limitation": "Tout ce qui est visible sur les pages est conservé. Pour supprimer du texte, utilisez l’outil « Caviarder un PDF ». La copie n’a pas de mot de passe, même si l’original en avait un.",
+        "faq": {
+          "q1": "À quoi sert la suppression des informations cachées ?",
+          "a1": "Elle enregistre une copie sans propriétés du document, métadonnées XMP, signets, balises, scripts ni pièces jointes, qui peuvent en révéler plus que prévu. Le contenu des pages, les liens et les champs de formulaire sont conservés.",
+          "q2": "Quelles métadonnées un PDF peut-il contenir ?",
+          "a2": "Souvent le nom de l’auteur, le titre, l’application qui a créé le fichier et les dates de création et de modification.",
+          "q3": "L’aspect des pages change-t-il ?",
+          "a3": "Non. Mais les signets et les balises d’accessibilité, qui aident les lecteurs d’écran, sont supprimés : conservez donc l’original.",
+          "q4": "Mes fichiers sont-ils envoyés quand je supprime les métadonnées ?",
+          "a4": "Non. Tout se passe dans votre navigateur et votre PDF ne quitte jamais votre appareil. Après votre première visite, cela fonctionne aussi hors ligne."
         }
       },
       "redact": {
@@ -308,6 +340,15 @@
     "title": "Des outils PDF du quotidien, directement dans votre navigateur",
     "titleApp": "Des outils PDF du quotidien, directement sur votre appareil",
     "subtitle": "Organisez, fusionnez, divisez, compressez, signez et annotez vos PDF. Sans inscription."
+  },
+  "toolFilter": {
+    "label": "Filtrer les outils",
+    "all": "Tous",
+    "organize": "Organiser",
+    "optimize": "Optimiser",
+    "convert": "Convertir",
+    "edit": "Modifier",
+    "security": "Sécurité"
   },
   "common": {
     "custom": "Personnalisé",
@@ -663,29 +704,36 @@
       }
     },
     "security": {
-      "title": "Déverrouiller et protéger un PDF",
-      "description": "Supprimez le mot de passe d’un PDF, ajoutez une protection par mot de passe ou supprimez les informations cachées.",
-      "unlock": "Déverrouiller",
-      "protect": "Protéger",
-      "clean": "Supprimer les infos cachées",
-      "unlockHint": "Saisissez le mot de passe actuel pour enregistrer une copie sans protection.",
-      "protectHint": "Définissez un mot de passe qui sera demandé pour ouvrir le PDF. Conservez-le en lieu sûr.",
-      "cleanHint": "Enregistrez une copie sans propriétés du document, métadonnées XMP, signets, balises, scripts ni pièces jointes. Le contenu des pages, les liens et les champs de formulaire sont conservés. Si le PDF a un mot de passe, saisissez-le ; la copie ne sera pas protégée.",
       "currentPassword": "Mot de passe actuel",
       "currentHint": "Laissez vide si le PDF s’ouvre sans mot de passe.",
       "newPassword": "Nouveau mot de passe",
       "confirmPassword": "Confirmer le nouveau mot de passe",
       "mismatch": "Les mots de passe ne correspondent pas.",
       "weakPassword": "Les mots de passe courts sont faciles à deviner. Utilisez au moins {{count}} caractères.",
-      "unlockSuccess": "Votre PDF est prêt, sans protection par mot de passe.",
-      "protectSuccess": "Votre PDF protégé par mot de passe est prêt.",
-      "cleanSuccess": "Votre PDF est prêt, sans informations cachées.",
       "errors": {
         "password": "Le mot de passe est incorrect. Veuillez réessayer.",
         "invalid": "Impossible d’ouvrir ce fichier. Il est peut-être endommagé ou n’est pas un PDF.",
         "failed": "Impossible de modifier la protection par mot de passe. Essayez le mot de passe propriétaire si ce PDF a des restrictions de modification.",
         "emptyPassword": "Saisissez un mot de passe de 127 octets UTF-8 au maximum, sans caractère nul."
       }
+    },
+    "unlock": {
+      "title": "Déverrouiller un PDF",
+      "description": "Supprimez le mot de passe d’un PDF que vous pouvez ouvrir.",
+      "hint": "Saisissez le mot de passe actuel pour enregistrer une copie sans protection.",
+      "success": "Votre PDF est prêt, sans protection par mot de passe."
+    },
+    "protect": {
+      "title": "Protéger un PDF",
+      "description": "Ajoutez un mot de passe nécessaire pour ouvrir le PDF.",
+      "hint": "Définissez un mot de passe qui sera demandé pour ouvrir le PDF. Conservez-le en lieu sûr.",
+      "success": "Votre PDF protégé par mot de passe est prêt."
+    },
+    "removeMetadata": {
+      "title": "Supprimer les infos cachées",
+      "description": "Supprimez les métadonnées, les signets et les pièces jointes d’un PDF.",
+      "hint": "Enregistrez une copie sans propriétés du document, métadonnées XMP, signets, balises, scripts ni pièces jointes. Le contenu des pages, les liens et les champs de formulaire sont conservés. Si le PDF a un mot de passe, saisissez-le ; la copie ne sera pas protégée.",
+      "success": "Votre PDF est prêt, sans informations cachées."
     }
   },
   "feedback": {
@@ -716,6 +764,13 @@
       "improved": "Amélioré"
     },
     "entries": {
+      "securityTools": {
+        "title": "Des outils distincts pour les mots de passe et les infos cachées",
+        "items": {
+          "passwords": "Déverrouiller un PDF et Protéger un PDF sont désormais deux outils distincts, pour aller droit au but.",
+          "metadata": "Supprimer les infos cachées a sa propre page pour effacer les métadonnées, les signets et les pièces jointes."
+        }
+      },
       "pageTools": {
         "title": "Faire pivoter, supprimer et extraire des pages",
         "items": {
@@ -930,9 +985,17 @@
       "title": "Extraire des pages d’un PDF — Paperwork",
       "description": "Choisissez les pages utiles et enregistrez-les dans un nouveau PDF, dans votre navigateur. Gratuit, sans inscription, et vos fichiers restent sur votre appareil."
     },
-    "security": {
-      "title": "Déverrouiller et protéger un PDF — Paperwork",
-      "description": "Supprimez un mot de passe PDF que vous connaissez ou ajoutez une protection par mot de passe dans votre navigateur. Vos documents restent sur votre appareil."
+    "unlock": {
+      "title": "Déverrouiller un PDF : supprimer un mot de passe connu — Paperwork",
+      "description": "Enregistrez une copie de votre PDF qui s’ouvre sans mot de passe. Gratuit, dans votre navigateur. Fichier et mot de passe restent sur votre appareil."
+    },
+    "protect": {
+      "title": "Protéger un PDF par mot de passe — Paperwork",
+      "description": "Ajoutez un mot de passe à un PDF dans votre navigateur. Gratuit, sans inscription. Fichier et mot de passe ne quittent jamais votre appareil."
+    },
+    "removeMetadata": {
+      "title": "Supprimer les métadonnées d’un PDF — Paperwork",
+      "description": "Supprimez l’auteur, les dates, les signets, les pièces jointes et les autres informations cachées d’un PDF. Gratuit, dans votre navigateur, sans envoi."
     },
     "redact": {
       "title": "Caviarder un PDF — Paperwork",

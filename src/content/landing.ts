@@ -122,7 +122,7 @@ export const LANDING: Record<string, ArticleBody> = {
         title: "If it’s still too large",
         paragraphs: [
           "Use Split PDF to send the document in two or three emails, or only the pages that matter.",
-          "You could also share a link from a cloud drive. For a confidential document, add a password in Unlock and protect PDF first, and send the password separately.",
+          "You could also share a link from a cloud drive. For a confidential document, add a password in Protect PDF first, and send the password separately.",
         ],
       },
     ],
@@ -242,53 +242,6 @@ export const LANDING: Record<string, ArticleBody> = {
         question: "Can someone move my signature after I save?",
         answer:
           "The signature becomes part of the page instead of a loose annotation. Like any visible signature, though, someone with PDF editing software could still alter the file.",
-      },
-    ],
-  },
-
-  "/remove-password-from-pdf": {
-    intro:
-      "Bank statements and payslips often arrive locked. If you know the password, you can save a copy that opens without it.",
-    steps: {
-      title: "How to remove a password from a PDF",
-      items: [
-        "Keep Unlock PDF selected and choose the protected file.",
-        "Enter the current password.",
-        "Choose Unlock PDF.",
-        "Download the copy and check that it opens without a password.",
-      ],
-    },
-    sections: [
-      {
-        title: "You need the password",
-        paragraphs: [
-          "Paperwork opens the file with the password you enter, the same way a PDF reader does, then saves an unprotected copy. It doesn’t guess, crack or recover passwords.",
-          "Don’t have it? Look in the email or letter that came with the file, since banks and employers often explain how the password is formed. Otherwise, ask the sender for a new copy. Only unlock documents you’re allowed to.",
-        ],
-      },
-      {
-        title: "Before you store the unlocked copy",
-        paragraphs: [
-          "Anyone who gets the new file can open it. Keep it somewhere protected, such as an encrypted disk or a password manager that stores files, and keep the original too.",
-          "Want a password that’s easier to remember instead? Choose Protect PDF, enter the current password, and set a new one.",
-        ],
-      },
-    ],
-    faq: [
-      {
-        question: "The PDF opens without a password but won’t let me print or copy. Can this help?",
-        answer:
-          "Such a file has editing restrictions set by an owner password. Try it with the password field empty. If that fails, you need the owner password.",
-      },
-      {
-        question: "Is it safe to enter my password here?",
-        answer:
-          "The password is used inside your browser to open the file. It isn’t sent to Paperwork or saved.",
-      },
-      {
-        question: "Does unlocking change the document?",
-        answer:
-          "The pages stay the same. If the document carries a certificate-based digital signature, saving a new copy can make it invalid, so keep the original.",
       },
     ],
   },
@@ -427,7 +380,7 @@ export const LANDING: Record<string, ArticleBody> = {
       {
         question: "Does the edited PDF contain hidden information about me?",
         answer:
-          "PDFs can carry properties such as an author name. To share a clean copy, open Unlock and protect PDF and choose Remove hidden info.",
+          "PDFs can carry properties such as an author name. To share a clean copy, use Remove hidden info.",
       },
       {
         question: "Do I need to install anything?",

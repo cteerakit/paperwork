@@ -83,7 +83,7 @@ Store checklist:
 
 - **Privacy:** no document data leaves the device. The feedback form (shipped.tools) sends what the
   user types, so declare that in the App Store privacy label and the Play data safety form.
-- **Export compliance (iOS):** the Unlock & Protect tool encrypts PDFs. Answer App Store Connect's
+- **Export compliance (iOS):** the Protect PDF tool encrypts PDFs. Answer App Store Connect's
   encryption questions for that (it typically qualifies for the exemption for encryption of the
   user's own data) and then set `ITSAppUsesNonExemptEncryption` in `ios/App/App/Info.plist` so the
   question isn't asked on every build.

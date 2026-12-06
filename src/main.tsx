@@ -4,6 +4,7 @@ import { BrowserRouter } from "react-router"
 
 import "./index.css"
 import i18n, { i18nReady } from "./i18n"
+import { currentPath } from "@/lib/movedPages"
 import { localizedPath, splitLanguage, type LanguageCode } from "./i18n/languages"
 import App from "./App.tsx"
 import { findArticle } from "@/content/articles"
@@ -24,13 +25,15 @@ await i18nReady
 
 // Unprefixed URLs are English. A visitor who chose another language, or whose browser prefers one,
 // moves to that language's URL before the first render, so the URL and the strings always agree.
-let languageRedirected = false
+// Old addresses of pages that moved are updated at the same time.
+let redirected = false
 {
-  const { language, path } = splitLanguage(location.pathname)
+  const { language, path } = splitLanguage(currentPath(location.pathname))
   const chosen = (i18n.resolvedLanguage ?? language) as LanguageCode
-  if (chosen !== language) {
-    languageRedirected = true
-    history.replaceState(history.state, "", `${localizedPath(path, chosen)}${location.search}${location.hash}`)
+  const target = localizedPath(path, chosen)
+  if (chosen !== language || currentPath(location.pathname) !== location.pathname) {
+    redirected = true
+    history.replaceState(history.state, "", `${target}${location.search}${location.hash}`)
   }
 }
 
@@ -57,8 +60,8 @@ const app = (
 )
 
 // Keep the prerendered DOM intact when it matches the page's language; fall back to a fresh mount
-// when the URL was redirected to another language or the page shipped an empty shell (/open, native app).
-if (root.hasChildNodes() && !languageRedirected) hydrateRoot(root, app)
+// when the URL was redirected or the page shipped an empty shell (/open, native app).
+if (root.hasChildNodes() && !redirected) hydrateRoot(root, app)
 else createRoot(root).render(app)
 
 // The iOS and Android apps: hide the splash screen and match the system bars to the theme.

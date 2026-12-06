@@ -14,31 +14,29 @@ function drawIcon(ctx, size, { fullBleed }) {
     ctx.clip()
   }
 
+  // Paper fills the whole icon, so no emerald bleeds through its antialiased corners
+  const paper = ctx.createLinearGradient(20, 20, 380, 380)
+  paper.addColorStop(0, "#ffffff")
+  paper.addColorStop(1, "#ecfdf5")
+  ctx.fillStyle = paper
+  ctx.fillRect(0, 0, 512, 512)
+
   // Emerald underside revealed by the curl
   const under = ctx.createLinearGradient(180, 180, 512, 512)
   under.addColorStop(0, "#065f46")
   under.addColorStop(0.5, "#059669")
   under.addColorStop(1, "#34d399")
   ctx.fillStyle = under
-  ctx.fillRect(0, 0, 512, 512)
-
-  // Crisp white paper plane with diagonal peel
-  const paper = ctx.createLinearGradient(20, 20, 380, 380)
-  paper.addColorStop(0, "#ffffff")
-  paper.addColorStop(1, "#ecfdf5")
-  ctx.fillStyle = paper
   ctx.beginPath()
-  ctx.moveTo(0, 0)
-  ctx.lineTo(512, 0)
-  ctx.lineTo(512, 196)
+  ctx.moveTo(512, 196)
+  ctx.lineTo(512, 512)
   ctx.lineTo(196, 512)
-  ctx.lineTo(0, 512)
   ctx.closePath()
   ctx.fill()
 
   // Cast shadow onto emerald underside
-  const cast = ctx.createLinearGradient(196, 196, 452, 452)
-  cast.addColorStop(0, "rgba(2, 44, 34, 0.46)")
+  const cast = ctx.createLinearGradient(354, 354, 399, 399)
+  cast.addColorStop(0, "rgba(2, 44, 34, 0.18)")
   cast.addColorStop(1, "rgba(2, 44, 34, 0)")
   ctx.fillStyle = cast
   ctx.beginPath()
@@ -70,19 +68,17 @@ function drawIcon(ctx, size, { fullBleed }) {
   ctx.fill()
   ctx.restore()
 
-  ctx.restore()
-
-  // Crisp subtle border on non-full-bleed squircle icons for light-mode contrast
+  // Crisp subtle border on non-full-bleed squircle icons for light-mode contrast.
+  // Centred on the clip edge, so only the inner half shows and no fill peeks out around it.
   if (!fullBleed) {
-    ctx.save()
-    ctx.scale(s, s)
     ctx.strokeStyle = "rgba(110, 231, 183, 0.6)"
-    ctx.lineWidth = 6
+    ctx.lineWidth = 14
     ctx.beginPath()
-    ctx.roundRect(4, 4, 504, 504, 112)
+    ctx.roundRect(0, 0, 512, 512, 116)
     ctx.stroke()
-    ctx.restore()
   }
+
+  ctx.restore()
 }
 
 for (const [file, size, fullBleed] of [

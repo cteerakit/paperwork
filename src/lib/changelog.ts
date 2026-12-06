@@ -39,6 +39,14 @@ export function groupChangelogByDate(
 /** Newest first. Add new releases at the top, with copy in every locale. */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "securityTools",
+    date: "2026-12-07",
+    items: [
+      { key: "passwords", type: "improved" },
+      { key: "metadata", type: "improved" },
+    ],
+  },
+  {
     id: "pageTools",
     date: "2026-12-07",
     items: [

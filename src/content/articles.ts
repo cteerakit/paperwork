@@ -128,16 +128,6 @@ export const ARTICLES: ArticleInfo[] = [
     name: "Sign PDF free, no account",
   },
   {
-    path: "/remove-password-from-pdf",
-    kind: "landing",
-    tool: "security",
-    title: "Remove a password from a PDF, free — Paperwork",
-    description:
-      "Know the password but tired of typing it? Save a copy of your PDF that opens without one. The file and password stay on your device.",
-    heading: "Remove the password from a PDF",
-    name: "Remove password from PDF",
-  },
-  {
     path: "/jpg-to-pdf",
     kind: "landing",
     tool: "fromImages",
@@ -269,11 +259,25 @@ export const ARTICLES: ArticleInfo[] = [
     "Save only the pages you need as a new PDF on Windows, Mac, iPhone or Android, with page-range examples you can copy."
   ),
   guide(
+    "remove-pdf-password",
+    "unlock",
+    "remove a password from a PDF",
+    "How to remove a PDF password on any device",
+    "Save a copy of a locked PDF that opens without its password on Windows, Mac, iPhone or Android. You need to know the password."
+  ),
+  guide(
     "password-protect-pdf",
-    "security",
+    "protect",
     "password-protect a PDF",
     "How to password-protect a PDF on any device",
     "Require a password to open a PDF on Windows, Mac, iPhone or Android, choose a good one, and share it safely."
+  ),
+  guide(
+    "remove-pdf-metadata",
+    "removeMetadata",
+    "remove metadata from a PDF",
+    "How to remove metadata from a PDF on any device",
+    "Clear the author name, dates, bookmarks and attached files from a PDF on Windows, Mac, iPhone or Android before you share it."
   ),
   guide(
     "redact-pdf",

@@ -3,6 +3,7 @@ import { resolve } from "node:path"
 import { describe, expect, it } from "vitest"
 import { MESSAGES } from "@/i18n/messages"
 import { LANGUAGES } from "@/i18n/languages"
+import { TOOL_CATEGORIES } from "@/tools/registry"
 
 type Tree = { [key: string]: string | Tree }
 
@@ -83,6 +84,10 @@ describe("translations", () => {
       if (hasOne) for (const key of singular) expect(own.includes(key), key).toBe(true)
       else expect(own.filter((k) => k.endsWith("_one"))).toEqual([])
     })
+  })
+
+  it("names every tool category", () => {
+    expect(Object.keys(en.toolFilter)).toEqual(["label", "all", ...TOOL_CATEGORIES])
   })
 
   it("every key used in the code exists", () => {

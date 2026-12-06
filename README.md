@@ -62,6 +62,9 @@ another language or their browser prefers one, in which case it moves to that la
 the first render. Link to plain paths with `Link` and `useNavigate` from `src/lib/routing.tsx`, which
 add the current prefix; ESLint rejects the react-router versions.
 
+When a page moves, add its old path to `src/lib/movedPages.ts` (installed app, offline) and
+`public/_redirects` (web).
+
 ## Landing pages, comparisons and guides
 
 `src/content` holds the English-only articles: `articles.ts` lists them with their titles and

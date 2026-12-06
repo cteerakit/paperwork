@@ -74,6 +74,7 @@ Highest search volume first:
 - [ ] `[claude]` Word / Excel / PowerPoint to PDF
 - [x] `[claude]` Rotate PDF (standalone page — huge volume even if Organize does it)
 - [x] `[claude]` Delete pages / Extract pages (standalone pages)
+- [x] `[claude]` Unlock / Protect / Remove metadata (split from one page; `/remove-password-from-pdf` now redirects to `/unlock`)
 - [ ] `[claude]` Edit PDF text
 - [ ] `[claude]` OCR PDF (searchable PDF, Tesseract in WASM)
 - [ ] `[claude]` PDF to JPG/PNG already exists → add PDF to text, PDF to Excel

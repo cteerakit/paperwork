@@ -535,14 +535,84 @@ export const GUIDES: Record<string, ArticleBody> = {
     ],
   },
 
+  "/guides/remove-pdf-password": {
+    intro:
+      "Bank statements and payslips often arrive locked. If you know the password, you can save a copy that opens without it.",
+    steps: {
+      title: "Remove a password in any browser",
+      items: [
+        "Open Unlock PDF and choose the protected file.",
+        "Enter the current password.",
+        "Choose Unlock PDF.",
+        "Download the copy and check that it opens without a password.",
+      ],
+    },
+    sections: [
+      {
+        title: "You need the password",
+        paragraphs: [
+          "Paperwork opens the file with the password you enter, the same way a PDF reader does, then saves an unprotected copy. It doesn’t guess, crack or recover passwords.",
+          "Don’t have it? Look in the email or letter that came with the file, since banks and employers often explain how the password is formed. Otherwise, ask the sender for a new copy. Only unlock documents you’re allowed to.",
+        ],
+      },
+      {
+        title: "Before you store the unlocked copy",
+        paragraphs: [
+          "Anyone who gets the new file can open it. Keep it somewhere protected, such as an encrypted disk or a password manager that stores files, and keep the original too.",
+          "Want a password that’s easier to remember instead? Open the file in Protect PDF, enter the current password, and set a new one.",
+        ],
+      },
+      {
+        title: "On Windows",
+        paragraphs: [
+          "Use the steps above in your browser. The copy has “unlocked” in its name, so it’s easy to tell from the original.",
+        ],
+      },
+      {
+        title: "On Mac",
+        paragraphs: [
+          "Use the steps above in your browser. To check the result, open the copy in Preview. It shouldn’t ask for a password.",
+        ],
+      },
+      {
+        title: "On iPhone and iPad",
+        paragraphs: [
+          "If the PDF is in an email, save it to the Files app first. Then use the steps above in Safari.",
+        ],
+      },
+      {
+        title: "On Android",
+        paragraphs: [
+          "Download the PDF from your email or bank app first. Then use the steps above in Chrome.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "The PDF opens without a password but won’t let me print or copy. Can this help?",
+        answer:
+          "Such a file has editing restrictions set by an owner password. Try it with the password field empty. If that fails, you need the owner password.",
+      },
+      {
+        question: "Is it safe to enter my password here?",
+        answer:
+          "The password is used inside your browser to open the file. It isn’t sent to Paperwork or saved.",
+      },
+      {
+        question: "Does unlocking change the document?",
+        answer:
+          "The pages stay the same. If the document carries a certificate-based digital signature, saving a new copy can make it invalid, so keep the original.",
+      },
+    ],
+  },
+
   "/guides/password-protect-pdf": {
     intro:
       "A password keeps a PDF closed to people who don’t have it, even if the email goes to the wrong person. How well it works depends on the password you choose.",
     steps: {
       title: "Add a password in any browser",
       items: [
-        "Open Unlock and protect PDF and choose Protect PDF.",
-        "Choose your file.",
+        "Open Protect PDF and choose your file.",
         "Enter a new password, then enter it again to confirm.",
         "Choose Protect PDF and download the protected copy.",
         "Open the copy to check that it asks for the password.",
@@ -590,7 +660,66 @@ export const GUIDES: Record<string, ArticleBody> = {
       {
         question: "How do I change the password later?",
         answer:
-          "Choose Protect PDF again with the protected file, enter the current password, and set a new one. Copies you’ve already sent keep the old password.",
+          "Open the protected file in Protect PDF, enter the current password, and set a new one. Copies you’ve already sent keep the old password.",
+      },
+    ],
+  },
+
+  "/guides/remove-pdf-metadata": {
+    intro:
+      "A PDF can say more than its pages show, such as who wrote it, when, and with which app. Clear that before you publish a file or send it to someone you don’t know.",
+    steps: {
+      title: "Remove metadata in any browser",
+      items: [
+        "Open Remove hidden info and choose your file.",
+        "If the PDF has a password, enter it.",
+        "Choose Remove hidden info.",
+        "Download the copy and share that one, not the original.",
+      ],
+    },
+    sections: [
+      {
+        title: "What is removed and what stays",
+        paragraphs: [
+          "The copy has no document properties, XMP metadata, bookmarks, tags, scripts or attached files. Page content, links and form fields stay.",
+          "Anything you can see on a page stays too, including names in headers and footers. Use Redact PDF to remove text. Check the file name as well, since it can give away a name or a date.",
+        ],
+      },
+      {
+        title: "On Windows",
+        paragraphs: [
+          "Use the steps above in your browser. To check the result, open the copy in a PDF reader that shows document properties and look for an author or title.",
+        ],
+      },
+      {
+        title: "On Mac",
+        paragraphs: [
+          "Use the steps above in your browser. To check the result, open the copy in Preview and choose Tools > Show Inspector.",
+        ],
+      },
+      {
+        title: "On iPhone and iPad",
+        paragraphs: [
+          "Use the steps above in Safari. Share the copy with “cleaned” in its name.",
+        ],
+      },
+      {
+        title: "On Android",
+        paragraphs: [
+          "Use the steps above in Chrome. Share the copy with “cleaned” in its name.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Will the copy still have a password?",
+        answer:
+          "No. If the original had one, the copy opens without it. Add a new password in Protect PDF if you need one.",
+      },
+      {
+        question: "Why keep the original?",
+        answer:
+          "The copy loses its bookmarks and its tags, which help screen readers follow the document. A certificate-based digital signature can also become invalid.",
       },
     ],
   },

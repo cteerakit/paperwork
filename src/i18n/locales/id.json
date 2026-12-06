@@ -74,7 +74,7 @@
           "q3": "Apakah bookmark tetap ada setelah PDF digabungkan?",
           "a3": "Ya. PDF hasil penggabungan tetap menyimpan bookmark dan metadata dokumen dari file aslinya.",
           "q4": "Bisakah saya menggabungkan PDF yang dilindungi kata sandi?",
-          "a4": "Tidak secara langsung. Hapus dulu kata sandinya di Buka kunci dan lindungi PDF dengan kata sandi yang sudah Anda ketahui, lalu gabungkan salinan yang sudah tidak terkunci."
+          "a4": "Tidak secara langsung. Hapus dulu kata sandinya di Buka kunci PDF dengan kata sandi yang sudah Anda ketahui, lalu gabungkan salinan yang sudah tidak terkunci."
         }
       },
       "split": {
@@ -205,20 +205,52 @@
           "a4": "Tidak. Halaman diekstrak di browser Anda dan PDF tidak pernah meninggalkan perangkat Anda. Setelah kunjungan pertama, alat ini juga bisa digunakan offline."
         }
       },
-      "security": {
-        "step1": "Pilih buka kunci, lindungi, atau hapus informasi tersembunyi, lalu pilih PDF Anda.",
-        "step2": "Masukkan kata sandi saat ini jika diperlukan. Untuk melindungi file, masukkan dan konfirmasi kata sandi baru.",
-        "step3": "Proses dokumen dan unduh PDF hasilnya.",
-        "limitation": "Membuka kunci memerlukan kata sandi jika dokumen memilikinya; alat ini tidak memulihkan kata sandi yang terlupa. Simpan kata sandi baru di tempat yang aman.",
+      "unlock": {
+        "step1": "Pilih PDF yang dilindungi kata sandi.",
+        "step2": "Masukkan kata sandinya saat ini.",
+        "step3": "Buka kunci PDF dan unduh salinannya.",
+        "limitation": "Anda memerlukan kata sandi jika PDF memintanya; alat ini tidak memulihkan kata sandi yang terlupa. Buka kunci hanya untuk dokumen yang memang menjadi hak Anda.",
         "faq": {
           "q1": "Bisakah saya menghapus kata sandi dari PDF?",
           "a1": "Bisa, jika Anda mengetahuinya. Masukkan kata sandi saat ini dan Paperwork menyimpan salinan tanpa perlindungan kata sandi. Alat ini tidak bisa memulihkan atau membobol kata sandi yang terlupa.",
-          "q2": "Bagaimana cara melindungi PDF dengan kata sandi?",
-          "a2": "Pilih Lindungi PDF, masukkan kata sandi baru dua kali, lalu unduh salinan yang dilindungi. Siapa pun yang membukanya akan memerlukan kata sandi, jadi simpan di tempat yang aman.",
-          "q3": "Apa fungsi menghapus informasi tersembunyi?",
-          "a3": "Fitur ini menyimpan salinan tanpa properti dokumen, metadata XMP, bookmark, tag, skrip, dan lampiran, yang bisa mengungkap lebih dari yang Anda maksud. Konten halaman, tautan, dan kolom formulir tetap dipertahankan.",
+          "q2": "Bagaimana jika saya tidak tahu kata sandinya?",
+          "a2": "Periksa pesan yang menyertai file, karena bank dan perusahaan sering menjelaskan susunan kata sandinya. Jika tidak ada, minta salinan baru dari pengirim.",
+          "q3": "PDF bisa dibuka, tetapi tidak bisa dicetak atau disalin. Bisakah kuncinya dibuka?",
+          "a3": "File seperti itu memiliki batasan yang ditetapkan dengan kata sandi pemilik. Coba buka kuncinya dengan kolom kata sandi kosong. Jika tidak berhasil, Anda memerlukan kata sandi pemilik.",
           "q4": "Apakah kata sandi saya dikirim ke mana pun?",
           "a4": "Tidak. Kata sandi dan PDF Anda hanya digunakan di dalam browser, di perangkat Anda."
+        }
+      },
+      "protect": {
+        "step1": "Pilih PDF yang ingin Anda lindungi.",
+        "step2": "Masukkan kata sandi baru dan konfirmasikan. Jika PDF sudah memiliki kata sandi, masukkan juga.",
+        "step3": "Lindungi PDF dan unduh salinannya.",
+        "limitation": "Paperwork tidak bisa memulihkan kata sandi yang terlupa. Simpan di tempat yang aman, dan simpan juga file aslinya.",
+        "faq": {
+          "q1": "Bagaimana cara melindungi PDF dengan kata sandi?",
+          "a1": "Pilih PDF Anda, masukkan kata sandi baru dua kali, lalu unduh salinan yang dilindungi. Siapa pun yang membukanya akan memerlukan kata sandi itu.",
+          "q2": "Seperti apa kata sandi PDF yang baik?",
+          "a2": "Yang panjang, misalnya empat atau lima kata yang tidak berkaitan. Hindari tanggal lahir dan nomor telepon, dan kirim kata sandi terpisah dari filenya.",
+          "q3": "Bisakah saya mengganti kata sandi PDF?",
+          "a3": "Bisa. Pilih PDF yang dilindungi, masukkan kata sandi saat ini, lalu tetapkan yang baru. Salinan yang sudah dibagikan tetap memakai kata sandi lama.",
+          "q4": "Apakah kata sandi saya dikirim ke mana pun?",
+          "a4": "Tidak. Kata sandi dan PDF Anda hanya digunakan di dalam browser, di perangkat Anda."
+        }
+      },
+      "removeMetadata": {
+        "step1": "Pilih PDF yang ingin Anda bersihkan.",
+        "step2": "Jika PDF memiliki kata sandi, masukkan.",
+        "step3": "Hapus info tersembunyi dan unduh salinannya.",
+        "limitation": "Semua yang terlihat di halaman tetap ada. Untuk menghapus teks, gunakan Sensor PDF. Salinannya tidak memiliki kata sandi, meskipun file aslinya punya.",
+        "faq": {
+          "q1": "Apa fungsi menghapus informasi tersembunyi?",
+          "a1": "Fitur ini menyimpan salinan tanpa properti dokumen, metadata XMP, bookmark, tag, skrip, dan lampiran, yang bisa mengungkap lebih dari yang Anda maksud. Konten halaman, tautan, dan kolom formulir tetap dipertahankan.",
+          "q2": "Metadata apa saja yang bisa ada di PDF?",
+          "a2": "Sering kali nama penulis, judul, aplikasi pembuat file, serta waktu pembuatan dan perubahannya.",
+          "q3": "Apakah tampilan halaman berubah?",
+          "a3": "Tidak. Namun, bookmark dan tag aksesibilitas yang membantu pembaca layar ikut dihapus, jadi simpan file aslinya.",
+          "q4": "Apakah file saya diunggah saat menghapus metadata?",
+          "a4": "Tidak. Semuanya berlangsung di browser Anda dan PDF tidak pernah meninggalkan perangkat Anda. Setelah kunjungan pertama, alat ini juga bisa digunakan offline."
         }
       },
       "redact": {
@@ -308,6 +340,15 @@
     "title": "Alat PDF sehari-hari, langsung di browser Anda",
     "titleApp": "Alat PDF sehari-hari, langsung di perangkat Anda",
     "subtitle": "Atur, gabungkan, pisahkan, kompres, tanda tangani, dan beri anotasi PDF. Tanpa perlu daftar."
+  },
+  "toolFilter": {
+    "label": "Filter alat",
+    "all": "Semua",
+    "organize": "Atur",
+    "optimize": "Optimalkan",
+    "convert": "Konversi",
+    "edit": "Edit",
+    "security": "Keamanan"
   },
   "common": {
     "custom": "Kustom",
@@ -651,29 +692,36 @@
       }
     },
     "security": {
-      "title": "Buka kunci dan lindungi PDF",
-      "description": "Hapus kata sandi PDF, tambahkan perlindungan kata sandi, atau hapus informasi tersembunyi.",
-      "unlock": "Buka kunci PDF",
-      "protect": "Lindungi PDF",
-      "clean": "Hapus info tersembunyi",
-      "unlockHint": "Masukkan kata sandi saat ini untuk menyimpan salinan tanpa perlindungan kata sandi.",
-      "protectHint": "Tetapkan kata sandi yang akan diminta untuk membuka PDF. Simpan di tempat yang aman.",
-      "cleanHint": "Simpan salinan tanpa properti dokumen, metadata XMP, bookmark, tag, skrip, atau lampiran. Konten halaman, tautan, dan kolom formulir tetap dipertahankan. Jika PDF memiliki kata sandi, masukkan; salinannya tidak akan dilindungi kata sandi.",
       "currentPassword": "Kata sandi saat ini",
       "currentHint": "Kosongkan jika PDF bisa dibuka tanpa kata sandi.",
       "newPassword": "Kata sandi baru",
       "confirmPassword": "Konfirmasi kata sandi baru",
       "mismatch": "Kata sandi tidak cocok.",
       "weakPassword": "Kata sandi pendek mudah ditebak. Gunakan setidaknya {{count}} karakter.",
-      "unlockSuccess": "PDF Anda siap tanpa perlindungan kata sandi.",
-      "protectSuccess": "PDF Anda yang dilindungi kata sandi sudah siap.",
-      "cleanSuccess": "PDF Anda siap tanpa informasi tersembunyi.",
       "errors": {
         "password": "Kata sandi salah. Silakan coba lagi.",
         "invalid": "File ini tidak dapat dibuka. Mungkin file rusak atau bukan PDF.",
         "failed": "Tidak dapat mengubah perlindungan kata sandi. Coba kata sandi pemilik jika PDF ini memiliki batasan pengeditan.",
         "emptyPassword": "Masukkan kata sandi hingga 127 byte UTF-8, tanpa karakter null."
       }
+    },
+    "unlock": {
+      "title": "Buka kunci PDF",
+      "description": "Hapus kata sandi dari PDF yang bisa Anda buka.",
+      "hint": "Masukkan kata sandi saat ini untuk menyimpan salinan tanpa perlindungan kata sandi.",
+      "success": "PDF Anda siap tanpa perlindungan kata sandi."
+    },
+    "protect": {
+      "title": "Lindungi PDF",
+      "description": "Tambahkan kata sandi yang diperlukan untuk membuka PDF.",
+      "hint": "Tetapkan kata sandi yang akan diminta untuk membuka PDF. Simpan di tempat yang aman.",
+      "success": "PDF Anda yang dilindungi kata sandi sudah siap."
+    },
+    "removeMetadata": {
+      "title": "Hapus info tersembunyi",
+      "description": "Hapus metadata, bookmark, dan lampiran dari PDF.",
+      "hint": "Simpan salinan tanpa properti dokumen, metadata XMP, bookmark, tag, skrip, atau lampiran. Konten halaman, tautan, dan kolom formulir tetap dipertahankan. Jika PDF memiliki kata sandi, masukkan; salinannya tidak akan dilindungi kata sandi.",
+      "success": "PDF Anda siap tanpa informasi tersembunyi."
     }
   },
   "feedback": {
@@ -704,6 +752,13 @@
       "improved": "Ditingkatkan"
     },
     "entries": {
+      "securityTools": {
+        "title": "Alat terpisah untuk kata sandi dan info tersembunyi",
+        "items": {
+          "passwords": "Buka kunci PDF dan Lindungi PDF kini menjadi alat terpisah, jadi Anda bisa langsung membuka yang diperlukan.",
+          "metadata": "Hapus info tersembunyi kini punya halaman sendiri untuk menghapus metadata, bookmark, dan lampiran."
+        }
+      },
       "pageTools": {
         "title": "Putar, hapus, dan ekstrak halaman",
         "items": {
@@ -918,9 +973,17 @@
       "title": "Ekstrak halaman dari PDF — Paperwork",
       "description": "Pilih halaman yang Anda perlukan dan simpan sebagai PDF baru, langsung di browser. Gratis, tanpa daftar, dan file tetap di perangkat Anda."
     },
-    "security": {
-      "title": "Buka kunci dan lindungi PDF — Paperwork",
-      "description": "Hapus kata sandi PDF yang Anda ketahui atau tambahkan perlindungan kata sandi di browser. Dokumen tetap di perangkat Anda."
+    "unlock": {
+      "title": "Buka kunci PDF: hapus kata sandi yang Anda ketahui — Paperwork",
+      "description": "Simpan salinan PDF yang terbuka tanpa kata sandi. Gratis, di browser Anda. File dan kata sandi tetap di perangkat Anda."
+    },
+    "protect": {
+      "title": "Lindungi PDF dengan kata sandi — Paperwork",
+      "description": "Beri kata sandi pada PDF langsung di browser. Gratis, tanpa daftar, serta file dan kata sandi tidak pernah meninggalkan perangkat Anda."
+    },
+    "removeMetadata": {
+      "title": "Hapus metadata dari PDF — Paperwork",
+      "description": "Hapus nama penulis, tanggal, bookmark, lampiran, dan informasi tersembunyi lainnya dari PDF. Gratis, di browser, dan tanpa unggah."
     },
     "redact": {
       "title": "Sensor PDF — Paperwork",

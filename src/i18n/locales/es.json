@@ -74,7 +74,7 @@
           "q3": "¿Se conservan los marcadores al unir PDF?",
           "a3": "Sí. El PDF unido conserva los marcadores y los metadatos de los archivos originales.",
           "q4": "¿Puedo unir PDF protegidos con contraseña?",
-          "a4": "No directamente. Primero quita la contraseña en Desbloquear y proteger PDF con la contraseña que ya conoces y después une la copia desbloqueada."
+          "a4": "No directamente. Primero quita la contraseña en Desbloquear PDF con la contraseña que ya conoces y después une la copia desbloqueada."
         }
       },
       "split": {
@@ -205,20 +205,52 @@
           "a4": "No. Las páginas se extraen en tu navegador y el PDF nunca sale de tu dispositivo. Después de tu primera visita, también funciona sin conexión."
         }
       },
-      "security": {
-        "step1": "Elige desbloquear, proteger o quitar información oculta y selecciona tu PDF.",
-        "step2": "Introduce la contraseña actual cuando haga falta. Para proteger un archivo, introduce y confirma una contraseña nueva.",
-        "step3": "Procesa el documento y descarga el PDF resultante.",
-        "limitation": "Para desbloquear hace falta la contraseña si el documento la requiere; esta herramienta no recupera contraseñas olvidadas. Guarda cualquier contraseña nueva en un lugar seguro.",
+      "unlock": {
+        "step1": "Elige el PDF protegido con contraseña.",
+        "step2": "Introduce su contraseña actual.",
+        "step3": "Desbloquea el PDF y descarga la copia.",
+        "limitation": "Necesitas la contraseña si el PDF la pide; esta herramienta no recupera contraseñas olvidadas. Desbloquea solo documentos para los que tengas permiso.",
         "faq": {
           "q1": "¿Puedo quitar la contraseña de un PDF?",
           "a1": "Sí, si la conoces. Escribe la contraseña actual y Paperwork guarda una copia sin protección. No puede recuperar ni saltarse una contraseña olvidada.",
-          "q2": "¿Cómo protejo un PDF con contraseña?",
-          "a2": "Elige Proteger PDF, escribe una contraseña nueva dos veces y descarga la copia protegida. Cualquiera que la abra necesitará la contraseña, así que guárdala en un lugar seguro.",
-          "q3": "¿Qué hace quitar la información oculta?",
-          "a3": "Guarda una copia sin propiedades del documento, metadatos XMP, marcadores, etiquetas, scripts ni archivos adjuntos, que pueden revelar más de lo que quieres. Se conservan el contenido de las páginas, los enlaces y los campos de formulario.",
+          "q2": "¿Y si no sé la contraseña?",
+          "a2": "Revisa el mensaje con el que llegó el archivo: los bancos y las empresas suelen explicar cómo se forma la contraseña. Si no, pide una copia nueva a quien te lo envió.",
+          "q3": "El PDF se abre, pero no me deja imprimir ni copiar. ¿Puedo desbloquearlo?",
+          "a3": "Ese archivo tiene restricciones definidas con una contraseña de propietario. Prueba a desbloquearlo con el campo de contraseña vacío. Si no funciona, necesitas la contraseña de propietario.",
           "q4": "¿Se envía mi contraseña a algún sitio?",
           "a4": "No. Tu contraseña y tu PDF solo se usan dentro de tu navegador, en tu dispositivo."
+        }
+      },
+      "protect": {
+        "step1": "Elige el PDF que quieres proteger.",
+        "step2": "Introduce una contraseña nueva y confírmala. Si el PDF ya tiene contraseña, introdúcela también.",
+        "step3": "Protege el PDF y descarga la copia.",
+        "limitation": "Paperwork no puede recuperar una contraseña olvidada. Guárdala en un lugar seguro y conserva el archivo original.",
+        "faq": {
+          "q1": "¿Cómo protejo un PDF con contraseña?",
+          "a1": "Elige tu PDF, escribe una contraseña nueva dos veces y descarga la copia protegida. Cualquiera que la abra necesitará la contraseña.",
+          "q2": "¿Cómo es una buena contraseña para un PDF?",
+          "a2": "Larga, por ejemplo, cuatro o cinco palabras sin relación entre sí. Evita cumpleaños y números de teléfono, y envía la contraseña por separado del archivo.",
+          "q3": "¿Puedo cambiar la contraseña de un PDF?",
+          "a3": "Sí. Elige el PDF protegido, introduce la contraseña actual y define una nueva. Las copias que ya compartiste conservan la contraseña anterior.",
+          "q4": "¿Se envía mi contraseña a algún sitio?",
+          "a4": "No. Tu contraseña y tu PDF solo se usan dentro de tu navegador, en tu dispositivo."
+        }
+      },
+      "removeMetadata": {
+        "step1": "Elige el PDF que quieres limpiar.",
+        "step2": "Si el PDF tiene contraseña, introdúcela.",
+        "step3": "Quita la información oculta y descarga la copia.",
+        "limitation": "Todo lo visible en las páginas se conserva. Para quitar texto, usa Tachar PDF. La copia no tiene contraseña, aunque el original la tuviera.",
+        "faq": {
+          "q1": "¿Qué hace quitar la información oculta?",
+          "a1": "Guarda una copia sin propiedades del documento, metadatos XMP, marcadores, etiquetas, scripts ni archivos adjuntos, que pueden revelar más de lo que quieres. Se conservan el contenido de las páginas, los enlaces y los campos de formulario.",
+          "q2": "¿Qué metadatos puede contener un PDF?",
+          "a2": "A menudo, el nombre del autor, el título, la aplicación con la que se creó y las fechas de creación y modificación.",
+          "q3": "¿Cambia el aspecto de las páginas?",
+          "a3": "No. Pero se quitan los marcadores y las etiquetas de accesibilidad, que ayudan a los lectores de pantalla, así que conserva el original.",
+          "q4": "¿Se suben mis archivos al quitar los metadatos?",
+          "a4": "No. Todo ocurre en tu navegador y el PDF nunca sale de tu dispositivo. Después de tu primera visita, también funciona sin conexión."
         }
       },
       "redact": {
@@ -308,6 +340,15 @@
     "title": "Herramientas de PDF para el día a día, en tu navegador",
     "titleApp": "Herramientas de PDF para el día a día, en tu dispositivo",
     "subtitle": "Organiza, une, divide, comprime, firma y anota PDF. Sin registrarte."
+  },
+  "toolFilter": {
+    "label": "Filtrar herramientas",
+    "all": "Todas",
+    "organize": "Organizar",
+    "optimize": "Optimizar",
+    "convert": "Convertir",
+    "edit": "Editar",
+    "security": "Seguridad"
   },
   "common": {
     "custom": "Personalizado",
@@ -663,29 +704,36 @@
       }
     },
     "security": {
-      "title": "Desbloquear y proteger PDF",
-      "description": "Quita la contraseña de un PDF, añade protección con contraseña o quita la información oculta.",
-      "unlock": "Desbloquear PDF",
-      "protect": "Proteger PDF",
-      "clean": "Quitar info oculta",
-      "unlockHint": "Introduce la contraseña actual para guardar una copia sin protección con contraseña.",
-      "protectHint": "Define una contraseña que se pedirá para abrir el PDF. Guárdala en un lugar seguro.",
-      "cleanHint": "Guarda una copia sin propiedades del documento, metadatos XMP, marcadores, etiquetas, scripts ni archivos adjuntos. Se conservan el contenido de las páginas, los enlaces y los campos de formulario. Si el PDF tiene contraseña, escríbela; la copia no tendrá contraseña.",
       "currentPassword": "Contraseña actual",
       "currentHint": "Déjalo vacío si el PDF se abre sin contraseña.",
       "newPassword": "Contraseña nueva",
       "confirmPassword": "Confirma la contraseña nueva",
       "mismatch": "Las contraseñas no coinciden.",
       "weakPassword": "Las contraseñas cortas son fáciles de adivinar. Usa al menos {{count}} caracteres.",
-      "unlockSuccess": "Tu PDF está listo, sin protección con contraseña.",
-      "protectSuccess": "Tu PDF protegido con contraseña está listo.",
-      "cleanSuccess": "Tu PDF sin información oculta está listo.",
       "errors": {
         "password": "La contraseña es incorrecta. Inténtalo de nuevo.",
         "invalid": "No se pudo abrir este archivo. Puede estar dañado o no ser un PDF.",
         "failed": "No se pudo cambiar la protección con contraseña. Prueba con la contraseña de propietario si este PDF tiene restricciones de edición.",
         "emptyPassword": "Introduce una contraseña de hasta 127 bytes UTF-8, sin caracteres nulos."
       }
+    },
+    "unlock": {
+      "title": "Desbloquear PDF",
+      "description": "Quita la contraseña de un PDF que puedes abrir.",
+      "hint": "Introduce la contraseña actual para guardar una copia sin protección con contraseña.",
+      "success": "Tu PDF está listo, sin protección con contraseña."
+    },
+    "protect": {
+      "title": "Proteger PDF",
+      "description": "Añade una contraseña necesaria para abrir el PDF.",
+      "hint": "Define una contraseña que se pedirá para abrir el PDF. Guárdala en un lugar seguro.",
+      "success": "Tu PDF protegido con contraseña está listo."
+    },
+    "removeMetadata": {
+      "title": "Quitar info oculta",
+      "description": "Quita metadatos, marcadores y archivos adjuntos de un PDF.",
+      "hint": "Guarda una copia sin propiedades del documento, metadatos XMP, marcadores, etiquetas, scripts ni archivos adjuntos. Se conservan el contenido de las páginas, los enlaces y los campos de formulario. Si el PDF tiene contraseña, escríbela; la copia no tendrá contraseña.",
+      "success": "Tu PDF sin información oculta está listo."
     }
   },
   "feedback": {
@@ -716,6 +764,13 @@
       "improved": "Mejorado"
     },
     "entries": {
+      "securityTools": {
+        "title": "Herramientas separadas para contraseñas e información oculta",
+        "items": {
+          "passwords": "Desbloquear PDF y Proteger PDF ahora son herramientas separadas, para que vayas directo a la que necesitas.",
+          "metadata": "Quitar info oculta tiene su propia página para eliminar metadatos, marcadores y archivos adjuntos."
+        }
+      },
       "pageTools": {
         "title": "Girar, eliminar y extraer páginas",
         "items": {
@@ -930,9 +985,17 @@
       "title": "Extraer páginas de un PDF — Paperwork",
       "description": "Elige las páginas que necesitas y guárdalas en un PDF nuevo desde tu navegador. Gratis, sin registro, y tus archivos se quedan en tu dispositivo."
     },
-    "security": {
-      "title": "Desbloquear y proteger PDF — Paperwork",
-      "description": "Quita una contraseña de PDF que conoces o añade protección con contraseña en tu navegador. Tus documentos se quedan en tu dispositivo."
+    "unlock": {
+      "title": "Desbloquear PDF: quita una contraseña que conoces — Paperwork",
+      "description": "Guarda una copia de tu PDF que se abre sin contraseña. Gratis y en tu navegador. El archivo y la contraseña no salen de tu dispositivo."
+    },
+    "protect": {
+      "title": "Proteger PDF con contraseña — Paperwork",
+      "description": "Ponle contraseña a un PDF en tu navegador. Gratis y sin registro. El archivo y la contraseña nunca salen de tu dispositivo."
+    },
+    "removeMetadata": {
+      "title": "Quitar metadatos de un PDF — Paperwork",
+      "description": "Quita el autor, las fechas, los marcadores, los adjuntos y otra información oculta de un PDF. Gratis, en tu navegador y sin subir nada."
     },
     "redact": {
       "title": "Tachar PDF — Paperwork",

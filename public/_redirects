@@ -1,3 +1,13 @@
 # Naver Search Advisor checks this exact URL. Without the rewrite, htmlHandling in
 # cloudflare.config.ts would redirect it to the address without .html.
 /naverb5bc4b939527c153028391eef1582122.html /naverb5bc4b939527c153028391eef1582122 200
+
+# Pages that moved. Keep in step with src/lib/movedPages.ts.
+/unlock-protect /unlock 301
+/unlock-protect/ /unlock 301
+/remove-password-from-pdf /unlock 301
+/remove-password-from-pdf/ /unlock 301
+/:language/unlock-protect /:language/unlock 301
+/:language/unlock-protect/ /:language/unlock 301
+/:language/remove-password-from-pdf /:language/unlock 301
+/:language/remove-password-from-pdf/ /:language/unlock 301

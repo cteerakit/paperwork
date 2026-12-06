@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { Eraser, LockKeyhole, Unlock, X } from "lucide-react"
+import { X } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { FileDropzone } from "@/components/FileDropzone"
 import { ResultActions } from "@/components/ResultActions"
@@ -7,7 +7,6 @@ import { Spinner } from "@/components/Spinner"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { outputName } from "@/lib/download"
 import { handoffToFile, takeHandoff } from "@/lib/handoff"
 import { SecurityError } from "@/lib/pdf/security"
@@ -17,15 +16,22 @@ import {
   exportCleanPdf,
   exportSecurePdf,
 } from "@/lib/pdf/securityClient"
+import { TOOLS } from "@/tools/registry"
 
-const MODES = ["unlock", "protect", "clean"] as const
-type Mode = (typeof MODES)[number]
+/** What each tool adds to the name of its result. */
+const SUFFIXES = {
+  unlock: "unlocked",
+  protect: "protected",
+  removeMetadata: "cleaned",
+} as const
+
 /** Shorter passwords are accepted, but are much easier to guess. */
 const RECOMMENDED_PASSWORD_LENGTH = 8
 
-export default function Security() {
+/** The form behind Unlock PDF, Protect PDF and Remove hidden info. */
+export function SecurityForm({ tool }: { tool: keyof typeof SUFFIXES }) {
   const { t } = useTranslation()
-  const [mode, setMode] = useState<Mode>("unlock")
+  const Icon = TOOLS.find(({ id }) => id === tool)!.icon
   const [file, setFile] = useState<File>()
   // Start from a file passed on from another tool ("Continue in…").
   useEffect(() => {
@@ -74,11 +80,11 @@ export default function Security() {
     try {
       const bytes = new Uint8Array(await file.arrayBuffer())
       const output =
-        mode === "clean"
+        tool === "removeMetadata"
           ? await exportCleanPdf(bytes, currentPassword)
           : await exportSecurePdf(
               bytes,
-              mode === "unlock"
+              tool === "unlock"
                 ? { kind: "unlock", currentPassword }
                 : { kind: "protect", currentPassword, password }
             )
@@ -99,27 +105,6 @@ export default function Security() {
   }
   return (
     <div className="mx-auto grid max-w-2xl gap-5">
-        <RadioGroup
-          value={mode}
-          disabled={busy}
-          onValueChange={(value) => {
-            if (MODES.includes(value as Mode)) {
-              setMode(value as Mode)
-              clear()
-            }
-          }}
-          className="grid gap-3 sm:grid-cols-3"
-        >
-          {MODES.map((value) => (
-            <Label
-              key={value}
-              className="flex cursor-pointer items-center gap-2 rounded-xl border bg-card p-4"
-            >
-              <RadioGroupItem value={value} />
-              {t(`tools.security.${value}`)}
-            </Label>
-          ))}
-        </RadioGroup>
         {!file ? (
           <FileDropzone
             onFiles={([selected]) => {
@@ -153,7 +138,7 @@ export default function Security() {
               }}
             >
               <p className="text-sm text-muted-foreground">
-                {t(`tools.security.${mode}Hint`)}
+                {t(`tools.${tool}.hint`)}
               </p>
               {protection === "checking" && (
                 <p
@@ -173,7 +158,7 @@ export default function Security() {
                 protection !== "checking" &&
                 protection !== "invalid" && (
                   <fieldset disabled={busy} className="grid gap-4">
-                    {(mode !== "protect" || protection === "protected") && (
+                    {(tool === "unlock" || protection === "protected") && (
                       <div className="grid gap-2">
                         <Label htmlFor="current-password">
                           {t("tools.security.currentPassword")}
@@ -193,7 +178,7 @@ export default function Security() {
                         </p>
                       </div>
                     )}
-                    {mode === "protect" && (
+                    {tool === "protect" && (
                       <>
                         <div className="grid gap-2">
                           <Label htmlFor="new-password">
@@ -251,21 +236,14 @@ export default function Security() {
               {result ? (
                 <>
                   <p role="status" className="text-sm">
-                    {t(`tools.security.${mode}Success`)}
+                    {t(`tools.${tool}.success`)}
                   </p>
                   <ResultActions
                     result={{
                       bytes: result,
-                      name: outputName(
-                        file.name,
-                        mode === "unlock"
-                          ? "unlocked"
-                          : mode === "protect"
-                            ? "protected"
-                            : "cleaned"
-                      ),
+                      name: outputName(file.name, SUFFIXES[tool]),
                     }}
-                    tool="security"
+                    tool={tool}
                   />
                 </>
               ) : (
@@ -275,20 +253,16 @@ export default function Security() {
                     busy ||
                     protection === "checking" ||
                     protection === "invalid" ||
-                    (mode === "protect" &&
+                    (tool === "protect" &&
                       (!password || password !== confirmation))
                   }
                 >
                   {busy ? (
                     <Spinner className="size-4 text-current" />
-                  ) : mode === "unlock" ? (
-                    <Unlock />
-                  ) : mode === "protect" ? (
-                    <LockKeyhole />
                   ) : (
-                    <Eraser />
+                    <Icon />
                   )}
-                  {t(`tools.security.${mode}`)}
+                  {t(`tools.${tool}.title`)}
                 </Button>
               )}
             </form>
