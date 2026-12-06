@@ -68,7 +68,7 @@
         "limitation": "Desbloquea los archivos protegidos con contraseña antes de unirlos. Revisa el orden de las páginas en el documento descargado.",
         "faq": {
           "q1": "¿Se suben mis PDF al unirlos?",
-          "a1": "No. Paperwork une tus PDF dentro del navegador, así que los archivos nunca salen de tu dispositivo. La política de seguridad del sitio solo permite que la aplicación se conecte con el propio Paperwork, y nunca envía tus documentos allí.",
+          "a1": "No. Paperwork une tus PDF dentro de tu navegador, así que los archivos nunca salen de tu dispositivo. La política de seguridad del sitio solo permite que la página se conecte con Paperwork y con el contador de visitas sin cookies de Cloudflare, y tus documentos nunca se envían a ninguno de los dos.",
           "q2": "¿Puedo unir solo algunas páginas de cada PDF?",
           "a2": "Sí. Escribe rangos de páginas para cualquier archivo, como 1-3, 5, 8-, para incluir solo esas páginas. Deja el campo vacío para incluirlas todas.",
           "q3": "¿Se conservan los marcadores al unir PDF?",
@@ -754,7 +754,7 @@
     "intro": "Paperwork no tiene cuentas ni anuncios, y tus archivos nunca salen de tu dispositivo. Esto es lo que pasa con tus datos.",
     "files": {
       "title": "Tus PDF e imágenes",
-      "body": "Todas las herramientas funcionan dentro de tu navegador. Tus PDF e imágenes nunca se suben: la política de seguridad del sitio solo permite que la app se conecte con Paperwork, y la app nunca envía tus archivos allí."
+      "body": "Todas las herramientas funcionan dentro de tu navegador. Tus PDF e imágenes nunca se suben: la política de seguridad del sitio solo permite que la página se conecte con Paperwork y con el contador de visitas sin cookies de Cloudflare, y tus archivos nunca se envían a ninguno de los dos."
     },
     "stored": {
       "title": "Qué se guarda en este dispositivo",
@@ -770,7 +770,7 @@
     },
     "analytics": {
       "title": "Estadísticas de uso",
-      "body": "Para saber qué herramientas se usan y qué tan rápido cargan las páginas, Paperwork usa Google Analytics (cargado a través de Cloudflare Zaraz) y Cloudflare Web Analytics. Registran las páginas que visitas, tu tipo de navegador y dispositivo, tu ubicación aproximada y los tiempos de carga. Nunca reciben tus archivos, sus nombres ni nada de lo que agregas a un documento. Google Analytics puede guardar un identificador en tu navegador para reconocer visitas repetidas."
+      "body": "Para saber qué páginas se visitan y qué tan rápido cargan, Paperwork usa Cloudflare Web Analytics. Registra la página que visitas, el sitio desde el que llegaste, tu tipo de navegador y dispositivo, tu país y los tiempos de carga. No usa cookies ni guarda ningún identificador en tu navegador, así que no puede reconocerte entre visitas. Nunca recibe tus archivos, sus nombres ni nada de lo que agregas a un documento."
     },
     "clear": {
       "title": "Borrar datos locales",

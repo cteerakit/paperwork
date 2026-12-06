@@ -3,11 +3,12 @@
 # scripts can only talk to Paperwork's own origin. 'wasm-unsafe-eval' is needed for PDFium,
 # pdf.js and HarfBuzz WebAssembly; it doesn't allow JavaScript eval. shipped.tools serves the
 # feedback widget script and its form iframe; the form posts from inside the iframe, so connect-src
-# stays 'self'. Cloudflare injects Zaraz (Google Analytics) and Web Analytics at the edge and adds
-# a per-response nonce to script-src for them; both report through same-origin /cdn-cgi/ endpoints,
-# so connect-src stays 'self'. They see page views, never file contents.
+# stays 'self'. Cloudflare injects Web Analytics at the edge: its beacon loads from
+# static.cloudflareinsights.com and posts page-view timings to cloudflareinsights.com, the only
+# outside origin in connect-src. It uses no cookies and never sees file contents; the app code
+# itself never calls it.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://shipped.tools; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' blob: data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; manifest-src 'self'; object-src 'none'; frame-src https://shipped.tools; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://shipped.tools https://static.cloudflareinsights.com; worker-src 'self' blob:; connect-src 'self' blob: data: https://cloudflareinsights.com; img-src 'self' blob: data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; manifest-src 'self'; object-src 'none'; frame-src https://shipped.tools; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin

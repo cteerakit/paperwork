@@ -68,7 +68,7 @@
         "limitation": "Unlock password-protected files before merging. Check the page order in your downloaded document.",
         "faq": {
           "q1": "Are my PDFs uploaded when I merge them?",
-          "a1": "No. Paperwork merges your PDFs inside your browser, so the files never leave your device. The site’s security policy only lets the app connect to Paperwork itself, and it never sends your documents there.",
+          "a1": "No. Paperwork merges your PDFs inside your browser, so the files never leave your device. The site’s security policy only lets the page connect to Paperwork itself and Cloudflare’s cookieless page-view counter, and your documents are never sent to either.",
           "q2": "Can I merge only some pages from each PDF?",
           "a2": "Yes. Enter page ranges for any file, such as 1-3, 5, 8-, to include only those pages. Leave the field empty to include every page.",
           "q3": "Are bookmarks kept when I merge PDFs?",
@@ -754,7 +754,7 @@
     "intro": "Paperwork has no accounts or ads, and your files never leave your device. Here's what happens to your data.",
     "files": {
       "title": "Your PDFs and images",
-      "body": "Every tool runs inside your browser. Your PDFs and images are never uploaded: the site's security policy only lets the app connect to Paperwork itself, and the app never sends your files there."
+      "body": "Every tool runs inside your browser. Your PDFs and images are never uploaded: the site's security policy only lets the page connect to Paperwork itself and Cloudflare's cookieless page-view counter, and your files are never sent to either."
     },
     "stored": {
       "title": "What's saved on this device",
@@ -770,7 +770,7 @@
     },
     "analytics": {
       "title": "Usage statistics",
-      "body": "To learn which tools people use and how quickly pages load, Paperwork uses Google Analytics (loaded through Cloudflare Zaraz) and Cloudflare Web Analytics. They record the pages you visit, your browser and device type, your approximate location and page-load times. They never receive your files, their names or anything you add to a document. Google Analytics may store an identifier in your browser to recognize repeat visits."
+      "body": "To learn which pages people visit and how quickly they load, Paperwork uses Cloudflare Web Analytics. It records the page you visit, the site that linked you here, your browser and device type, your country and page-load times. It uses no cookies and stores no identifier in your browser, so it can't recognize you across visits. It never receives your files, their names or anything you add to a document."
     },
     "clear": {
       "title": "Clear local data",

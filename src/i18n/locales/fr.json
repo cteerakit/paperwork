@@ -68,7 +68,7 @@
         "limitation": "Déverrouillez les fichiers protégés par mot de passe avant de les fusionner. Vérifiez l’ordre des pages dans le document téléchargé.",
         "faq": {
           "q1": "Mes PDF sont-ils envoyés en ligne quand je les fusionne ?",
-          "a1": "Non. Paperwork fusionne vos PDF dans votre navigateur : les fichiers ne quittent jamais votre appareil. La politique de sécurité du site n’autorise l’application à se connecter qu’à Paperwork lui-même, et elle n’y envoie jamais vos documents.",
+          "a1": "Non. Paperwork fusionne vos PDF dans votre navigateur : vos fichiers ne quittent jamais votre appareil. La politique de sécurité du site n’autorise la page à se connecter qu’à Paperwork lui-même et au compteur de pages vues sans cookies de Cloudflare, et vos documents ne sont envoyés à aucun des deux.",
           "q2": "Puis-je fusionner seulement certaines pages de chaque PDF ?",
           "a2": "Oui. Saisissez des plages de pages pour n’importe quel fichier, comme 1-3, 5, 8-, pour n’inclure que ces pages. Laissez le champ vide pour inclure toutes les pages.",
           "q3": "Les signets sont-ils conservés lors de la fusion ?",
@@ -754,7 +754,7 @@
     "intro": "Paperwork n’a ni comptes ni publicités, et vos fichiers ne quittent jamais votre appareil. Voici ce qu’il advient de vos données.",
     "files": {
       "title": "Vos PDF et images",
-      "body": "Chaque outil fonctionne dans votre navigateur. Vos PDF et images ne sont jamais envoyés : la politique de sécurité du site n’autorise l’application à se connecter qu’à Paperwork lui-même, et l’application n’y envoie jamais vos fichiers."
+      "body": "Chaque outil fonctionne dans votre navigateur. Vos PDF et images ne sont jamais envoyés : la politique de sécurité du site n’autorise la page à se connecter qu’à Paperwork lui-même et au compteur de pages vues sans cookies de Cloudflare, et vos fichiers ne sont envoyés à aucun des deux."
     },
     "stored": {
       "title": "Ce qui est enregistré sur cet appareil",
@@ -770,7 +770,7 @@
     },
     "analytics": {
       "title": "Statistiques d’utilisation",
-      "body": "Pour savoir quels outils sont utilisés et à quelle vitesse les pages se chargent, Paperwork utilise Google Analytics (chargé via Cloudflare Zaraz) et Cloudflare Web Analytics. Ils enregistrent les pages que vous consultez, votre type de navigateur et d’appareil, votre localisation approximative et les temps de chargement. Ils ne reçoivent jamais vos fichiers, leurs noms ni rien de ce que vous ajoutez à un document. Google Analytics peut enregistrer un identifiant dans votre navigateur pour reconnaître les visites répétées."
+      "body": "Pour savoir quelles pages sont consultées et à quelle vitesse elles se chargent, Paperwork utilise Cloudflare Web Analytics. Il enregistre la page visitée, le site qui vous a amené ici, votre type de navigateur et d’appareil, votre pays et les temps de chargement. Il n’utilise aucun cookie et n’enregistre aucun identifiant dans votre navigateur : il ne peut donc pas vous reconnaître d’une visite à l’autre. Il ne reçoit jamais vos fichiers, leurs noms ni ce que vous ajoutez à un document."
     },
     "clear": {
       "title": "Effacer les données locales",

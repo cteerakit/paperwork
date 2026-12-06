@@ -33,8 +33,8 @@ Every item below either closes their lead or pushes our edge.
 
 - [ ] `[me]` Verify paperwork.tools in Google Search Console and Bing Webmaster Tools; submit the sitemap
 - [ ] `[me]` Register with Yandex Webmaster and Naver Search Advisor (ko) — cheap wins for our locales
-- [x] `[both]` Pick privacy-friendly analytics — Cloudflare Web Analytics + GA4 through Cloudflare Zaraz (both live, injected at the edge)
-- [ ] `[claude]` Add the analytics snippet + events: `tool_opened`, `file_added`, `task_completed`, `download`, per tool and language (no file names or contents)
+- [x] `[both]` Pick privacy-friendly analytics — Cloudflare Web Analytics only (cookieless, injected at the edge). GA4/Zaraz dropped 2026-12-06: Zaraz's GA4 sets a 1-year cookie even with Consent Mode denied
+- [ ] `[claude]` Add cookieless custom events via our Worker + Workers Analytics Engine: `tool_opened`, `file_added`, `task_completed`, `download`, per tool and language (no file names or contents)
 - [ ] `[claude]` Track install (PWA `appinstalled`) and share-target/open-with launches
 - [ ] `[me]` Record the baseline row in the metrics table above
 - [ ] `[claude]` Run a Lighthouse/Core Web Vitals pass on home + every tool page; fix anything under 90

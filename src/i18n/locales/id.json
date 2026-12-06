@@ -68,7 +68,7 @@
         "limitation": "Buka kunci file yang dilindungi kata sandi sebelum menggabungkan. Periksa urutan halaman di dokumen yang Anda unduh.",
         "faq": {
           "q1": "Apakah PDF saya diunggah saat digabungkan?",
-          "a1": "Tidak. Paperwork menggabungkan PDF di dalam browser Anda, jadi file tidak pernah meninggalkan perangkat Anda. Kebijakan keamanan situs hanya mengizinkan aplikasi terhubung ke Paperwork sendiri, dan aplikasi tidak pernah mengirim dokumen Anda ke sana.",
+          "a1": "Tidak. Paperwork menggabungkan PDF Anda di dalam browser, jadi file tidak pernah meninggalkan perangkat Anda. Kebijakan keamanan situs hanya mengizinkan halaman terhubung ke Paperwork sendiri dan penghitung kunjungan halaman tanpa cookie dari Cloudflare, dan dokumen Anda tidak pernah dikirim ke keduanya.",
           "q2": "Bisakah saya menggabungkan beberapa halaman saja dari setiap PDF?",
           "a2": "Bisa. Masukkan rentang halaman untuk file mana pun, misalnya 1-3, 5, 8-, agar hanya halaman itu yang disertakan. Kosongkan kolomnya untuk menyertakan semua halaman.",
           "q3": "Apakah bookmark tetap ada setelah PDF digabungkan?",
@@ -744,7 +744,7 @@
     "intro": "Paperwork tidak punya akun atau iklan, dan file Anda tidak pernah meninggalkan perangkat Anda. Berikut yang terjadi pada data Anda.",
     "files": {
       "title": "PDF dan gambar Anda",
-      "body": "Setiap alat berjalan di dalam browser Anda. PDF dan gambar Anda tidak pernah diunggah: kebijakan keamanan situs hanya mengizinkan aplikasi terhubung ke Paperwork sendiri, dan aplikasi tidak pernah mengirim file Anda ke sana."
+      "body": "Setiap alat berjalan di dalam browser Anda. PDF dan gambar Anda tidak pernah diunggah: kebijakan keamanan situs hanya mengizinkan halaman terhubung ke Paperwork sendiri dan penghitung kunjungan halaman tanpa cookie dari Cloudflare, dan file Anda tidak pernah dikirim ke keduanya."
     },
     "stored": {
       "title": "Yang disimpan di perangkat ini",
@@ -760,7 +760,7 @@
     },
     "analytics": {
       "title": "Statistik penggunaan",
-      "body": "Untuk mengetahui alat mana yang digunakan orang dan seberapa cepat halaman dimuat, Paperwork menggunakan Google Analytics (dimuat melalui Cloudflare Zaraz) dan Cloudflare Web Analytics. Keduanya mencatat halaman yang Anda kunjungi, jenis browser dan perangkat, perkiraan lokasi, serta waktu muat halaman. Keduanya tidak pernah menerima file Anda, nama file, atau apa pun yang Anda tambahkan ke dokumen. Google Analytics dapat menyimpan pengenal di browser Anda untuk mengenali kunjungan berulang."
+      "body": "Untuk mengetahui halaman mana yang dikunjungi dan seberapa cepat halaman dimuat, Paperwork menggunakan Cloudflare Web Analytics. Layanan ini mencatat halaman yang Anda kunjungi, situs yang mengarahkan Anda ke sini, jenis browser dan perangkat, negara Anda, serta waktu muat halaman. Layanan ini tidak memakai cookie dan tidak menyimpan pengenal apa pun di browser Anda, sehingga tidak dapat mengenali Anda di kunjungan berikutnya. Layanan ini tidak pernah menerima file Anda, namanya, atau apa pun yang Anda tambahkan ke dokumen."
     },
     "clear": {
       "title": "Hapus data lokal",
