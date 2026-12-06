@@ -75,8 +75,8 @@ export default defineConfig(({ mode }) => {
               start_url: "/",
               scope: "/",
               display: "standalone",
-              theme_color: "#6366f1",
-              background_color: "#f6f5ff",
+              theme_color: "#059669",
+              background_color: "#ecfdf5",
               // Installed app: opens PDFs from the OS, and takes part in the share sheet. Both land on /open.
               file_handlers: [
                 { action: "/open", accept: { "application/pdf": [".pdf"] } },

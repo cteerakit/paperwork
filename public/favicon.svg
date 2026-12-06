@@ -1,1 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="5" y="3" width="18" height="24" rx="3" fill="#6366f1"/><rect x="9" y="6" width="18" height="24" rx="3" fill="#a5b4fc" stroke="#4f46e5" stroke-width="1.5"/><path d="M13 13h10M13 17h10M13 21h6" stroke="#4f46e5" stroke-width="1.8" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <clipPath id="clip">
+      <rect width="512" height="512" rx="116"/>
+    </clipPath>
+    <linearGradient id="under" x1="180" y1="180" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#065f46"/>
+      <stop offset="50%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="20" y1="20" x2="380" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ecfdf5"/>
+    </linearGradient>
+    <linearGradient id="curl" x1="204" y1="204" x2="412" y2="412" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a7f3d0"/>
+      <stop offset="38%" stop-color="#ffffff"/>
+      <stop offset="76%" stop-color="#d1fae5"/>
+      <stop offset="100%" stop-color="#6ee7b7"/>
+    </linearGradient>
+    <linearGradient id="cast" x1="196" y1="196" x2="452" y2="452" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#022c22" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#022c22" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="150" y="150" width="374" height="374" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="-14" dy="-14" stdDeviation="18" flood-color="#064e3b" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="512" height="512" fill="url(#under)"/>
+    <path d="M0 0 H512 V196 L196 512 H0 V0 Z" fill="url(#paper)"/>
+    <path d="M512 196 L196 512 L286 512 L512 286 Z" fill="url(#cast)"/>
+    <g filter="url(#shadow)">
+      <path d="M512 196 C428 210 332 200 274 226 C230 246 216 274 206 326 C194 384 208 446 196 512 Z" fill="url(#curl)"/>
+    </g>
+  </g>
+  <rect x="4" y="4" width="504" height="504" rx="112" stroke="#6ee7b7" stroke-opacity="0.6" stroke-width="6"/>
+</svg>
