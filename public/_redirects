@@ -1,0 +1,3 @@
+# Naver Search Advisor checks this exact URL. Without the rewrite, htmlHandling in
+# cloudflare.config.ts would redirect it to the address without .html.
+/naverb5bc4b939527c153028391eef1582122.html /naverb5bc4b939527c153028391eef1582122 200

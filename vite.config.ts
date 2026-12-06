@@ -13,6 +13,8 @@ import { LANGUAGES, localizedPath } from "./src/i18n/languages.ts"
 /** Website-only files in public/ that the apps don't ship: hosting headers, PWA icons, social image. */
 const WEB_ONLY_FILES = [
   "_headers",
+  "_redirects",
+  "naverb5bc4b939527c153028391eef1582122.html",
   "og.png",
   "share-target-sw.js",
   "apple-touch-icon.png",
@@ -105,6 +107,8 @@ export default defineConfig(({ mode }) => {
               globPatterns: [
                 "**/*.{js,css,html,wasm,woff,woff2,ttf,bcmap,pfb,icc}",
               ],
+              // Search engine verification file; no use offline.
+              globIgnores: ["**/node_modules/**/*", "naver*.html"],
               maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
               navigateFallbackDenylist: [/^\/api(?:\/|$)/],
               // Answers the share target's POST to /open (see public/share-target-sw.js).
