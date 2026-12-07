@@ -917,6 +917,10 @@
       "title": "Ekstensi Chrome",
       "body": "Ekstensi Paperwork membuka PDF yang Anda lihat di Chrome, lalu menampilkan dan mengeditnya di perangkat Anda. Alamat PDF hanya digunakan untuk memberi nama file. Ekstensi tidak pernah mengunggah atau menyimpan PDF Anda maupun alamatnya, dan tidak mengumpulkan statistik penggunaan. Posisi bilah samping, alat yang terakhir dibuka, dan bahasa Anda disimpan di Chrome pada perangkat ini; menghapus ekstensi akan menghapus semuanya. Informasi hanya dikirim jika Anda menggunakan formulir masukan yang dijelaskan di bawah. Penggunaan data oleh Paperwork mematuhi Kebijakan Data Pengguna Chrome Web Store, termasuk persyaratan Penggunaan Terbatas (Limited Use)."
     },
+    "desktop": {
+      "title": "Aplikasi Windows dan Mac",
+      "body": "Aplikasi desktop membuka, mengedit, dan menyimpan file Anda di perangkat Anda, dan tidak mengumpulkan statistik penggunaan. Saat dimulai, dan setiap beberapa jam selama terbuka, aplikasi memeriksa versi baru di paperwork.tools dan GitHub. Pembaruan diunduh dari GitHub hanya jika Anda memilih untuk memperbarui. Saat dimulai, aplikasi juga memuat tombol masukan dari Shipped (shipped.tools). Layanan ini menerima informasi permintaan standar seperti alamat IP Anda, tetapi tidak pernah menerima file Anda atau namanya."
+    },
     "feedback": {
       "title": "Masukan",
       "body": "Jika Anda mengirim masukan, formulirnya disediakan oleh Shipped (shipped.tools) dan pesan Anda sampai ke pengembang melalui layanan tersebut. Formulir hanya dimuat saat Anda membukanya, dan tidak pernah menerima PDF Anda. Nama, alamat email, dan tangkapan layar bersifat opsional; alamat email Anda hanya digunakan untuk membalas Anda. Jangan sertakan informasi sensitif."

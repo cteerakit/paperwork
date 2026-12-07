@@ -1,0 +1,59 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Paperwork",
+  "identifier": "tools.paperwork.desktop",
+  "build": {
+    "beforeDevCommand": "pnpm dev:desktop-web",
+    "devUrl": "http://localhost:5183",
+    "beforeBuildCommand": "pnpm build:desktop-web",
+    "frontendDist": "../dist-desktop"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Paperwork",
+        "width": 1200,
+        "height": 820,
+        "minWidth": 380,
+        "minHeight": 500,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://shipped.tools; worker-src 'self' blob:; connect-src 'self' blob: data: ipc: http://ipc.localhost; img-src 'self' blob: data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; object-src 'none'; frame-src https://shipped.tools; base-uri 'self'; form-action 'self'",
+      "dangerousDisableAssetCspModification": ["style-src"]
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IERCOTkyODQ2MUUwMDE3OEIKUldTTEZ3QWVSaWlaMjJ0VGFCbHBEcGZVSkJnSTdRRkdoTVNEMENndUVaaGxlWi94cUVuZXFZcjAK",
+      "endpoints": [
+        "https://paperwork.tools/desktop/latest.json",
+        "https://github.com/cteerakit/paperwork/releases/latest/download/latest.json"
+      ]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "app", "dmg"],
+    "publisher": "Teerakit Chantrakul",
+    "homepage": "https://paperwork.tools",
+    "category": "Productivity",
+    "shortDescription": "Private PDF tools",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "macOS": { "signingIdentity": "-" },
+    "windows": { "nsis": { "installerHooks": "installer-hooks.nsh" } },
+    "fileAssociations": [
+      {
+        "ext": ["pdf"],
+        "contentTypes": ["com.adobe.pdf"],
+        "name": "Paperwork.PDF",
+        "description": "PDF document",
+        "mimeType": "application/pdf",
+        "role": "Editor",
+        "rank": "Alternate"
+      }
+    ]
+  }
+}

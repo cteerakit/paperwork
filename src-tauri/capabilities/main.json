@@ -1,0 +1,17 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "What the page may do. It has no general file access: see src/files.rs.",
+  "windows": ["main"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "opener:allow-default-urls",
+    "opener:allow-open-url",
+    "allow-take-opened-files",
+    "allow-read-opened-file",
+    "allow-save-file",
+    "allow-check-for-update",
+    "allow-install-update"
+  ]
+}

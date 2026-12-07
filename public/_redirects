@@ -2,6 +2,9 @@
 # cloudflare.config.ts would redirect it to the address without .html.
 /naverb5bc4b939527c153028391eef1582122.html /naverb5bc4b939527c153028391eef1582122 200
 
+# Where the desktop app looks for updates. Installed copies keep this address, so it must keep working.
+/desktop/latest.json https://github.com/cteerakit/paperwork/releases/latest/download/latest.json 302
+
 # Pages that moved. Keep in step with src/lib/movedPages.ts.
 /unlock-protect /unlock 301
 /unlock-protect/ /unlock 301

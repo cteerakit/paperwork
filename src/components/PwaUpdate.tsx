@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react"
-import { useTranslation } from "react-i18next"
 import { useRegisterSW } from "virtual:pwa-register/react"
-import { Button } from "@/components/ui/button"
+import { UpdateNotice } from "@/components/UpdateNotice"
 
 export function PwaUpdate() {
-  const { t } = useTranslation()
   const [registration, setRegistration] = useState<ServiceWorkerRegistration>()
   const [updating, setUpdating] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -103,31 +101,11 @@ export function PwaUpdate() {
   if (!needRefresh) return null
 
   return (
-    <aside
-      role="status"
-      className="rounded-xl border bg-background p-4 shadow-lg"
-    >
-      <p className="font-semibold">{t("pwa.title")}</p>
-      <p className="mt-1 text-sm text-muted-foreground">
-        {t("pwa.description")}
-      </p>
-      {failed && (
-        <p role="alert" className="mt-2 text-sm text-destructive">
-          {t("pwa.error")}
-        </p>
-      )}
-      <div className="mt-3 flex gap-2">
-        <Button disabled={updating} onClick={() => void update()}>
-          {t("pwa.update")}
-        </Button>
-        <Button
-          variant="outline"
-          disabled={updating}
-          onClick={() => setNeedRefresh(false)}
-        >
-          {t("pwa.later")}
-        </Button>
-      </div>
-    </aside>
+    <UpdateNotice
+      updating={updating}
+      failed={failed}
+      onUpdate={() => void update()}
+      onLater={() => setNeedRefresh(false)}
+    />
   )
 }

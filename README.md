@@ -25,6 +25,10 @@ pnpm build
 
 The same app ships to the App Store and Google Play with Capacitor. See [docs/mobile.md](docs/mobile.md).
 
+## Windows and Mac app
+
+The same app runs on the desktop with Tauri (not released yet). See [docs/desktop.md](docs/desktop.md).
+
 ## Chrome extension
 
 Adds page tools to Chrome's own PDF reader. See [docs/extension.md](docs/extension.md).

@@ -46,14 +46,19 @@ function nativeApp(): Plugin {
   }
 }
 
-// `vite build --mode native` builds the iOS and Android app (Capacitor) into dist-native/: a plain
-// single-page app without the Cloudflare worker, prerendered pages or service worker, since the app
-// ships its files inside the package.
+// `vite build --mode native` builds the iOS and Android app (Capacitor) into dist-native/, and
+// `--mode desktop` the Windows and Mac app (Tauri) into dist-desktop/: a plain single-page app
+// without the Cloudflare worker, prerendered pages or service worker, since the app ships its files
+// inside the package.
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
-  const native = mode === "native"
+  const desktop = mode === "desktop"
+  const native = mode === "native" || desktop
+  const path = (file: string) => resolve(import.meta.dirname, file)
   return {
-    build: native ? { outDir: "dist-native", emptyOutDir: true } : undefined,
+    build: native ? { outDir: `dist-${mode}`, emptyOutDir: true } : undefined,
+    // Cargo writes to and locks files in src-tauri/target while the dev server runs.
+    server: desktop ? { watch: { ignored: ["**/src-tauri/**"] } } : undefined,
     // Replaced in place (not imported), so native-only code and its imports drop out of the website.
     define: { __NATIVE_APP__: JSON.stringify(native) },
     plugins: native
@@ -160,13 +165,17 @@ export default defineConfig(({ mode }) => {
         ],
     resolve: {
       alias: {
-        "@": resolve(import.meta.dirname, "./src"),
+        // The desktop app has its own version of the modules that talk to the system. Before "@",
+        // since the first match wins.
+        ...(desktop && {
+          "@/components/PwaUpdate": path("src/components/DesktopUpdate.tsx"),
+          "@/lib/platform/nativeFiles": path("src/lib/platform/desktopFiles.ts"),
+          "@/lib/platform/nativeShell": path("src/lib/platform/desktopShell.ts"),
+        }),
+        "@": path("src"),
         // No service worker in the native app; the update prompt gets a stub that never fires.
         ...(native && {
-          "virtual:pwa-register/react": resolve(
-            import.meta.dirname,
-            "./src/lib/platform/pwaRegisterStub.ts"
-          ),
+          "virtual:pwa-register/react": path("src/lib/platform/pwaRegisterStub.ts"),
         }),
       },
     },

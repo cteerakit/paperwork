@@ -929,6 +929,10 @@
       "title": "Extensão do Chrome",
       "body": "A extensão do Paperwork abre os PDFs que você vê no Chrome e os mostra e edita no seu dispositivo. Ela usa o endereço de um PDF apenas para dar nome ao arquivo. Nunca envia nem guarda seus PDFs ou os endereços deles, e não coleta estatísticas de uso. Ela salva a posição da barra lateral, a última ferramenta aberta e seu idioma no Chrome, neste dispositivo; remover a extensão apaga esses dados. Informações só são enviadas se você usar o formulário de feedback descrito abaixo. O uso de dados pelo Paperwork segue a Política de Dados do Usuário da Chrome Web Store, incluindo os requisitos de Uso Limitado (Limited Use)."
     },
+    "desktop": {
+      "title": "App para Windows e Mac",
+      "body": "O app para computador abre, edita e salva seus arquivos no seu dispositivo, e não coleta estatísticas de uso. Ao iniciar, e a cada poucas horas enquanto está aberto, ele verifica em paperwork.tools e no GitHub se há uma nova versão. As atualizações são baixadas do GitHub somente quando você decide atualizar. Ao iniciar, ele também carrega o botão de feedback da Shipped (shipped.tools). Esses serviços recebem informações padrão das requisições, como seu endereço IP, mas nunca seus arquivos nem os nomes deles."
+    },
     "feedback": {
       "title": "Feedback",
       "body": "Se você enviar feedback, o formulário é fornecido pelo Shipped (shipped.tools) e sua mensagem chega ao desenvolvedor por esse serviço. Ele só carrega quando você o abre e nunca recebe seus PDFs. Seu nome, e-mail e capturas de tela são opcionais; seu e-mail é usado apenas para responder a você. Não inclua informações confidenciais."
