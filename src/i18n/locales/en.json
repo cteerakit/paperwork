@@ -28,6 +28,9 @@
     "workspacePlaceholder": "Enable JavaScript to choose a PDF and use the tool. Your documents are processed on your device. Instructions are below.",
     "notFoundTitle": "Page not found",
     "notFoundDescription": "This page doesn’t exist. Browse the PDF tools to find what you need.",
+    "toolGuides": "Guides for this tool",
+    "keepReading": "Keep reading",
+    "landingTagline": "Free, with no account. Works right in your browser.",
     "tools": {
       "toImages": {
         "step1": "Choose the PDF you want to convert.",
@@ -1047,6 +1050,62 @@
     "open": {
       "title": "Open with Paperwork",
       "description": "Choose a tool for the PDF you opened with Paperwork."
+    }
+  },
+  "landing": {
+    "compress100kb": {
+      "title": "Compress PDF to 100KB, free and private — Paperwork",
+      "description": "Get a PDF under a 100 KB upload limit in your browser. See which settings to use, what’s realistic for your file, and what to try when it’s still too big.",
+      "heading": "Compress a PDF to 100 KB",
+      "name": "Compress PDF to 100 KB"
+    },
+    "compress1mb": {
+      "title": "Compress PDF to 1MB, free and private — Paperwork",
+      "description": "Shrink a scanned or photo-heavy PDF to under 1 MB in your browser, with text kept selectable where possible. No upload, no account, no watermark.",
+      "heading": "Compress a PDF to 1 MB",
+      "name": "Compress PDF to 1 MB"
+    },
+    "compressEmail": {
+      "title": "Compress a PDF for email, free — Paperwork",
+      "description": "Attachment too large? Make your PDF small enough to email without uploading it anywhere first. Free, with no account needed.",
+      "heading": "Compress a PDF for email",
+      "name": "Compress PDF for email"
+    },
+    "mergeNoUpload": {
+      "title": "Merge PDF without uploading your files — Paperwork",
+      "description": "Combine PDFs entirely on your own device. Nothing is sent to a server, and you can check that yourself. Free, with no account.",
+      "heading": "Merge PDFs without uploading them",
+      "name": "Merge PDF without uploading"
+    },
+    "signNoAccount": {
+      "title": "Sign a PDF free, no account needed — Paperwork",
+      "description": "Draw, type or upload your signature and place it on a PDF. No account, no email address, no trial, and your document stays on your device.",
+      "heading": "Sign a PDF free, with no account",
+      "name": "Sign PDF free, no account"
+    },
+    "jpgToPdf": {
+      "title": "JPG to PDF converter, free and private — Paperwork",
+      "description": "Turn one or many JPG photos into a single PDF in your browser. Drag to reorder, choose A4, Letter or image size, and download. No upload.",
+      "heading": "Convert JPG to PDF",
+      "name": "JPG to PDF"
+    },
+    "pdfToPng": {
+      "title": "PDF to PNG converter, up to 300 dpi — Paperwork",
+      "description": "Save PDF pages as sharp PNG images at 72, 150 or 300 dpi. Pick the pages you need and convert them in your browser, with no upload.",
+      "heading": "Convert PDF to PNG",
+      "name": "PDF to PNG"
+    },
+    "privateEditor": {
+      "title": "Private PDF editor that never uploads files — Paperwork",
+      "description": "Add text, highlights, shapes, images and comments to a PDF without sending it to a server. See what it can edit, and how to check the privacy claim.",
+      "heading": "A private PDF editor that works on your device",
+      "name": "Private PDF editor"
+    },
+    "offline": {
+      "title": "Offline PDF tools for any device, free — Paperwork",
+      "description": "Merge, split, compress, sign and protect PDFs with no internet connection. Open Paperwork once, install it if you like, and keep working offline.",
+      "heading": "PDF tools that work offline",
+      "name": "Offline PDF tools"
     }
   }
 }

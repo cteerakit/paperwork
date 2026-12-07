@@ -3,9 +3,11 @@ import { renderPage } from "@/entry-static"
 import { ARTICLES, findArticle, relatedArticles } from "@/content/articles"
 import { COMPARISONS } from "@/content/comparisons"
 import { GUIDES } from "@/content/guides"
-import { LANDING } from "@/content/landing"
+import { LANDING } from "@/content/landing/en"
 import { loadArticle } from "@/content/load"
+import { DEFAULT_LANGUAGE, LANGUAGES, localizedPath } from "@/i18n/languages"
 import en from "@/i18n/locales/en.json"
+import { MESSAGES } from "@/i18n/messages"
 import {
   ARTICLE_PAGES,
   NOT_FOUND_PAGE,
@@ -69,26 +71,93 @@ describe("articles", () => {
     }
   })
 
-  it("exists only in English", async () => {
-    expect(await renderPage("/jpg-to-pdf", "th")).not.toContain("Convert JPG to PDF")
+  it("publishes guides and comparisons only in English", async () => {
+    const path = "/guides/merge-pdf"
+    const url = `https://paperwork.tools${path}`
+    expect(await renderPage(path, "th")).not.toContain(findArticle(path)!.heading)
     expect(await renderPage("/merge", "th")).not.toContain("/guides")
-    expect(socialPage("/jpg-to-pdf/")).toMatchObject({ path: "/jpg-to-pdf" })
-    expect(socialPage("/jpg-to-pdf", "th")).toBe(NOT_FOUND_PAGE)
-    expect(findArticle("/th/jpg-to-pdf")).toBeUndefined()
-    expect(pageLinks(socialPage("/jpg-to-pdf"), "en")).toEqual([
-      { rel: "canonical", href: "https://paperwork.tools/jpg-to-pdf" },
-      { rel: "alternate", hreflang: "en", href: "https://paperwork.tools/jpg-to-pdf" },
-      { rel: "alternate", hreflang: "x-default", href: "https://paperwork.tools/jpg-to-pdf" },
+    expect(socialPage(`${path}/`)).toMatchObject({ path })
+    expect(socialPage(path, "th")).toBe(NOT_FOUND_PAGE)
+    expect(findArticle(path, "th")).toBeUndefined()
+    expect(pageLinks(socialPage(path), "en")).toEqual([
+      { rel: "canonical", href: url },
+      { rel: "alternate", hreflang: "en", href: url },
+      { rel: "alternate", hreflang: "x-default", href: url },
     ])
   })
 
-  it("switches language to the tool an article covers", () => {
-    expect(translatedPath("/jpg-to-pdf", "th")).toBe("/images-to-pdf")
-    expect(translatedPath("/offline-pdf-tools", "th")).toBe("/")
+  it("publishes landing pages in every language", () => {
+    expect(socialPage("/jpg-to-pdf", "th")).toMatchObject({ path: "/jpg-to-pdf" })
+    const links = pageLinks(socialPage("/jpg-to-pdf", "th"), "th")
+    expect(links[0]).toEqual({ rel: "canonical", href: "https://paperwork.tools/th/jpg-to-pdf" })
+    expect(links).toHaveLength(LANGUAGES.length + 2)
+  })
+
+  it("links tools to their landing pages in the same language", async () => {
+    const html = await renderPage("/compress", "th")
+    expect(html).toContain('href="/th/compress-pdf-to-100kb"')
+    expect(html).toContain(MESSAGES.th.landing.compress100kb.name)
+  })
+
+  it("switches language to the same landing page, or to the tool an English article covers", () => {
+    expect(translatedPath("/jpg-to-pdf", "th")).toBe("/jpg-to-pdf")
+    expect(translatedPath("/guides/images-to-pdf", "th")).toBe("/images-to-pdf")
+    expect(translatedPath("/paperwork-vs-ilovepdf", "th")).toBe("/")
     expect(translatedPath("/jpg-to-pdf", "en")).toBe("/jpg-to-pdf")
     expect(translatedPath("/merge", "th")).toBe("/merge")
   })
 })
+
+/** Every string of an article's text, in order, by where it is. */
+const strings = (value: unknown, at = ""): [string, string][] =>
+  typeof value === "string"
+    ? [[at, value]]
+    : Object.entries(value as object).flatMap(([key, item]) => strings(item, `${at}.${key}`))
+
+/** The numbers in a text, ignoring how a language groups thousands and spells small counts. */
+const numbers = (text: string) =>
+  (text.replace(/(?<=\d)[.,\s](?=\d{3}(?!\d))/g, "").match(/\d+/g) ?? []).filter((n) => +n > 10).sort()
+
+describe.each(LANGUAGES.map(({ code }) => code).filter((code) => code !== DEFAULT_LANGUAGE))(
+  "landing pages in %s",
+  (language) => {
+    const landing = ARTICLES.filter(({ kind }) => kind === "landing")
+
+    it("have the structure and numbers of the English text", async () => {
+      for (const article of landing) {
+        const english = strings(await loadArticle(article))
+        const translated = strings(await loadArticle(article, language))
+        expect(translated.map(([at]) => at), article.path).toEqual(english.map(([at]) => at))
+        translated.forEach(([at, text], index) => {
+          const where = `${article.path}${at}`
+          expect(text.trim(), where).not.toBe("")
+          expect(text, where).not.toBe(english[index][1])
+          expect(numbers(text), where).toEqual(numbers(english[index][1]))
+        })
+      }
+    })
+
+    it("name buttons and tools the way the app does", async () => {
+      const labels = new Set(strings(MESSAGES[language]).map(([, text]) => text))
+      // Steps quote what to choose; each quoted name has to be a label people can find.
+      for (const article of landing)
+        for (const item of (await loadArticle(article, language)).steps!.items)
+          for (const [, label] of item.matchAll(/[“„‘«「]\s?(.+?)\s?[”“’»」]/g))
+            if (!/^\d/.test(label)) expect(labels, `${article.path}: ${item}`).toContain(label)
+    })
+
+    it.each(landing)("render $path with valid links", async (article) => {
+      const html = await renderPage(article.path, language)
+      const { key } = article
+      expect(html.match(/<h1\b/g)).toHaveLength(1)
+      expect(html).toContain(MESSAGES[language].landing[key!].heading)
+      const known = new Set(
+        [...SOCIAL_PAGES, ...landing].map(({ path }) => localizedPath(path, language))
+      )
+      for (const [, href] of html.matchAll(/<a\b[^>]*href="(\/[^"]*)"/g)) expect(known).toContain(href)
+    })
+  }
+)
 
 describe("link preview images", () => {
   it("gives tools an image per language, articles their own, and other pages the shared one", () => {

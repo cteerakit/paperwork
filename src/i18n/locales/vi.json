@@ -28,6 +28,9 @@
     "workspacePlaceholder": "Hãy bật JavaScript để chọn PDF và dùng công cụ. Tài liệu của bạn được xử lý trên thiết bị của bạn. Hướng dẫn ở bên dưới.",
     "notFoundTitle": "Không tìm thấy trang",
     "notFoundDescription": "Trang này không tồn tại. Hãy xem các công cụ PDF để tìm thứ bạn cần.",
+    "toolGuides": "Hướng dẫn cho công cụ này",
+    "keepReading": "Đọc tiếp",
+    "landingTagline": "Miễn phí, không cần tài khoản. Dùng ngay trong trình duyệt.",
     "tools": {
       "toImages": {
         "step1": "Chọn tệp PDF bạn muốn chuyển đổi.",
@@ -1035,6 +1038,62 @@
     "open": {
       "title": "Mở bằng Paperwork",
       "description": "Chọn công cụ cho tệp PDF bạn đã mở bằng Paperwork."
+    }
+  },
+  "landing": {
+    "compress100kb": {
+      "title": "Nén PDF xuống 100KB, miễn phí và riêng tư — Paperwork",
+      "description": "Giảm PDF xuống dưới giới hạn tải lên 100 KB ngay trong trình duyệt. Xem nên dùng thiết lập nào, tệp của bạn giảm được đến đâu và cần làm gì khi tệp vẫn quá lớn.",
+      "heading": "Nén PDF xuống 100 KB",
+      "name": "Nén PDF xuống 100 KB"
+    },
+    "compress1mb": {
+      "title": "Nén PDF xuống 1MB, miễn phí và riêng tư — Paperwork",
+      "description": "Giảm PDF quét hoặc nhiều ảnh xuống dưới 1 MB trong trình duyệt, giữ văn bản chọn được khi có thể. Không tải lên, không cần tài khoản, không có hình mờ.",
+      "heading": "Nén PDF xuống 1 MB",
+      "name": "Nén PDF xuống 1 MB"
+    },
+    "compressEmail": {
+      "title": "Nén PDF để gửi email, miễn phí — Paperwork",
+      "description": "Tệp đính kèm quá lớn? Giảm PDF đến mức đủ nhỏ để gửi qua email mà không cần tải lên đâu trước. Miễn phí, không cần tài khoản.",
+      "heading": "Nén PDF để gửi qua email",
+      "name": "Nén PDF để gửi email"
+    },
+    "mergeNoUpload": {
+      "title": "Ghép PDF mà không cần tải tệp lên — Paperwork",
+      "description": "Ghép PDF hoàn toàn trên thiết bị của bạn. Không có gì được gửi đến máy chủ, và bạn có thể tự kiểm chứng. Miễn phí, không cần tài khoản.",
+      "heading": "Ghép PDF mà không cần tải lên",
+      "name": "Ghép PDF không cần tải lên"
+    },
+    "signNoAccount": {
+      "title": "Ký PDF miễn phí, không cần tài khoản — Paperwork",
+      "description": "Vẽ, gõ hoặc tải lên chữ ký rồi đặt vào PDF. Không cần tài khoản, không cần email, không dùng thử, và tài liệu vẫn nằm trên thiết bị của bạn.",
+      "heading": "Ký PDF miễn phí, không cần tài khoản",
+      "name": "Ký PDF miễn phí, không tài khoản"
+    },
+    "jpgToPdf": {
+      "title": "Chuyển JPG sang PDF, miễn phí và riêng tư — Paperwork",
+      "description": "Chuyển một hay nhiều ảnh JPG thành một tệp PDF trong trình duyệt. Kéo để sắp xếp, chọn A4, Letter hoặc bằng kích thước ảnh, rồi tải xuống. Không tải lên.",
+      "heading": "Chuyển JPG sang PDF",
+      "name": "JPG sang PDF"
+    },
+    "pdfToPng": {
+      "title": "Chuyển PDF sang PNG, tối đa 300 dpi — Paperwork",
+      "description": "Lưu các trang PDF thành ảnh PNG sắc nét ở 72, 150 hoặc 300 dpi. Chọn những trang bạn cần và chuyển đổi trong trình duyệt, không tải lên.",
+      "heading": "Chuyển PDF sang PNG",
+      "name": "PDF sang PNG"
+    },
+    "privateEditor": {
+      "title": "Trình chỉnh sửa PDF riêng tư, không tải tệp lên — Paperwork",
+      "description": "Thêm văn bản, đánh dấu, hình khối, hình ảnh và nhận xét vào PDF mà không gửi đến máy chủ. Xem công cụ chỉnh sửa được gì và cách kiểm chứng sự riêng tư.",
+      "heading": "Trình chỉnh sửa PDF riêng tư, chạy trên thiết bị của bạn",
+      "name": "Trình chỉnh sửa PDF riêng tư"
+    },
+    "offline": {
+      "title": "Công cụ PDF ngoại tuyến miễn phí cho mọi thiết bị — Paperwork",
+      "description": "Ghép, tách, nén, ký và bảo vệ PDF khi không có kết nối internet. Mở Paperwork một lần, cài đặt nếu muốn, rồi tiếp tục làm việc ngoại tuyến.",
+      "heading": "Công cụ PDF hoạt động ngoại tuyến",
+      "name": "Công cụ PDF ngoại tuyến"
     }
   }
 }

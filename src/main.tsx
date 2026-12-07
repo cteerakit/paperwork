@@ -38,8 +38,11 @@ let redirected = false
 }
 
 // Articles are prerendered with their text, so it has to be there before the page hydrates.
-const article = __NATIVE_APP__ ? undefined : findArticle(location.pathname)
-if (article) await loadArticle(article).catch(() => {})
+if (!__NATIVE_APP__) {
+  const { language, path } = splitLanguage(location.pathname)
+  const article = findArticle(path, language)
+  if (article) await loadArticle(article, language).catch(() => {})
+}
 
 // Shared PDFs are only meant to live until /open reads them; clear any a closed tab left behind.
 if (!new URLSearchParams(location.search).has("shared")) void discardSharedFiles()

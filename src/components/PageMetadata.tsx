@@ -20,15 +20,8 @@ export function PageMetadata() {
     const page = socialPage(path, language)
     // The strings follow the URL; until a language's strings load, the page keeps English text.
     const text =
-      page.key && i18n.resolvedLanguage === language
-        ? pageText(page, {
-            meta: {
-              [page.key]: {
-                title: t(`meta.${page.key}.title`),
-                description: t(`meta.${page.key}.description`),
-              },
-            },
-          })
+      i18n.resolvedLanguage === language
+        ? pageText(page, i18n.getResourceBundle(language, "translation"))
         : pageText(page)
     document.title = text.title
 
@@ -56,7 +49,7 @@ export function PageMetadata() {
         script.textContent = structuredDataJson(page, language, (key) => t(key), body)
         if (!structuredData) document.head.appendChild(script)
       }
-      if ("article" in page) void loadArticle(page.article).then(write, () => {})
+      if ("article" in page) void loadArticle(page.article, language).then(write, () => {})
       else write()
     }
 
@@ -72,6 +65,6 @@ export function PageMetadata() {
     return () => {
       active = false
     }
-  }, [path, language, t, i18n.resolvedLanguage])
+  }, [path, language, t, i18n, i18n.resolvedLanguage])
   return null
 }

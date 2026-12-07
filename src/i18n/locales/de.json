@@ -28,6 +28,9 @@
     "workspacePlaceholder": "Aktiviere JavaScript, um ein PDF auszuwählen und das Tool zu verwenden. Deine Dokumente werden auf deinem Gerät verarbeitet. Die Anleitung findest du unten.",
     "notFoundTitle": "Seite nicht gefunden",
     "notFoundDescription": "Diese Seite gibt es nicht. Sieh dir die PDF-Tools an, um zu finden, was du brauchst.",
+    "toolGuides": "Anleitungen zu diesem Tool",
+    "keepReading": "Weiterlesen",
+    "landingTagline": "Kostenlos und ohne Konto. Läuft direkt in deinem Browser.",
     "tools": {
       "toImages": {
         "step1": "Wähle das PDF, das du umwandeln möchtest.",
@@ -1047,6 +1050,62 @@
     "open": {
       "title": "Mit Paperwork öffnen",
       "description": "Wähle ein Tool für das PDF, das du mit Paperwork geöffnet hast."
+    }
+  },
+  "landing": {
+    "compress100kb": {
+      "title": "PDF auf 100 KB komprimieren, kostenlos und privat — Paperwork",
+      "description": "Bring ein PDF im Browser unter das Upload-Limit von 100 KB. Erfahre, welche Einstellungen helfen, was realistisch ist und was du tun kannst, wenn es zu groß bleibt.",
+      "heading": "PDF auf 100 KB komprimieren",
+      "name": "PDF auf 100 KB komprimieren"
+    },
+    "compress1mb": {
+      "title": "PDF auf 1 MB komprimieren, kostenlos und privat — Paperwork",
+      "description": "Verkleinere ein gescanntes oder bildreiches PDF im Browser auf unter 1 MB, nach Möglichkeit mit markierbarem Text. Ohne Upload, Konto oder Wasserzeichen.",
+      "heading": "PDF auf 1 MB komprimieren",
+      "name": "PDF auf 1 MB komprimieren"
+    },
+    "compressEmail": {
+      "title": "PDF für E-Mail komprimieren, kostenlos — Paperwork",
+      "description": "Anhang zu groß? Mach dein PDF klein genug für eine E-Mail, ohne es vorher irgendwo hochzuladen. Kostenlos und ohne Konto.",
+      "heading": "PDF für den E-Mail-Versand komprimieren",
+      "name": "PDF für E-Mail komprimieren"
+    },
+    "mergeNoUpload": {
+      "title": "PDFs zusammenfügen ohne Upload — Paperwork",
+      "description": "Füge PDFs komplett auf deinem eigenen Gerät zusammen. Nichts wird an einen Server gesendet, und das kannst du selbst prüfen. Kostenlos und ohne Konto.",
+      "heading": "PDFs zusammenfügen, ohne sie hochzuladen",
+      "name": "PDF zusammenfügen ohne Upload"
+    },
+    "signNoAccount": {
+      "title": "PDF kostenlos unterschreiben, ohne Konto — Paperwork",
+      "description": "Zeichne, tippe oder lade deine Unterschrift hoch und platziere sie auf einem PDF. Ohne Konto, E-Mail-Adresse oder Testphase. Dein Dokument bleibt auf deinem Gerät.",
+      "heading": "PDF kostenlos und ohne Konto unterschreiben",
+      "name": "PDF kostenlos unterschreiben, ohne Konto"
+    },
+    "jpgToPdf": {
+      "title": "JPG in PDF umwandeln, kostenlos und privat — Paperwork",
+      "description": "Mach aus einem oder vielen JPG-Fotos im Browser ein einziges PDF. Reihenfolge per Ziehen ändern, A4, Letter oder Bildgröße wählen, herunterladen. Ohne Upload.",
+      "heading": "JPG in PDF umwandeln",
+      "name": "JPG in PDF"
+    },
+    "pdfToPng": {
+      "title": "PDF in PNG umwandeln, bis zu 300 dpi — Paperwork",
+      "description": "Speichere PDF-Seiten als scharfe PNG-Bilder mit 72, 150 oder 300 dpi. Wähle die Seiten, die du brauchst, und wandle sie im Browser um, ohne Upload.",
+      "heading": "PDF in PNG umwandeln",
+      "name": "PDF in PNG"
+    },
+    "privateEditor": {
+      "title": "Privater PDF-Editor, der nie Dateien hochlädt — Paperwork",
+      "description": "Füge Text, Markierungen, Formen, Bilder und Kommentare hinzu, ohne das PDF an einen Server zu senden. Sieh, was geht und wie du den Datenschutz prüfst.",
+      "heading": "Ein privater PDF-Editor, der auf deinem Gerät läuft",
+      "name": "Privater PDF-Editor"
+    },
+    "offline": {
+      "title": "Kostenlose Offline-PDF-Tools für jedes Gerät — Paperwork",
+      "description": "PDFs ohne Internet zusammenfügen, teilen, komprimieren, unterschreiben und schützen. Paperwork einmal öffnen, bei Bedarf installieren und offline weiterarbeiten.",
+      "heading": "PDF-Tools, die offline funktionieren",
+      "name": "Offline-PDF-Tools"
     }
   }
 }

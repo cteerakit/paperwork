@@ -28,6 +28,9 @@
     "workspacePlaceholder": "Ative o JavaScript para escolher um PDF e usar a ferramenta. Seus documentos são processados no seu dispositivo. As instruções estão abaixo.",
     "notFoundTitle": "Página não encontrada",
     "notFoundDescription": "Esta página não existe. Veja as ferramentas de PDF para encontrar o que você precisa.",
+    "toolGuides": "Guias para esta ferramenta",
+    "keepReading": "Continue lendo",
+    "landingTagline": "Grátis e sem conta. Funciona direto no seu navegador.",
     "tools": {
       "toImages": {
         "step1": "Escolha o PDF que você quer converter.",
@@ -1047,6 +1050,62 @@
     "open": {
       "title": "Abrir com o Paperwork",
       "description": "Escolha uma ferramenta para o PDF que você abriu com o Paperwork."
+    }
+  },
+  "landing": {
+    "compress100kb": {
+      "title": "Comprimir PDF para 100 KB, grátis e privado — Paperwork",
+      "description": "Deixe um PDF abaixo do limite de 100 KB no seu navegador. Veja quais ajustes usar, o que é realista para o seu arquivo e o que tentar se ele ainda estiver grande.",
+      "heading": "Comprimir um PDF para 100 KB",
+      "name": "Comprimir PDF para 100 KB"
+    },
+    "compress1mb": {
+      "title": "Comprimir PDF para 1 MB, grátis e privado — Paperwork",
+      "description": "Reduza um PDF digitalizado ou cheio de fotos para menos de 1 MB no navegador, com o texto selecionável sempre que possível. Sem upload, conta ou marca-d’água.",
+      "heading": "Comprimir um PDF para 1 MB",
+      "name": "Comprimir PDF para 1 MB"
+    },
+    "compressEmail": {
+      "title": "Comprimir PDF para enviar por e-mail, grátis — Paperwork",
+      "description": "Anexo grande demais? Deixe seu PDF pequeno o bastante para o e-mail sem precisar enviá-lo antes a nenhum site. Grátis e sem conta.",
+      "heading": "Comprimir um PDF para enviar por e-mail",
+      "name": "Comprimir PDF para e-mail"
+    },
+    "mergeNoUpload": {
+      "title": "Juntar PDF sem enviar seus arquivos — Paperwork",
+      "description": "Junte PDFs inteiramente no seu próprio dispositivo. Nada é enviado a um servidor, e você mesmo pode conferir. Grátis e sem conta.",
+      "heading": "Juntar PDFs sem fazer upload",
+      "name": "Juntar PDF sem fazer upload"
+    },
+    "signNoAccount": {
+      "title": "Assinar PDF grátis, sem criar conta — Paperwork",
+      "description": "Desenhe, digite ou envie uma imagem da sua assinatura e coloque-a em um PDF. Sem conta, e-mail ou período de teste, e o documento fica no seu dispositivo.",
+      "heading": "Assinar um PDF grátis, sem criar conta",
+      "name": "Assinar PDF grátis, sem conta"
+    },
+    "jpgToPdf": {
+      "title": "Converter JPG em PDF, grátis e privado — Paperwork",
+      "description": "Transforme uma ou várias fotos JPG em um único PDF no navegador. Arraste para ordenar, escolha A4, Carta ou o tamanho da imagem e baixe. Sem upload.",
+      "heading": "Converter JPG em PDF",
+      "name": "JPG para PDF"
+    },
+    "pdfToPng": {
+      "title": "Converter PDF em PNG, até 300 dpi — Paperwork",
+      "description": "Salve páginas de PDF como imagens PNG nítidas a 72, 150 ou 300 dpi. Escolha as páginas de que precisa e converta no navegador, sem upload.",
+      "heading": "Converter PDF em PNG",
+      "name": "PDF para PNG"
+    },
+    "privateEditor": {
+      "title": "Editor de PDF privado que não envia arquivos — Paperwork",
+      "description": "Adicione texto, destaques, formas, imagens e comentários a um PDF sem enviá-lo a um servidor. Veja o que dá para editar e como conferir a privacidade.",
+      "heading": "Um editor de PDF privado que funciona no seu dispositivo",
+      "name": "Editor de PDF privado"
+    },
+    "offline": {
+      "title": "Ferramentas de PDF offline, grátis — Paperwork",
+      "description": "Junte, divida, comprima, assine e proteja PDFs sem conexão com a internet. Abra o Paperwork uma vez, instale se quiser e continue trabalhando offline.",
+      "heading": "Ferramentas de PDF que funcionam offline",
+      "name": "Ferramentas de PDF offline"
     }
   }
 }

@@ -28,6 +28,9 @@
     "workspacePlaceholder": "Aktifkan JavaScript untuk memilih PDF dan menggunakan alat ini. Dokumen Anda diproses di perangkat Anda. Petunjuknya ada di bawah.",
     "notFoundTitle": "Halaman tidak ditemukan",
     "notFoundDescription": "Halaman ini tidak ada. Jelajahi alat PDF untuk menemukan yang Anda butuhkan.",
+    "toolGuides": "Panduan untuk alat ini",
+    "keepReading": "Baca juga",
+    "landingTagline": "Gratis, tanpa akun. Langsung berjalan di browser Anda.",
     "tools": {
       "toImages": {
         "step1": "Pilih PDF yang ingin Anda konversi.",
@@ -1035,6 +1038,62 @@
     "open": {
       "title": "Buka dengan Paperwork",
       "description": "Pilih alat untuk PDF yang Anda buka dengan Paperwork."
+    }
+  },
+  "landing": {
+    "compress100kb": {
+      "title": "Kompres PDF ke 100KB, gratis dan privat — Paperwork",
+      "description": "Perkecil PDF hingga di bawah batas unggah 100 KB di browser Anda. Lihat setelan yang cocok, hasil yang realistis untuk file Anda, dan solusi jika masih terlalu besar.",
+      "heading": "Kompres PDF ke 100 KB",
+      "name": "Kompres PDF ke 100 KB"
+    },
+    "compress1mb": {
+      "title": "Kompres PDF ke 1MB, gratis dan privat — Paperwork",
+      "description": "Perkecil PDF hasil pindaian atau penuh foto hingga di bawah 1 MB di browser, dengan teks tetap bisa dipilih jika memungkinkan. Tanpa unggah, akun, atau tanda air.",
+      "heading": "Kompres PDF ke 1 MB",
+      "name": "Kompres PDF ke 1 MB"
+    },
+    "compressEmail": {
+      "title": "Kompres PDF untuk email, gratis — Paperwork",
+      "description": "Lampiran terlalu besar? Perkecil PDF agar bisa dikirim lewat email tanpa mengunggahnya ke mana pun terlebih dahulu. Gratis, tanpa perlu akun.",
+      "heading": "Kompres PDF untuk dikirim lewat email",
+      "name": "Kompres PDF untuk email"
+    },
+    "mergeNoUpload": {
+      "title": "Gabungkan PDF tanpa mengunggah file — Paperwork",
+      "description": "Gabungkan PDF sepenuhnya di perangkat Anda sendiri. Tidak ada yang dikirim ke server, dan Anda bisa memeriksanya sendiri. Gratis, tanpa akun.",
+      "heading": "Gabungkan PDF tanpa mengunggahnya",
+      "name": "Gabungkan PDF tanpa unggah"
+    },
+    "signNoAccount": {
+      "title": "Tanda tangani PDF gratis, tanpa akun — Paperwork",
+      "description": "Gambar, ketik, atau unggah tanda tangan Anda dan letakkan di PDF. Tanpa akun, alamat email, atau masa uji coba, dan dokumen tetap di perangkat Anda.",
+      "heading": "Tanda tangani PDF gratis, tanpa akun",
+      "name": "Tanda tangan PDF gratis, tanpa akun"
+    },
+    "jpgToPdf": {
+      "title": "Ubah JPG ke PDF, gratis dan privat — Paperwork",
+      "description": "Ubah satu atau banyak foto JPG menjadi satu PDF di browser Anda. Seret untuk mengurutkan, pilih A4, Letter, atau ukuran gambar, lalu unduh. Tanpa unggah.",
+      "heading": "Ubah JPG ke PDF",
+      "name": "JPG ke PDF"
+    },
+    "pdfToPng": {
+      "title": "Ubah PDF ke PNG, hingga 300 dpi — Paperwork",
+      "description": "Simpan halaman PDF sebagai gambar PNG yang tajam pada 72, 150, atau 300 dpi. Pilih halaman yang Anda perlukan dan ubah di browser, tanpa unggah.",
+      "heading": "Ubah PDF ke PNG",
+      "name": "PDF ke PNG"
+    },
+    "privateEditor": {
+      "title": "Editor PDF privat yang tidak mengunggah file — Paperwork",
+      "description": "Tambahkan teks, sorotan, bentuk, gambar, dan komentar ke PDF tanpa mengirimnya ke server. Lihat apa yang bisa diedit, dan cara memeriksa klaim privasinya.",
+      "heading": "Editor PDF privat yang bekerja di perangkat Anda",
+      "name": "Editor PDF privat"
+    },
+    "offline": {
+      "title": "Alat PDF offline gratis untuk semua perangkat — Paperwork",
+      "description": "Gabungkan, pisahkan, kompres, tanda tangani, dan lindungi PDF tanpa koneksi internet. Buka Paperwork sekali, pasang jika mau, lalu terus bekerja secara offline.",
+      "heading": "Alat PDF yang bekerja offline",
+      "name": "Alat PDF offline"
     }
   }
 }

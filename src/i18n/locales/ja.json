@@ -28,6 +28,9 @@
     "workspacePlaceholder": "PDF を選んでツールを使うには、JavaScript を有効にしてください。ドキュメントはお使いのデバイス上で処理されます。使い方は以下をご覧ください。",
     "notFoundTitle": "ページが見つかりません",
     "notFoundDescription": "このページは存在しません。PDF ツールの一覧から目的のツールをお探しください。",
+    "toolGuides": "このツールのガイド",
+    "keepReading": "続けて読む",
+    "landingTagline": "無料・登録不要。ブラウザーですぐに使えます。",
     "tools": {
       "toImages": {
         "step1": "変換したい PDF を選びます。",
@@ -1035,6 +1038,62 @@
     "open": {
       "title": "Paperwork で開く",
       "description": "Paperwork で開いた PDF に使うツールを選んでください。"
+    }
+  },
+  "landing": {
+    "compress100kb": {
+      "title": "PDF を 100KB 以下に圧縮（無料・アップロード不要） — Paperwork",
+      "description": "アップロード上限 100 KB に収まるように、PDF をブラウザーで圧縮します。使う設定、どこまで小さくできるか、まだ大きいときの対処法も紹介します。",
+      "heading": "PDF を 100 KB に圧縮",
+      "name": "PDF を 100 KB に圧縮"
+    },
+    "compress1mb": {
+      "title": "PDF を 1MB 以下に圧縮（無料・アップロード不要） — Paperwork",
+      "description": "スキャンや写真の多い PDF を、ブラウザーで 1 MB 未満に縮小します。できるかぎり文字を選択できる状態に保ちます。アップロード、登録、透かしはありません。",
+      "heading": "PDF を 1 MB に圧縮",
+      "name": "PDF を 1 MB に圧縮"
+    },
+    "compressEmail": {
+      "title": "メール添付用に PDF を圧縮（無料） — Paperwork",
+      "description": "添付ファイルが大きすぎるときに。PDF をどこにもアップロードせずに、メールで送れるサイズまで小さくします。無料で、アカウントも不要です。",
+      "heading": "メールで送れるサイズに PDF を圧縮",
+      "name": "メール用に PDF を圧縮"
+    },
+    "mergeNoUpload": {
+      "title": "アップロードせずに PDF を結合 — Paperwork",
+      "description": "PDF の結合がすべてお使いのデバイス上で完了します。サーバーには何も送信されず、それを自分で確かめることもできます。無料、アカウント不要です。",
+      "heading": "アップロードせずに PDF を結合",
+      "name": "アップロードせずに PDF を結合"
+    },
+    "signNoAccount": {
+      "title": "PDF に無料で署名、アカウント不要 — Paperwork",
+      "description": "署名を手書き、入力、またはアップロードして PDF に配置します。アカウントもメールアドレスも試用登録も不要で、文書はお使いのデバイスにとどまります。",
+      "heading": "アカウントなしで PDF に無料で署名",
+      "name": "PDF に無料で署名、登録不要"
+    },
+    "jpgToPdf": {
+      "title": "JPG を PDF に変換（無料・アップロード不要） — Paperwork",
+      "description": "1 枚または複数の JPG 写真を、ブラウザーで 1 つの PDF にまとめます。ドラッグで並べ替え、A4、レター、画像サイズから選んでダウンロード。アップロード不要です。",
+      "heading": "JPG を PDF に変換",
+      "name": "JPG を PDF に変換"
+    },
+    "pdfToPng": {
+      "title": "PDF を PNG に変換、最大 300 dpi — Paperwork",
+      "description": "PDF のページを 72、150、300 dpi の鮮明な PNG 画像として保存します。必要なページを選び、アップロードせずにブラウザーで変換できます。",
+      "heading": "PDF を PNG に変換",
+      "name": "PDF を PNG に変換"
+    },
+    "privateEditor": {
+      "title": "ファイルをアップロードしない PDF エディター — Paperwork",
+      "description": "サーバーに送信せずに、PDF に文字、ハイライト、図形、画像、コメントを追加できます。編集できる内容と、プライバシーを自分で確かめる方法も紹介します。",
+      "heading": "デバイス上で動くプライベートな PDF エディター",
+      "name": "プライベートな PDF エディター"
+    },
+    "offline": {
+      "title": "オフラインで使える無料の PDF ツール — Paperwork",
+      "description": "インターネットに接続せずに、PDF の結合、分割、圧縮、署名、保護ができます。Paperwork を一度開き、必要ならインストールすれば、オフラインでも作業を続けられます。",
+      "heading": "オフラインで使える PDF ツール",
+      "name": "オフライン PDF ツール"
     }
   }
 }

@@ -28,6 +28,9 @@
     "workspacePlaceholder": "请启用 JavaScript 以选择 PDF 并使用此工具。您的文档在您的设备上处理。使用说明见下方。",
     "notFoundTitle": "找不到页面",
     "notFoundDescription": "此页面不存在。请浏览 PDF 工具，找到您需要的功能。",
+    "toolGuides": "此工具的指南",
+    "keepReading": "继续阅读",
+    "landingTagline": "免费，无需注册，在浏览器中即可使用。",
     "tools": {
       "toImages": {
         "step1": "选择要转换的 PDF。",
@@ -1035,6 +1038,62 @@
     "open": {
       "title": "用 Paperwork 打开",
       "description": "为您用 Paperwork 打开的 PDF 选择一个工具。"
+    }
+  },
+  "landing": {
+    "compress100kb": {
+      "title": "PDF 压缩到 100KB，免费且保护隐私 — Paperwork",
+      "description": "在浏览器中把 PDF 压缩到 100 KB 的上传限制以内。了解该用哪些设置、您的文件能压到多小，以及仍然太大时该怎么办。",
+      "heading": "将 PDF 压缩到 100 KB",
+      "name": "PDF 压缩到 100 KB"
+    },
+    "compress1mb": {
+      "title": "PDF 压缩到 1MB，免费且保护隐私 — Paperwork",
+      "description": "在浏览器中把扫描件或图片较多的 PDF 缩小到 1 MB 以下，并尽可能保留可选择的文字。无需上传，无需注册，没有水印。",
+      "heading": "将 PDF 压缩到 1 MB",
+      "name": "PDF 压缩到 1 MB"
+    },
+    "compressEmail": {
+      "title": "压缩 PDF 以便用邮件发送，免费 — Paperwork",
+      "description": "附件太大？无需先上传到任何地方，就能把 PDF 缩小到可以用邮件发送的大小。免费，无需注册账号。",
+      "heading": "压缩 PDF 以便用邮件发送",
+      "name": "压缩 PDF 用于邮件"
+    },
+    "mergeNoUpload": {
+      "title": "无需上传文件即可合并 PDF — Paperwork",
+      "description": "完全在您自己的设备上合并 PDF。不会向服务器发送任何内容，您还可以亲自验证。免费，无需注册账号。",
+      "heading": "无需上传即可合并 PDF",
+      "name": "无需上传合并 PDF"
+    },
+    "signNoAccount": {
+      "title": "免费签署 PDF，无需注册账号 — Paperwork",
+      "description": "手绘、输入或上传签名，并放置到 PDF 上。无需账号，无需邮箱，没有试用期，文档始终留在您的设备上。",
+      "heading": "免费签署 PDF，无需注册账号",
+      "name": "免费签署 PDF，无需注册"
+    },
+    "jpgToPdf": {
+      "title": "JPG 转 PDF，免费且保护隐私 — Paperwork",
+      "description": "在浏览器中把一张或多张 JPG 照片转换为一个 PDF。拖动排序，选择 A4、Letter 或图片大小，然后下载。无需上传。",
+      "heading": "将 JPG 转换为 PDF",
+      "name": "JPG 转 PDF"
+    },
+    "pdfToPng": {
+      "title": "PDF 转 PNG，最高 300 dpi — Paperwork",
+      "description": "把 PDF 页面保存为 72、150 或 300 dpi 的清晰 PNG 图片。选择需要的页面，在浏览器中转换，无需上传。",
+      "heading": "将 PDF 转换为 PNG",
+      "name": "PDF 转 PNG"
+    },
+    "privateEditor": {
+      "title": "从不上传文件的私密 PDF 编辑器 — Paperwork",
+      "description": "无需发送到服务器，即可为 PDF 添加文字、高亮、形状、图片和评论。了解它能编辑什么，以及如何验证隐私承诺。",
+      "heading": "在您的设备上运行的私密 PDF 编辑器",
+      "name": "私密 PDF 编辑器"
+    },
+    "offline": {
+      "title": "适用于任何设备的免费离线 PDF 工具 — Paperwork",
+      "description": "无需联网即可合并、拆分、压缩、签署和保护 PDF。打开一次 Paperwork，需要的话可以安装，之后就能离线继续使用。",
+      "heading": "可离线使用的 PDF 工具",
+      "name": "离线 PDF 工具"
     }
   }
 }

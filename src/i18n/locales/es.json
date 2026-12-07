@@ -28,6 +28,9 @@
     "workspacePlaceholder": "Activa JavaScript para elegir un PDF y usar la herramienta. Tus documentos se procesan en tu dispositivo. Las instrucciones están más abajo.",
     "notFoundTitle": "Página no encontrada",
     "notFoundDescription": "Esta página no existe. Explora las herramientas de PDF para encontrar lo que necesitas.",
+    "toolGuides": "Guías para esta herramienta",
+    "keepReading": "Sigue leyendo",
+    "landingTagline": "Gratis y sin cuenta. Funciona directamente en tu navegador.",
     "tools": {
       "toImages": {
         "step1": "Elige el PDF que quieres convertir.",
@@ -1047,6 +1050,62 @@
     "open": {
       "title": "Abrir con Paperwork",
       "description": "Elige una herramienta para el PDF que abriste con Paperwork."
+    }
+  },
+  "landing": {
+    "compress100kb": {
+      "title": "Comprimir PDF a 100 KB, gratis y en privado — Paperwork",
+      "description": "Deja tu PDF por debajo del límite de 100 KB en el navegador. Descubre qué ajustes usar, qué es realista para tu archivo y qué probar si sigue siendo grande.",
+      "heading": "Comprimir un PDF a 100 KB",
+      "name": "Comprimir PDF a 100 KB"
+    },
+    "compress1mb": {
+      "title": "Comprimir PDF a 1 MB, gratis y en privado — Paperwork",
+      "description": "Reduce un PDF escaneado o con muchas fotos a menos de 1 MB en tu navegador, con el texto seleccionable siempre que se pueda. Sin subidas, cuenta ni marca de agua.",
+      "heading": "Comprimir un PDF a 1 MB",
+      "name": "Comprimir PDF a 1 MB"
+    },
+    "compressEmail": {
+      "title": "Comprimir un PDF para enviarlo por correo, gratis — Paperwork",
+      "description": "¿El adjunto es demasiado grande? Reduce tu PDF para poder enviarlo por correo sin subirlo antes a ningún sitio. Gratis y sin cuenta.",
+      "heading": "Comprimir un PDF para enviarlo por correo",
+      "name": "Comprimir PDF para correo"
+    },
+    "mergeNoUpload": {
+      "title": "Unir PDF sin subir tus archivos — Paperwork",
+      "description": "Combina archivos PDF por completo en tu propio dispositivo. No se envía nada a un servidor, y puedes comprobarlo tú mismo. Gratis y sin cuenta.",
+      "heading": "Unir PDF sin subirlos",
+      "name": "Unir PDF sin subirlos"
+    },
+    "signNoAccount": {
+      "title": "Firmar un PDF gratis y sin cuenta — Paperwork",
+      "description": "Dibuja, escribe o sube tu firma y colócala en un PDF. Sin cuenta, sin correo electrónico, sin periodo de prueba, y tu documento se queda en tu dispositivo.",
+      "heading": "Firmar un PDF gratis y sin cuenta",
+      "name": "Firmar PDF gratis y sin cuenta"
+    },
+    "jpgToPdf": {
+      "title": "Convertir JPG a PDF, gratis y en privado — Paperwork",
+      "description": "Convierte una o varias fotos JPG en un solo PDF en tu navegador. Arrastra para ordenar, elige A4, Carta o el tamaño de la imagen y descarga. Sin subidas.",
+      "heading": "Convertir JPG a PDF",
+      "name": "JPG a PDF"
+    },
+    "pdfToPng": {
+      "title": "Convertir PDF a PNG, hasta 300 ppp — Paperwork",
+      "description": "Guarda las páginas de un PDF como imágenes PNG nítidas a 72, 150 o 300 ppp. Elige las páginas que necesitas y conviértelas en tu navegador, sin subir nada.",
+      "heading": "Convertir PDF a PNG",
+      "name": "PDF a PNG"
+    },
+    "privateEditor": {
+      "title": "Editor de PDF privado que no sube tus archivos — Paperwork",
+      "description": "Añade texto, resaltados, formas, imágenes y comentarios a un PDF sin enviarlo a un servidor. Descubre qué puede editar y cómo comprobar que es privado.",
+      "heading": "Un editor de PDF privado que funciona en tu dispositivo",
+      "name": "Editor de PDF privado"
+    },
+    "offline": {
+      "title": "Herramientas PDF sin conexión y gratis — Paperwork",
+      "description": "Une, divide, comprime, firma y protege PDF sin conexión a internet. Abre Paperwork una vez, instálalo si quieres y sigue trabajando sin conexión.",
+      "heading": "Herramientas PDF que funcionan sin conexión",
+      "name": "Herramientas PDF sin conexión"
     }
   }
 }

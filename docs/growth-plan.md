@@ -60,6 +60,8 @@ Technical SEO
 Languages (iLovePDF has 25+; each language is a new search market)
 - [ ] `[both]` Add Italian, Polish, Turkish, Dutch, Russian/Ukrainian, Arabic (RTL), Hindi, Chinese (zh-CN, zh-TW)
 - [ ] `[me]` Get a native speaker to spot-check the top 3 pages per new language
+- [x] `[claude]` Translate the 9 landing pages into all 10 other languages
+- [ ] `[me]` Get native speakers to spot-check the translated landing pages
 - [ ] `[claude]` Localize slugs where search volume differs (e.g. `/es/unir-pdf` vs `/es/merge`) with redirects
 
 Backlinks

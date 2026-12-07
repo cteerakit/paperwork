@@ -6,10 +6,13 @@ import {
   type LanguageCode,
 } from "../i18n/languages.ts"
 import {
+  articleLabels,
   ARTICLES,
   HUB_PATH,
+  isPublishedIn,
   type ArticleBody,
   type ArticleInfo,
+  type LandingKey,
 } from "../content/articles.ts"
 import { isGuideTool, toolGuide, type Translate } from "./toolGuide.ts"
 
@@ -28,7 +31,7 @@ function page(path: string, key: MetaKey) {
 /** A page that exists in every language. */
 export type TranslatedPage = ReturnType<typeof page>
 
-/** An English-only page from src/content. */
+/** A page from src/content: a landing page in every language, or an English-only article. */
 export interface ArticlePage extends PageText {
   path: string
   key?: undefined
@@ -43,7 +46,7 @@ export interface PageText {
   description: string
 }
 
-/** The pages that exist in every language. */
+/** The app's own pages, which exist in every language. */
 export const SOCIAL_PAGES: TranslatedPage[] = [
   page("/", "home"),
   page("/pricing", "pricing"),
@@ -69,7 +72,7 @@ export const SOCIAL_PAGES: TranslatedPage[] = [
   page("/images-to-pdf", "fromImages"),
 ]
 
-/** The pages that exist only in English. */
+/** The pages from src/content, with their English text. `pageLanguages` says where each exists. */
 export const ARTICLE_PAGES: ArticlePage[] = ARTICLES.map((article) => ({
   path: article.path,
   title: article.title,
@@ -80,7 +83,7 @@ export const ARTICLE_PAGES: ArticlePage[] = ARTICLES.map((article) => ({
 /** The languages a page is published in. */
 export const pageLanguages = (page: PublicPage) =>
   LANGUAGES.filter(
-    ({ code }) => !("article" in page) || code === DEFAULT_LANGUAGE
+    ({ code }) => !("article" in page) || isPublishedIn(page.article, code)
   )
 
 export const NOT_FOUND_PAGE = page("/404", "notFound")
@@ -95,9 +98,15 @@ export const isIndexable = (page: PublicPage) =>
 /** The page's text in a language, from that language's strings; English when a string is missing. */
 export function pageText(
   page: PublicPage,
-  messages?: { meta?: Partial<Record<MetaKey, Partial<PageText>>> }
+  messages?: {
+    meta?: Partial<Record<MetaKey, Partial<PageText>>>
+    landing?: Partial<Record<LandingKey, Partial<PageText>>>
+  }
 ): PageText {
-  const own = page.key && messages?.meta?.[page.key]
+  const own =
+    "article" in page
+      ? page.article.key && messages?.landing?.[page.article.key]
+      : messages?.meta?.[page.key]
   return {
     title: own?.title || page.title,
     description: own?.description || page.description,
@@ -203,12 +212,15 @@ const howToSteps = (steps: string[]) =>
 
 /** An article's schema.org graph: its questions, and its steps when it has them. */
 export function articleStructuredData(
-  { article, path, title, description }: ArticlePage,
+  page: ArticlePage,
+  language: LanguageCode,
   body: ArticleBody,
   t: Translate
 ) {
-  const url = `${SITE_URL}${path}`
-  const inLanguage = DEFAULT_LANGUAGE
+  const { article } = page
+  const { title, description, name } = articleLabels(article, t)
+  const url = pageUrl(page, language)
+  const inLanguage = LANGUAGES.find(({ code }) => code === language)!.hreflang
   const pageType = article.kind === "hub" ? "CollectionPage" : "WebPage"
   return {
     "@context": "https://schema.org",
@@ -227,12 +239,12 @@ export function articleStructuredData(
         ...(body.faq.length > 0 && { mainEntity: questions(body.faq) }),
       },
       breadcrumbs(url, [
-        { name: "Paperwork", item: `${SITE_URL}/` },
+        { name: "Paperwork", item: pageUrl(SOCIAL_PAGES[0], language) },
         // Landing pages sit next to the tools; guides and comparisons sit under the guides page.
         ...(article.kind === "guide" || article.kind === "comparison"
           ? [{ name: "Guides", item: `${SITE_URL}${HUB_PATH}` }]
           : []),
-        { name: article.name, item: url },
+        { name, item: url },
       ]),
       ...(body.steps
         ? [
@@ -340,19 +352,22 @@ export function structuredDataJson(
 ) {
   let data: object
   if (!("article" in page)) data = structuredData(page, language, t)
-  else if (body) data = articleStructuredData(page, body, t)
+  else if (body) data = articleStructuredData(page, language, body, t)
   else throw new Error(`Missing article text: ${page.path}`)
   return JSON.stringify(data).replaceAll("<", "\\u003c")
 }
 
-/** The page at an app path. Articles exist only in English; in other languages they're not found. */
+/** The page at an app path. In other languages, English-only articles aren't found. */
 export function socialPage(
   pathname: string,
   language: LanguageCode = DEFAULT_LANGUAGE
 ): PublicPage {
   const path = pathname.replace(/\/+$/, "") || "/"
-  const pages: PublicPage[] = [...SOCIAL_PAGES, OPEN_PAGE]
-  if (language === DEFAULT_LANGUAGE) pages.push(...ARTICLE_PAGES)
+  const pages: PublicPage[] = [
+    ...SOCIAL_PAGES,
+    OPEN_PAGE,
+    ...ARTICLE_PAGES.filter(({ article }) => isPublishedIn(article, language)),
+  ]
   return pages.find((page) => page.path === path) ?? NOT_FOUND_PAGE
 }
 
@@ -360,7 +375,7 @@ export function socialPage(
 export const hasOwnImage = (page: PublicPage) =>
   "article" in page || isGuideTool(page.key)
 
-/** The page's link preview image: one for each tool in each language, and one for each article. */
+/** The page's link preview image: one for each tool and article in each of its languages. */
 export function socialImage(
   page: PublicPage,
   language: LanguageCode,

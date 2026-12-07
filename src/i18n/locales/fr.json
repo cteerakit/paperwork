@@ -28,6 +28,9 @@
     "workspacePlaceholder": "Activez JavaScript pour choisir un PDF et utiliser l’outil. Vos documents sont traités sur votre appareil. Les instructions se trouvent ci-dessous.",
     "notFoundTitle": "Page introuvable",
     "notFoundDescription": "Cette page n’existe pas. Parcourez les outils PDF pour trouver ce qu’il vous faut.",
+    "toolGuides": "Guides pour cet outil",
+    "keepReading": "À lire ensuite",
+    "landingTagline": "Gratuit et sans compte. Fonctionne directement dans votre navigateur.",
     "tools": {
       "toImages": {
         "step1": "Choisissez le PDF à convertir.",
@@ -1047,6 +1050,62 @@
     "open": {
       "title": "Ouvrir avec Paperwork",
       "description": "Choisissez un outil pour le PDF que vous avez ouvert avec Paperwork."
+    }
+  },
+  "landing": {
+    "compress100kb": {
+      "title": "Compresser un PDF à 100 Ko, gratuit et privé — Paperwork",
+      "description": "Passez un PDF sous la limite de 100 Ko dans votre navigateur. Voyez quels réglages utiliser, ce qui est réaliste et que faire si le fichier reste trop lourd.",
+      "heading": "Compresser un PDF à 100 Ko",
+      "name": "Compresser un PDF à 100 Ko"
+    },
+    "compress1mb": {
+      "title": "Compresser un PDF à 1 Mo, gratuit et privé — Paperwork",
+      "description": "Réduisez un PDF numérisé ou riche en photos à moins de 1 Mo dans votre navigateur, avec un texte sélectionnable si possible. Sans envoi, compte ni filigrane.",
+      "heading": "Compresser un PDF à 1 Mo",
+      "name": "Compresser un PDF à 1 Mo"
+    },
+    "compressEmail": {
+      "title": "Compresser un PDF pour l’envoyer par e-mail — Paperwork",
+      "description": "Pièce jointe trop lourde ? Réduisez votre PDF pour l’envoyer par e-mail, sans le transmettre d’abord à un autre site. Gratuit et sans compte.",
+      "heading": "Compresser un PDF pour l’envoyer par e-mail",
+      "name": "Compresser un PDF pour l’e-mail"
+    },
+    "mergeNoUpload": {
+      "title": "Fusionner des PDF sans envoyer vos fichiers — Paperwork",
+      "description": "Fusionnez des PDF entièrement sur votre appareil. Rien n’est envoyé à un serveur, et vous pouvez le vérifier vous-même. Gratuit et sans compte.",
+      "heading": "Fusionner des PDF sans les envoyer en ligne",
+      "name": "Fusionner des PDF sans envoi"
+    },
+    "signNoAccount": {
+      "title": "Signer un PDF gratuitement et sans compte — Paperwork",
+      "description": "Dessinez, tapez ou importez votre signature et placez-la sur un PDF. Sans compte, sans adresse e-mail, sans essai, et le document reste sur votre appareil.",
+      "heading": "Signer un PDF gratuitement, sans compte",
+      "name": "Signer un PDF gratuit, sans compte"
+    },
+    "jpgToPdf": {
+      "title": "Convertir JPG en PDF, gratuit et privé — Paperwork",
+      "description": "Transformez une ou plusieurs photos JPG en un seul PDF dans votre navigateur. Réorganisez, choisissez A4, Lettre US ou la taille de l’image. Sans envoi.",
+      "heading": "Convertir JPG en PDF",
+      "name": "JPG en PDF"
+    },
+    "pdfToPng": {
+      "title": "Convertir PDF en PNG, jusqu’à 300 ppp — Paperwork",
+      "description": "Enregistrez des pages PDF en images PNG nettes à 72, 150 ou 300 ppp. Choisissez les pages voulues et convertissez-les dans votre navigateur, sans envoi.",
+      "heading": "Convertir PDF en PNG",
+      "name": "PDF en PNG"
+    },
+    "privateEditor": {
+      "title": "Éditeur PDF privé qui n’envoie aucun fichier — Paperwork",
+      "description": "Ajoutez du texte, des surlignages, des formes, des images et des commentaires sans passer par un serveur. Voyez ce qu’il permet et comment le vérifier.",
+      "heading": "Un éditeur PDF privé qui fonctionne sur votre appareil",
+      "name": "Éditeur PDF privé"
+    },
+    "offline": {
+      "title": "Outils PDF hors ligne, gratuits, sur tout appareil — Paperwork",
+      "description": "Fusionnez, divisez, compressez, signez et protégez des PDF sans connexion Internet. Ouvrez Paperwork une fois, installez-le si vous voulez et travaillez hors ligne.",
+      "heading": "Des outils PDF qui fonctionnent hors ligne",
+      "name": "Outils PDF hors ligne"
     }
   }
 }

@@ -11,6 +11,7 @@ import { loadArticle } from "../src/content/load.ts"
 import {
   ARTICLE_PAGES,
   articleStructuredData,
+  pageLanguages,
   pageText,
   pageUrl,
   SOCIAL_PAGES,
@@ -113,13 +114,16 @@ const hreflangGraph = new Map<
   { hreflang: string; alternates: Map<string, string> }
 >()
 
+const articlePagesIn = (language: LanguageCode) =>
+  ARTICLE_PAGES.filter((page) => pageLanguages(page).some(({ code }) => code === language))
+
 const TOOL_PAGES = SOCIAL_PAGES.filter((page) => isGuideTool(page.key))
 
 for (const { code: language, hreflang } of LANGUAGES) {
   const paths = new Set(
     [
       ...SOCIAL_PAGES,
-      ...(language === DEFAULT_LANGUAGE ? ARTICLE_PAGES : []),
+      ...articlePagesIn(language),
     ].map(({ path }) => localizedPath(path, language))
   )
   const toolPaths = new Set(
@@ -363,66 +367,81 @@ for (const { code: language, hreflang } of LANGUAGES) {
   }
 }
 
-// Articles exist only in English.
-const englishPaths = new Set([...SOCIAL_PAGES, ...ARTICLE_PAGES].map(({ path }) => path))
-const articleLinks = new Set<string>()
-for (const page of ARTICLE_PAGES) {
-  const { path, title, description, article } = page
-  const html = await readFile(resolve(directory, `${path.slice(1)}/index.html`), "utf8")
-  const body = await loadArticle(article)
-  await checkImage(page, DEFAULT_LANGUAGE, html)
-  assert.ok(html.includes('<html lang="en">'), `${path}: html lang`)
-  assert.equal(html.match(/<h1\b/g)?.length, 1, `${path}: one primary heading`)
-  assert.equal(html.match(/<title>(.*?)<\/title>/s)?.[1], escapeHtml(title), `${path}: title`)
-  assert.ok(
-    html.includes(`<meta name="description" content="${escapeHtml(description)}" />`),
-    `${path}: description`
-  )
-  assert.ok(
-    html.includes(`<link rel="canonical" href="${SITE_URL}${path}" />`),
-    `${path}: canonical URL`
-  )
-  assert.deepEqual(
-    [...extractHreflangLinks(html, path)],
-    [
-      ["en", `${SITE_URL}${path}`],
-      ["x-default", `${SITE_URL}${path}`],
-    ],
-    `${path}: only English alternates`
-  )
-  assert.ok(html.includes('name="robots" content="index, follow"'), `${path}: indexable`)
-  const words = visibleWordCount(html, "en")
-  const minWords = article.kind === "hub" ? MIN_PAGE_WORDS : MIN_ARTICLE_WORDS
-  assert.ok(words >= minWords, `${path}: thin page (${words} words < ${minWords})`)
+// Landing pages exist in every language; the other articles only in English.
+for (const { code: language, hreflang } of LANGUAGES) {
+  const t = translator(MESSAGES[language]!)
+  const articles = articlePagesIn(language)
+  const pages = [...SOCIAL_PAGES, ...articles]
+  const paths = new Set(pages.map(({ path }) => localizedPath(path, language)))
+  const articleLinks = new Set<string>()
+  for (const page of articles) {
+    const { article } = page
+    const url = localizedPath(page.path, language)
+    const canonical = pageUrl(page, language)
+    const { title, description } = pageText(page, MESSAGES[language])
+    const html = await readFile(resolve(directory, `${url.slice(1)}/index.html`), "utf8")
+    const body = await loadArticle(article, language)
+    await checkImage(page, language, html)
+    assert.ok(html.includes(`<html lang="${language}">`), `${url}: html lang`)
+    assert.equal(html.match(/<h1\b/g)?.length, 1, `${url}: one primary heading`)
+    assert.equal(html.match(/<title>(.*?)<\/title>/s)?.[1], escapeHtml(title), `${url}: title`)
+    assert.ok(
+      html.includes(`<meta name="description" content="${escapeHtml(description)}" />`),
+      `${url}: description`
+    )
+    assert.ok(
+      html.includes(`<link rel="canonical" href="${canonical}" />`),
+      `${url}: canonical URL`
+    )
+    const alternates = extractHreflangLinks(html, url)
+    assert.deepEqual(
+      [...alternates],
+      [
+        ...pageLanguages(page).map((other) => [other.hreflang, pageUrl(page, other.code)]),
+        ["x-default", pageUrl(page, DEFAULT_LANGUAGE)],
+      ],
+      `${url}: an alternate for each of its languages`
+    )
+    hreflangGraph.set(canonical, { hreflang, alternates })
+    assert.ok(html.includes('name="robots" content="index, follow"'), `${url}: indexable`)
+    const words = visibleWordCount(html, hreflang)
+    const minWords = article.kind === "hub" ? MIN_PAGE_WORDS : MIN_ARTICLE_WORDS
+    assert.ok(words >= minWords, `${url}: thin page (${words} words < ${minWords})`)
 
-  const jsonLd = html.match(
-    /<script id="structured-data" type="application\/ld\+json">(.*?)<\/script>/s
-  )?.[1]
-  assert.ok(jsonLd, `${path}: structured data exists`)
-  assert.deepEqual(
-    JSON.parse(jsonLd),
-    articleStructuredData(page, body, translator(MESSAGES.en!)),
-    `${path}: valid structured data`
-  )
-  // Structured data must describe what visitors can read on the page.
-  const visible = decodeHtml(html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)![1])
-  for (const value of [
-    ...(body.steps?.items ?? []),
-    ...body.faq.flatMap(({ question, answer }) => [question, answer]),
-  ])
-    assert.ok(visible.includes(value), `${path}: shows "${value}"`)
+    const jsonLd = html.match(
+      /<script id="structured-data" type="application\/ld\+json">(.*?)<\/script>/s
+    )?.[1]
+    assert.ok(jsonLd, `${url}: structured data exists`)
+    assert.deepEqual(
+      JSON.parse(jsonLd),
+      articleStructuredData(page, language, body, t),
+      `${url}: valid structured data`
+    )
+    // Structured data must describe what visitors can read on the page.
+    const visible = decodeHtml(html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)![1])
+    for (const value of [
+      ...(body.steps?.items ?? []),
+      ...body.faq.flatMap(({ question, answer }) => [question, answer]),
+    ])
+      assert.ok(visible.includes(value), `${url}: shows "${value}"`)
 
-  for (const [, href] of html.matchAll(/<a\b[^>]*href="(\/[^"]*)"/g)) {
-    assert.ok(englishPaths.has(href), `${path}: internal link ${href} exists`)
-    if (href !== path) articleLinks.add(href)
+    for (const [, href] of html.matchAll(/<a\b[^>]*href="(\/[^"]*)"/g)) {
+      assert.ok(paths.has(href), `${url}: internal link ${href} stays in ${language}`)
+      if (href !== url) articleLinks.add(href)
+    }
   }
+  for (const { path } of articles) {
+    const url = localizedPath(path, language)
+    assert.ok(articleLinks.has(url), `${url}: linked from another article`)
+  }
+  const texts = pages.map((page) => pageText(page, MESSAGES[language]))
+  for (const field of ["title", "description"] as const)
+    assert.equal(
+      new Set(texts.map((text) => text[field])).size,
+      pages.length,
+      `${language} pages: unique ${field}`
+    )
 }
-for (const { path } of ARTICLE_PAGES)
-  assert.ok(articleLinks.has(path), `${path}: linked from another article`)
-
-const all = [...SOCIAL_PAGES, ...ARTICLE_PAGES]
-for (const field of ["title", "description"] as const)
-  assert.equal(new Set(all.map((page) => page[field])).size, all.length, `English pages: unique ${field}`)
 
 // Verify reciprocal hreflang pairs across every built page.
 for (const [sourceUrl, { hreflang: sourceLang, alternates }] of hreflangGraph) {
@@ -468,16 +487,13 @@ assert.equal(missing.match(/<h1\b/g)?.length, 1)
 const sitemap = await readFile(resolve(directory, "sitemap.xml"), "utf8")
 assert.deepEqual(
   [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url).sort(),
-  [
-    ...LANGUAGES.flatMap(({ code }) =>
-      SOCIAL_PAGES.map((page) => pageUrl(page, code))
-    ),
-    ...ARTICLE_PAGES.map((page) => pageUrl(page, DEFAULT_LANGUAGE)),
-  ].sort()
+  LANGUAGES.flatMap(({ code }) =>
+    [...SOCIAL_PAGES, ...articlePagesIn(code)].map((page) => pageUrl(page, code))
+  ).sort()
 )
 const robots = await readFile(resolve(directory, "robots.txt"), "utf8")
 assert.ok(robots.includes(`Sitemap: ${SITE_URL}/sitemap.xml`))
 assert.ok(robots.includes("Allow: /"))
 console.log(
-  `Verified ${SOCIAL_PAGES.length} public pages in ${LANGUAGES.length} languages and ${ARTICLE_PAGES.length} English articles (structured data, link preview images, reciprocal hreflang pairs, unique titles, content depth, related tools), 404.html, sitemap.xml, and robots.txt.`
+  `Verified ${SOCIAL_PAGES.length} public pages in ${LANGUAGES.length} languages and ${ARTICLE_PAGES.length} articles, ${ARTICLE_PAGES.filter(({ article }) => article.key).length} of them in every language (structured data, link preview images, reciprocal hreflang pairs, unique titles, content depth, related tools), 404.html, sitemap.xml, and robots.txt.`
 )

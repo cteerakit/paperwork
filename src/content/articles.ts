@@ -3,20 +3,23 @@
  * and how-to guides. This index ships with the app, for links and <head> tags; the text of each
  * group loads when an article opens (see load.ts).
  *
- * Articles are in English only, at unprefixed URLs, so they have no language versions. They are
- * part of the website, not of the iOS and Android apps.
+ * Landing pages exist in every language: their titles and names are under "landing" in each locale
+ * file, and their text is in landing/. The other articles are in English only, at unprefixed URLs.
+ * All are part of the website, not of the iOS and Android apps.
  *
  * Shared by the app and the build scripts, so it has no browser or React dependencies.
  */
-import type { GuideTool } from "../lib/toolGuide.ts"
+import en from "../i18n/locales/en.json" with { type: "json" }
+import { DEFAULT_LANGUAGE, type LanguageCode } from "../i18n/languages.ts"
+import type { GuideTool, Translate } from "../lib/toolGuide.ts"
 
 export type ArticleKind = "hub" | "landing" | "comparison" | "guide"
 
-export interface ArticleInfo {
-  path: string
-  kind: ArticleKind
-  /** The tool the article is about. Landing pages show it, ready to use, above the text. */
-  tool?: GuideTool
+/** A landing page's key under "landing" in each locale file. */
+export type LandingKey = keyof typeof en.landing
+
+/** What an article is called, in one language. */
+export interface ArticleLabels {
   /** <title> and meta description. */
   title: string
   description: string
@@ -24,6 +27,16 @@ export interface ArticleInfo {
   heading: string
   /** Short name for links and breadcrumbs. */
   name: string
+}
+
+/** An article with its English labels. Use `articleLabels` to show it in the page's language. */
+export interface ArticleInfo extends ArticleLabels {
+  path: string
+  kind: ArticleKind
+  /** Set on articles that exist in every language. */
+  key?: LandingKey
+  /** The tool the article is about. Landing pages show it, ready to use, above the text. */
+  tool?: GuideTool
 }
 
 export interface ArticleSection {
@@ -49,6 +62,12 @@ export interface ArticleBody {
 }
 
 export const HUB_PATH = "/guides"
+
+const landing = (
+  path: string,
+  key: LandingKey,
+  tool?: GuideTool
+): ArticleInfo => ({ path, kind: "landing", key, tool, ...en.landing[key] })
 
 const guide = (
   slug: string,
@@ -77,95 +96,15 @@ export const ARTICLES: ArticleInfo[] = [
     name: "Guides",
   },
 
-  {
-    path: "/compress-pdf-to-100kb",
-    kind: "landing",
-    tool: "compress",
-    title: "Compress PDF to 100KB, free and private — Paperwork",
-    description:
-      "Get a PDF under a 100 KB upload limit in your browser. See which settings to use, what’s realistic for your file, and what to try when it’s still too big.",
-    heading: "Compress a PDF to 100 KB",
-    name: "Compress PDF to 100 KB",
-  },
-  {
-    path: "/compress-pdf-to-1mb",
-    kind: "landing",
-    tool: "compress",
-    title: "Compress PDF to 1MB, free and private — Paperwork",
-    description:
-      "Shrink a scanned or photo-heavy PDF to under 1 MB in your browser, with text kept selectable where possible. No upload, no account, no watermark.",
-    heading: "Compress a PDF to 1 MB",
-    name: "Compress PDF to 1 MB",
-  },
-  {
-    path: "/compress-pdf-for-email",
-    kind: "landing",
-    tool: "compress",
-    title: "Compress a PDF for email, free — Paperwork",
-    description:
-      "Attachment too large? Make your PDF small enough to email without uploading it anywhere first. Free, with no account needed.",
-    heading: "Compress a PDF for email",
-    name: "Compress PDF for email",
-  },
-  {
-    path: "/merge-pdf-without-uploading",
-    kind: "landing",
-    tool: "merge",
-    title: "Merge PDF without uploading your files — Paperwork",
-    description:
-      "Combine PDFs entirely on your own device. Nothing is sent to a server, and you can check that yourself. Free, with no account.",
-    heading: "Merge PDFs without uploading them",
-    name: "Merge PDF without uploading",
-  },
-  {
-    path: "/sign-pdf-free-no-account",
-    kind: "landing",
-    tool: "sign",
-    title: "Sign a PDF free, no account needed — Paperwork",
-    description:
-      "Draw, type or upload your signature and place it on a PDF. No account, no email address, no trial, and your document stays on your device.",
-    heading: "Sign a PDF free, with no account",
-    name: "Sign PDF free, no account",
-  },
-  {
-    path: "/jpg-to-pdf",
-    kind: "landing",
-    tool: "fromImages",
-    title: "JPG to PDF converter, free and private — Paperwork",
-    description:
-      "Turn one or many JPG photos into a single PDF in your browser. Drag to reorder, choose A4, Letter or image size, and download. No upload.",
-    heading: "Convert JPG to PDF",
-    name: "JPG to PDF",
-  },
-  {
-    path: "/pdf-to-png",
-    kind: "landing",
-    tool: "toImages",
-    title: "PDF to PNG converter, up to 300 dpi — Paperwork",
-    description:
-      "Save PDF pages as sharp PNG images at 72, 150 or 300 dpi. Pick the pages you need and convert them in your browser, with no upload.",
-    heading: "Convert PDF to PNG",
-    name: "PDF to PNG",
-  },
-  {
-    path: "/private-pdf-editor",
-    kind: "landing",
-    tool: "annotate",
-    title: "Private PDF editor that never uploads files — Paperwork",
-    description:
-      "Add text, highlights, shapes, images and comments to a PDF without sending it to a server. See what it can edit, and how to check the privacy claim.",
-    heading: "A private PDF editor that works on your device",
-    name: "Private PDF editor",
-  },
-  {
-    path: "/offline-pdf-tools",
-    kind: "landing",
-    title: "Offline PDF tools for any device, free — Paperwork",
-    description:
-      "Merge, split, compress, sign and protect PDFs with no internet connection. Open Paperwork once, install it if you like, and keep working offline.",
-    heading: "PDF tools that work offline",
-    name: "Offline PDF tools",
-  },
+  landing("/compress-pdf-to-100kb", "compress100kb", "compress"),
+  landing("/compress-pdf-to-1mb", "compress1mb", "compress"),
+  landing("/compress-pdf-for-email", "compressEmail", "compress"),
+  landing("/merge-pdf-without-uploading", "mergeNoUpload", "merge"),
+  landing("/sign-pdf-free-no-account", "signNoAccount", "sign"),
+  landing("/jpg-to-pdf", "jpgToPdf", "fromImages"),
+  landing("/pdf-to-png", "pdfToPng", "toImages"),
+  landing("/private-pdf-editor", "privateEditor", "annotate"),
+  landing("/offline-pdf-tools", "offline"),
 
   {
     path: "/paperwork-vs-ilovepdf",
@@ -318,13 +257,47 @@ export const ARTICLES: ArticleInfo[] = [
 
 const BY_PATH = new Map(ARTICLES.map((article) => [article.path, article]))
 
-/** The article at an app path, with or without a trailing slash. */
-export const findArticle = (path: string) =>
-  BY_PATH.get(path.replace(/\/+$/, ""))
+/** Whether an article is published in a language: landing pages in all, the others in English. */
+export const isPublishedIn = (article: ArticleInfo, language: LanguageCode) =>
+  language === DEFAULT_LANGUAGE || article.key !== undefined
 
-/** Articles to read next: about the same tool first, then others of the same kind. */
-export function relatedArticles(article: ArticleInfo, limit = 4): ArticleInfo[] {
-  const others = ARTICLES.filter((other) => other !== article && other.kind !== "hub")
+/** The articles published in a language. */
+export const articlesIn = (language: LanguageCode) =>
+  ARTICLES.filter((article) => isPublishedIn(article, language))
+
+/** The article at an app path in a language, with or without a trailing slash. */
+export function findArticle(
+  path: string,
+  language: LanguageCode = DEFAULT_LANGUAGE
+) {
+  const article = BY_PATH.get(path.replace(/\/+$/, ""))
+  return article && isPublishedIn(article, language) ? article : undefined
+}
+
+/** An article's title, description, heading and name in the language of `t`. */
+export function articleLabels(
+  article: ArticleInfo,
+  t: Translate
+): ArticleLabels {
+  const { key } = article
+  if (!key) return article
+  return {
+    title: t(`landing.${key}.title`),
+    description: t(`landing.${key}.description`),
+    heading: t(`landing.${key}.heading`),
+    name: t(`landing.${key}.name`),
+  }
+}
+
+/** Articles to read next in a language: about the same tool first, then others of the same kind. */
+export function relatedArticles(
+  article: ArticleInfo,
+  language: LanguageCode = DEFAULT_LANGUAGE,
+  limit = 4
+): ArticleInfo[] {
+  const others = articlesIn(language).filter(
+    (other) => other !== article && other.kind !== "hub"
+  )
   const sameTool = others.filter(({ tool }) => tool && tool === article.tool)
   // Start after the article itself and wrap around, so links spread over the whole group.
   const group = ARTICLES.filter(({ kind }) => kind === article.kind)

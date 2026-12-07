@@ -4,25 +4,36 @@
  * the page you're on, so links stay in your language. Import Link and useNavigate from here, not
  * from react-router (ESLint enforces it).
  */
-import { useCallback, type ComponentProps } from "react"
+import {
+  createContext,
+  useCallback,
+  useContext,
+  type ComponentProps,
+} from "react"
 import {
   Link as RouterLink,
   useLocation,
   useNavigate as useRouterNavigate,
   type NavigateOptions,
 } from "react-router"
-import { findArticle } from "@/content/articles"
+import { findArticle, isPublishedIn } from "@/content/articles"
 import {
-  DEFAULT_LANGUAGE,
   localizedPath,
   splitLanguage,
   type LanguageCode,
 } from "@/i18n/languages"
 import { TOOLS } from "@/tools/registry"
 
+/**
+ * The page's language, for everything inside <Routes>. The routes get the path without its language,
+ * and React Router passes that path on to the pages, so they can't read the language from it.
+ */
+export const RouteLanguageContext = createContext<LanguageCode | null>(null)
+
 /** The language in the URL and the path the routes know. */
 export function useRouteLanguage() {
-  return splitLanguage(useLocation().pathname)
+  const { language, path } = splitLanguage(useLocation().pathname)
+  return { language: useContext(RouteLanguageContext) ?? language, path }
 }
 
 export function Link({ to, ...props }: ComponentProps<typeof RouterLink>) {
@@ -46,10 +57,10 @@ export function useNavigate() {
   )
 }
 
-/** The closest page in a language. Articles exist only in English; elsewhere it's the tool they cover. */
+/** The closest page in a language. For an English-only article, that's the tool it covers. */
 export function translatedPath(path: string, language: LanguageCode) {
-  const article = language === DEFAULT_LANGUAGE ? undefined : findArticle(path)
-  if (!article) return path
+  const article = findArticle(path)
+  if (!article || isPublishedIn(article, language)) return path
   return TOOLS.find(({ id }) => id === article.tool)?.path ?? "/"
 }
 

@@ -7,6 +7,7 @@ import { ToolLayout } from "@/components/ToolLayout"
 import { ToolWorkspace } from "@/components/ToolWorkspace"
 import { buttonVariants } from "@/components/ui/button"
 import {
+  articleLabels,
   ARTICLES,
   HUB_PATH,
   relatedArticles,
@@ -14,36 +15,38 @@ import {
   type ArticleInfo,
 } from "@/content/articles"
 import { getLoadedArticle, loadArticle } from "@/content/load"
-import { Link } from "@/lib/routing"
+import { Link, useRouteLanguage } from "@/lib/routing"
 import { TOOLS } from "@/tools/registry"
 
 const linkClassName =
   "rounded-sm hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
 
 /**
- * A page from src/content. The text is English only, so it and the labels around it are written
- * here instead of in the locale files.
+ * A page from src/content. Landing pages are translated; the other kinds are English only, so the
+ * labels that only they show are written here instead of in the locale files.
  */
 export function Article({ article }: { article: ArticleInfo }) {
   const { t } = useTranslation()
-  const [body, setBody] = useState(() => getLoadedArticle(article))
+  const { language } = useRouteLanguage()
+  const { heading, description } = articleLabels(article, (key) => t(key))
+  const [body, setBody] = useState(() => getLoadedArticle(article, language))
   useEffect(() => {
     let active = true
-    void loadArticle(article).then((loaded) => {
+    void loadArticle(article, language).then((loaded) => {
       if (active) setBody(loaded)
     })
     return () => {
       active = false
     }
-  }, [article])
+  }, [article, language])
 
   // A landing page is the tool itself, under the words people searched for.
   if (article.kind === "landing" && article.tool)
     return (
       <ToolLayout
         tool={article.tool}
-        title={article.heading}
-        description={body?.intro ?? article.description}
+        title={heading}
+        description={body?.intro ?? description}
         guide={
           <div className="mx-auto mt-12 max-w-3xl border-t pt-8 text-sm">
             {body && <ArticleText article={article} body={body} />}
@@ -66,10 +69,10 @@ export function Article({ article }: { article: ArticleInfo }) {
       </Link>
       <header className="mt-8 mb-10">
         <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-          {article.heading}
+          {heading}
         </h1>
         <p className="mt-4 text-lg leading-8 text-pretty text-muted-foreground">
-          {body?.intro ?? article.description}
+          {body?.intro ?? description}
         </p>
         {article.tool && <OpenTool tool={article.tool} />}
       </header>
@@ -130,6 +133,8 @@ function ArticleText({
   article: ArticleInfo
   body: ArticleBody
 }) {
+  const { t } = useTranslation()
+  const { language } = useRouteLanguage()
   const { steps, comparison, sections, faq } = body
   return (
     <div className="space-y-8 leading-7">
@@ -152,7 +157,7 @@ function ArticleText({
         </section>
       ))}
       <section>
-        <h2 className="text-lg font-semibold">Frequently asked questions</h2>
+        <h2 className="text-lg font-semibold">{t("seo.faqTitle")}</h2>
         <div className="mt-3 space-y-4">
           {faq.map(({ question, answer }) => (
             <div key={question}>
@@ -169,7 +174,10 @@ function ArticleText({
             : ["merge", "compress", "sign", "redact"]
         }
       />
-      <ArticleLinks title="Keep reading" articles={relatedArticles(article)} />
+      <ArticleLinks
+        title={t("seo.keepReading")}
+        articles={relatedArticles(article, language)}
+      />
     </div>
   )
 }

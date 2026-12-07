@@ -9,14 +9,20 @@ import { changeLanguage as changeLanguageOf, loadLocale } from "./loadLocale"
 
 export { LANGUAGES, type LanguageCode }
 
-/** Reads the language prefix of the URL (/th/merge). Articles are always in English; other unprefixed URLs leave the choice to the next detectors. */
+/** Whether the page exists only in English. */
+const isEnglishOnly = (pathname: string) => {
+  const article = findArticle(pathname)
+  return article !== undefined && !article.key
+}
+
+/** Reads the language prefix of the URL (/th/merge). English-only articles are always in English; other unprefixed URLs leave the choice to the next detectors. */
 const detector = new LanguageDetector()
 detector.addDetector({
   name: "urlPrefix",
   lookup: () => {
     const pathname = globalThis.location?.pathname
     if (!pathname) return undefined
-    if (findArticle(pathname)) return DEFAULT_LANGUAGE
+    if (isEnglishOnly(pathname)) return DEFAULT_LANGUAGE
     const { language, path } = splitLanguage(pathname)
     return path === pathname ? undefined : language
   },
@@ -25,7 +31,7 @@ detector.addDetector({
 // Reading an English-only article says nothing about the language someone prefers, so don't save it.
 const cacheUserLanguage = detector.cacheUserLanguage.bind(detector)
 detector.cacheUserLanguage = (language, caches) => {
-  if (!findArticle(globalThis.location?.pathname ?? ""))
+  if (!isEnglishOnly(globalThis.location?.pathname ?? ""))
     cacheUserLanguage(language, caches)
 }
 

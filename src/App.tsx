@@ -4,7 +4,7 @@ import { Route, Routes, useLocation } from "react-router"
 import { AppHeader } from "@/components/AppHeader"
 import { AppFooter } from "@/components/AppFooter"
 import { LaunchHandler } from "@/components/LaunchHandler"
-import { ARTICLES } from "@/content/articles"
+import { articlesIn } from "@/content/articles"
 import { About } from "@/pages/About"
 import { Article } from "@/pages/Article"
 import { Pricing } from "@/pages/Pricing"
@@ -23,7 +23,8 @@ import { PwaUpdate } from "@/components/PwaUpdate"
 import { InstallPrompt } from "@/components/InstallPrompt"
 import { useHydrated } from "@/hooks/useHydrated"
 import { changeLanguage } from "@/i18n/loadLocale"
-import { DEFAULT_LANGUAGE, splitLanguage } from "@/i18n/languages"
+import { splitLanguage } from "@/i18n/languages"
+import { RouteLanguageContext } from "@/lib/routing"
 
 function ToolPage({ id }: { id: ToolKey }) {
   return (
@@ -65,44 +66,45 @@ export function App() {
     <div className="flex min-h-svh flex-col pr-(--safe-right) pl-(--safe-left)">
       <AppHeader />
       <main className="flex-1">
-        {/* Routes match the path without its language, so /th/merge and /merge are one page. */}
-        <Routes location={{ ...location, pathname: path }}>
-          <Route index element={<Home />} />
-          <Route caseSensitive path="about" element={<About />} />
-          <Route caseSensitive path="pricing" element={<Pricing />} />
-          <Route caseSensitive path="changelog" element={<Changelog />} />
-          <Route caseSensitive path="privacy" element={<Privacy />} />
-          <Route caseSensitive path="unlock" element={<ToolPage id="unlock" />} />
-          <Route caseSensitive path="protect" element={<ToolPage id="protect" />} />
-          <Route caseSensitive path="remove-metadata" element={<ToolPage id="removeMetadata" />} />
-          <Route caseSensitive path="organize" element={<ToolPage id="organize" />} />
-          <Route caseSensitive path="rotate" element={<ToolPage id="rotate" />} />
-          <Route caseSensitive path="delete-pages" element={<ToolPage id="deletePages" />} />
-          <Route caseSensitive path="extract-pages" element={<ToolPage id="extractPages" />} />
-          <Route caseSensitive path="merge" element={<ToolPage id="merge" />} />
-          <Route caseSensitive path="split" element={<ToolPage id="split" />} />
-          <Route caseSensitive path="compress" element={<ToolPage id="compress" />} />
-          <Route caseSensitive path="pdf-to-images" element={<ToolPage id="toImages" />} />
-          <Route caseSensitive path="images-to-pdf" element={<ToolPage id="fromImages" />} />
-          <Route caseSensitive path="page-numbers" element={<ToolPage id="pageNumbers" />} />
-          <Route caseSensitive path="watermark" element={<ToolPage id="watermark" />} />
-          <Route caseSensitive path="sign" element={<ToolPage id="sign" />} />
-          <Route caseSensitive path="redact" element={<ToolPage id="redact" />} />
-          <Route caseSensitive path="annotate" element={<ToolPage id="annotate" />} />
-          <Route caseSensitive path="open" element={<Open />} />
-          {/* English-only pages of the website. */}
-          {!__NATIVE_APP__ &&
-            language === DEFAULT_LANGUAGE &&
-            ARTICLES.map((article) => (
-              <Route
-                key={article.path}
-                caseSensitive
-                path={article.path.slice(1)}
-                element={<Article key={article.path} article={article} />}
-              />
-            ))}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <RouteLanguageContext value={language}>
+          {/* Routes match the path without its language, so /th/merge and /merge are one page. */}
+          <Routes location={{ ...location, pathname: path }}>
+            <Route index element={<Home />} />
+            <Route caseSensitive path="about" element={<About />} />
+            <Route caseSensitive path="pricing" element={<Pricing />} />
+            <Route caseSensitive path="changelog" element={<Changelog />} />
+            <Route caseSensitive path="privacy" element={<Privacy />} />
+            <Route caseSensitive path="unlock" element={<ToolPage id="unlock" />} />
+            <Route caseSensitive path="protect" element={<ToolPage id="protect" />} />
+            <Route caseSensitive path="remove-metadata" element={<ToolPage id="removeMetadata" />} />
+            <Route caseSensitive path="organize" element={<ToolPage id="organize" />} />
+            <Route caseSensitive path="rotate" element={<ToolPage id="rotate" />} />
+            <Route caseSensitive path="delete-pages" element={<ToolPage id="deletePages" />} />
+            <Route caseSensitive path="extract-pages" element={<ToolPage id="extractPages" />} />
+            <Route caseSensitive path="merge" element={<ToolPage id="merge" />} />
+            <Route caseSensitive path="split" element={<ToolPage id="split" />} />
+            <Route caseSensitive path="compress" element={<ToolPage id="compress" />} />
+            <Route caseSensitive path="pdf-to-images" element={<ToolPage id="toImages" />} />
+            <Route caseSensitive path="images-to-pdf" element={<ToolPage id="fromImages" />} />
+            <Route caseSensitive path="page-numbers" element={<ToolPage id="pageNumbers" />} />
+            <Route caseSensitive path="watermark" element={<ToolPage id="watermark" />} />
+            <Route caseSensitive path="sign" element={<ToolPage id="sign" />} />
+            <Route caseSensitive path="redact" element={<ToolPage id="redact" />} />
+            <Route caseSensitive path="annotate" element={<ToolPage id="annotate" />} />
+            <Route caseSensitive path="open" element={<Open />} />
+            {/* Pages of the website only; most are in English only. */}
+            {!__NATIVE_APP__ &&
+              articlesIn(language).map((article) => (
+                <Route
+                  key={article.path}
+                  caseSensitive
+                  path={article.path.slice(1)}
+                  element={<Article key={article.path} article={article} />}
+                />
+              ))}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </RouteLanguageContext>
       </main>
       <AppFooter />
       <ClientOverlays />

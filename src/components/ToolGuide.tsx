@@ -1,8 +1,7 @@
 import { useTranslation } from "react-i18next"
 import { ArticleLinks } from "@/components/ArticleLinks"
 import { RELATED_TOOLS, RelatedTools } from "@/components/RelatedTools"
-import { ARTICLES } from "@/content/articles"
-import { DEFAULT_LANGUAGE } from "@/i18n/languages"
+import { articlesIn } from "@/content/articles"
 import { useRouteLanguage } from "@/lib/routing"
 import { toolGuide } from "@/lib/toolGuide"
 import type { ToolInfo } from "@/tools/registry"
@@ -43,10 +42,12 @@ export function ToolGuide({ tool }: { tool: ToolInfo["id"] }) {
         <p className="mt-2 text-muted-foreground">{t("seo.privacy")}</p>
       </div>
       <RelatedTools tools={RELATED_TOOLS[tool]} />
-      {!__NATIVE_APP__ && language === DEFAULT_LANGUAGE && (
+      {!__NATIVE_APP__ && (
         <ArticleLinks
-          title="Guides for this tool"
-          articles={ARTICLES.filter((article) => article.tool === tool)}
+          title={t("seo.toolGuides")}
+          articles={articlesIn(language).filter(
+            (article) => article.tool === tool
+          )}
         />
       )}
     </section>

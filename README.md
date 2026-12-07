@@ -75,10 +75,17 @@ When a page moves, add its old path to `src/lib/movedPages.ts` (installed app, o
 
 ## Landing pages, comparisons and guides
 
-`src/content` holds the English-only articles: `articles.ts` lists them with their titles and
-descriptions, and `landing.ts`, `comparisons.ts` and `guides.ts` hold the text, which loads when an
-article opens. They live at unprefixed URLs, always open in English, and aren't part of the mobile
-apps. Landing pages show the tool itself above the text. Every tool needs a guide (tests check).
+`src/content` holds the articles, which aren't part of the mobile apps. `articles.ts` lists them, and
+their text loads when an article opens. Every tool needs a guide (tests check).
+
+Landing pages show the tool itself above the text and exist in every language (`/th/jpg-to-pdf`).
+Their titles, descriptions and names are under `landing` in each locale file, and their text is in
+`src/content/landing/<language>.ts`. When you change the English text, change every translation:
+tests check that they have the same structure and numbers, and that steps name buttons the way the
+app does in that language.
+
+Comparisons and guides (`comparisons.ts`, `guides.ts`) are in English only, at unprefixed URLs that
+always open in English.
 
 Claims about other services must come from the pages listed in a comparison's `sources`. Update
 `CHECKED` after re-reading them, and update the Paperwork column when a tool is added.
@@ -127,7 +134,7 @@ page; monitor Page Indexing for unexpected exclusions or soft 404s. Search
 Console verification and submission are account actions performed separately.
 
 The build draws a 1200 × 630 preview image for each tool in each language
-(`/og/th/merge.png`) and for each article, using `scripts/social-image.ts`. Other
+(`/og/th/merge.png`) and for each article in each of its languages, using `scripts/social-image.ts`. Other
 pages share `public/og.png`. To regenerate it after
 changing the artwork in `scripts/generate-social-image.mjs`, run:
 

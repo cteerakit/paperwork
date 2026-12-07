@@ -1,6 +1,9 @@
-import type { ArticleBody } from "./articles.ts"
+import type { ArticleBody } from "../articles.ts"
 
-/** Landing pages for what people search for, by path. The tool itself sits above this text. */
+/**
+ * Landing pages for what people search for, by path. The tool itself sits above this text. The other
+ * files in this folder are translations with the same structure (tests check); update them together.
+ */
 export const LANDING: Record<string, ArticleBody> = {
   "/compress-pdf-to-100kb": {
     intro:
@@ -93,7 +96,8 @@ export const LANDING: Record<string, ArticleBody> = {
       },
       {
         question: "Does compressing add a watermark?",
-        answer: "No. Paperwork doesn’t add watermarks or branding to your files.",
+        answer:
+          "No. Paperwork doesn’t add watermarks or branding to your files.",
       },
     ],
   },
@@ -193,7 +197,8 @@ export const LANDING: Record<string, ArticleBody> = {
       },
       {
         question: "Can I see the source code?",
-        answer: "Yes. Paperwork’s code is public on GitHub, linked at the bottom of every page.",
+        answer:
+          "Yes. Paperwork’s code is public on GitHub, linked at the bottom of every page.",
       },
     ],
   },
@@ -323,7 +328,8 @@ export const LANDING: Record<string, ArticleBody> = {
     faq: [
       {
         question: "Will the PNG have a transparent background?",
-        answer: "No. Pages are drawn on white, the way they look in a PDF reader.",
+        answer:
+          "No. Pages are drawn on white, the way they look in a PDF reader.",
       },
       {
         question: "Can I take just one picture out of the PDF?",
@@ -332,7 +338,8 @@ export const LANDING: Record<string, ArticleBody> = {
       },
       {
         question: "Is my PDF uploaded to be converted?",
-        answer: "No. Your browser draws the pages and saves the images on your device.",
+        answer:
+          "No. Your browser draws the pages and saves the images on your device.",
       },
     ],
   },

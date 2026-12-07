@@ -7,7 +7,7 @@ import {
   localizedPath,
   type LanguageCode,
 } from "../src/i18n/languages.ts"
-import type { ArticleBody } from "../src/content/articles.ts"
+import { articleLabels, type ArticleBody } from "../src/content/articles.ts"
 import {
   ARTICLE_PAGES,
   hasOwnImage,
@@ -67,12 +67,11 @@ export function metadata(
 
 const ARTICLE_SUBTITLES = {
   hub: "Step-by-step help for everyday PDF jobs.",
-  landing: "Free, with no account. Works right in your browser.",
   comparison: "What each does better, with sources.",
   guide: "On Windows, Mac, iPhone and Android.",
 }
 
-/** What a page's link preview image says: the tool's name in the page's language, or the article's. */
+/** What a page's link preview image says: the name of the tool or article, in the page's language. */
 function imageText(
   page: PublicPage,
   language: LanguageCode,
@@ -82,8 +81,11 @@ function imageText(
   return {
     ...("article" in page
       ? {
-          title: page.article.name,
-          subtitle: ARTICLE_SUBTITLES[page.article.kind],
+          title: articleLabels(page.article, t).name,
+          subtitle:
+            page.article.kind === "landing"
+              ? t("seo.landingTagline")
+              : ARTICLE_SUBTITLES[page.article.kind],
         }
       : {
           title: t(`tools.${page.key}.title`),
@@ -164,9 +166,11 @@ export function socialMetadata(): Plugin {
             if (!MESSAGES?.[code]) this.error(`Missing strings for ${code}.`)
           messages = MESSAGES
           for (const page of [...SOCIAL_PAGES, ...ARTICLE_PAGES, OPEN_PAGE]) {
-            const body: ArticleBody | undefined =
-              "article" in page ? await loadArticle(page.article) : undefined
             for (const { code: language } of pageLanguages(page)) {
+              const body: ArticleBody | undefined =
+                "article" in page
+                  ? await loadArticle(page.article, language)
+                  : undefined
               // The open page depends on files only the browser has, so it ships as an empty shell.
               const content: unknown =
                 page === OPEN_PAGE ? "" : await renderPage(page.path, language)

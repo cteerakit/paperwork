@@ -9,7 +9,7 @@ import { ToolLayout, ToolWorkspacePlaceholder } from "@/components/ToolLayout"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { findArticle } from "@/content/articles"
 import { loadArticle } from "@/content/load"
-import { DEFAULT_LANGUAGE, localizedPath, type LanguageCode } from "@/i18n/languages"
+import { localizedPath, type LanguageCode } from "@/i18n/languages"
 import { MESSAGES } from "@/i18n/messages"
 import { About } from "@/pages/About"
 import { Article } from "@/pages/Article"
@@ -45,8 +45,8 @@ export async function renderPage(path: string, language: LanguageCode = "en") {
     interpolation: { escapeValue: false },
   })
   const tool = TOOLS.find((tool) => tool.path === path)
-  const article = language === DEFAULT_LANGUAGE ? findArticle(path) : undefined
-  if (article) await loadArticle(article)
+  const article = findArticle(path, language)
+  if (article) await loadArticle(article, language)
   const content =
     path === "/" ? (
       <Home />
