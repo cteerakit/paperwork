@@ -337,6 +337,8 @@
     }
   },
   "home": {
+    "suggestToolTitle": "Suggérer un outil",
+    "suggestToolDescription": "Dites-nous quel outil PDF vous aimeriez utiliser.",
     "title": "Des outils PDF du quotidien, directement dans votre navigateur",
     "titleApp": "Des outils PDF du quotidien, directement sur votre appareil",
     "subtitle": "Organisez, fusionnez, divisez, compressez, signez et annotez vos PDF. Sans inscription."
@@ -928,10 +930,6 @@
     "extension": {
       "title": "Extension Chrome",
       "body": "L’extension Paperwork ouvre les PDF que vous consultez dans Chrome, les affiche et les modifie sur votre appareil. Elle n’utilise l’adresse d’un PDF que pour nommer le fichier. Elle n’envoie et ne conserve jamais vos PDF ni leurs adresses, et ne collecte aucune statistique d’utilisation. Elle enregistre la position de la barre latérale, le dernier outil ouvert et votre langue dans Chrome, sur cet appareil ; supprimer l’extension les efface. Des informations ne sont envoyées que si vous utilisez le formulaire d’avis décrit ci-dessous. L’utilisation des données par Paperwork respecte les règles du Chrome Web Store relatives aux données utilisateur, y compris les exigences d’utilisation limitée (Limited Use)."
-    },
-    "desktop": {
-      "title": "Application Windows et Mac",
-      "body": "L’application de bureau ouvre, modifie et enregistre vos fichiers sur votre appareil, et ne collecte aucune statistique d’utilisation. Au démarrage, puis toutes les quelques heures tant qu’elle est ouverte, elle vérifie auprès de paperwork.tools et de GitHub si une nouvelle version existe. Les mises à jour ne sont téléchargées depuis GitHub que lorsque vous choisissez de les installer. Au démarrage, elle charge aussi le bouton de commentaires de Shipped (shipped.tools). Ces services reçoivent les informations de requête habituelles, comme votre adresse IP, mais jamais vos fichiers ni leurs noms."
     },
     "feedback": {
       "title": "Votre avis",

@@ -337,6 +337,8 @@
     }
   },
   "home": {
+    "suggestToolTitle": "Đề xuất công cụ",
+    "suggestToolDescription": "Hãy cho chúng tôi biết bạn muốn có công cụ PDF nào.",
     "title": "Công cụ PDF hằng ngày, ngay trong trình duyệt",
     "titleApp": "Công cụ PDF hằng ngày, ngay trên thiết bị của bạn",
     "subtitle": "Sắp xếp, ghép, tách, nén, ký và chú thích PDF. Không cần đăng ký."
@@ -916,10 +918,6 @@
     "extension": {
       "title": "Tiện ích Chrome",
       "body": "Tiện ích Paperwork mở các tệp PDF bạn xem trong Chrome, rồi hiển thị và chỉnh sửa chúng trên thiết bị của bạn. Tiện ích chỉ dùng địa chỉ của PDF để đặt tên tệp. Tiện ích không bao giờ tải lên hay lưu giữ PDF hoặc địa chỉ của chúng, và không thu thập số liệu sử dụng. Vị trí thanh bên, công cụ mở gần nhất và ngôn ngữ của bạn được lưu trong Chrome trên thiết bị này; gỡ tiện ích sẽ xóa chúng. Thông tin chỉ được gửi đi nếu bạn dùng biểu mẫu góp ý mô tả bên dưới. Việc Paperwork sử dụng dữ liệu tuân thủ Chính sách dữ liệu người dùng của Cửa hàng Chrome trực tuyến, bao gồm các yêu cầu về Sử dụng hạn chế (Limited Use)."
-    },
-    "desktop": {
-      "title": "Ứng dụng cho Windows và Mac",
-      "body": "Ứng dụng máy tính mở, chỉnh sửa và lưu tệp ngay trên thiết bị của bạn, và không thu thập số liệu sử dụng. Khi khởi động, và cứ vài giờ một lần trong lúc đang mở, ứng dụng kiểm tra phiên bản mới trên paperwork.tools và GitHub. Bản cập nhật chỉ được tải xuống từ GitHub khi bạn chọn cập nhật. Khi khởi động, ứng dụng cũng tải nút góp ý từ Shipped (shipped.tools). Các dịch vụ này nhận thông tin yêu cầu thông thường như địa chỉ IP của bạn, nhưng không bao giờ nhận tệp hay tên tệp của bạn."
     },
     "feedback": {
       "title": "Góp ý",

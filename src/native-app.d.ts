@@ -1,6 +1,6 @@
 /**
- * True in the app builds: this web app built with `--mode native` and run by Capacitor on iOS and
- * Android, or with `--mode desktop` and run by Tauri on Windows and Mac (see vite.config.ts). A build-time constant written into the code in place, so
+ * True in the iOS and Android app build: this web app built with `--mode native` (see
+ * vite.config.ts) and run by Capacitor. A build-time constant written into the code in place, so
  * native-only code behind it, including dynamic imports of src/lib/platform, is left out of the
  * website's bundle.
  */

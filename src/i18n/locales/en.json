@@ -337,6 +337,8 @@
     }
   },
   "home": {
+    "suggestToolTitle": "Suggest a tool",
+    "suggestToolDescription": "Tell us what PDF tool you’d like to see.",
     "title": "Everyday PDF tools, right in your browser",
     "titleApp": "Everyday PDF tools, right on your device",
     "subtitle": "Organize, merge, split, compress, sign and annotate PDFs. No sign-up required."
@@ -928,10 +930,6 @@
     "extension": {
       "title": "Chrome extension",
       "body": "The Paperwork extension opens the PDFs you view in Chrome, and shows and edits them on your device. It uses a PDF's address only to name the file. It never uploads or keeps your PDFs or their addresses, and it doesn't collect usage statistics. It saves the sidebar position, the tool you last had open and your language in Chrome on this device; removing the extension deletes them. Information is sent only if you use the feedback form described below. Paperwork's use of data follows the Chrome Web Store User Data Policy, including the Limited Use requirements."
-    },
-    "desktop": {
-      "title": "Windows and Mac app",
-      "body": "The desktop app opens, edits and saves your files on your device, and it doesn't collect usage statistics. When it starts, and every few hours while it's open, it checks paperwork.tools and GitHub for a new version. Updates are downloaded from GitHub only when you choose to update. It also loads the feedback button from Shipped (shipped.tools) when it starts. These services receive standard request information such as your IP address, but never your files or their names."
     },
     "feedback": {
       "title": "Feedback",

@@ -11,7 +11,7 @@ import { ARTICLE_PAGES, pageLanguages, SOCIAL_PAGES } from "./src/lib/social.ts"
 import { LANGUAGES, localizedPath } from "./src/i18n/languages.ts"
 import { MOVED_PAGES } from "./src/lib/movedPages.ts"
 
-/** Website-only files in public/ that the apps don't ship: hosting headers, PWA icons, social image. */
+/** Website-only files in public/ that the apps don't ship: hosting headers, PWA icons and screenshots, social image. */
 const WEB_ONLY_FILES = [
   "_headers",
   "_redirects",
@@ -22,6 +22,8 @@ const WEB_ONLY_FILES = [
   "pwa-192.png",
   "pwa-512.png",
   "pwa-maskable-512.png",
+  "screenshots",
+  "shortcuts",
 ]
 
 /** index.html and output for the apps: edge to edge, without the website's metadata and files. */
@@ -41,24 +43,19 @@ function nativeApp(): Plugin {
         .replace("<!-- social-metadata -->", ""),
     closeBundle: () =>
       Promise.all(
-        WEB_ONLY_FILES.map((file) => rm(resolve(outDir, file), { force: true }))
+        WEB_ONLY_FILES.map((file) => rm(resolve(outDir, file), { force: true, recursive: true }))
       ).then(() => {}),
   }
 }
 
-// `vite build --mode native` builds the iOS and Android app (Capacitor) into dist-native/, and
-// `--mode desktop` the Windows and Mac app (Tauri) into dist-desktop/: a plain single-page app
-// without the Cloudflare worker, prerendered pages or service worker, since the app ships its files
-// inside the package.
+// `vite build --mode native` builds the iOS and Android app (Capacitor) into dist-native/: a plain
+// single-page app without the Cloudflare worker, prerendered pages or service worker, since the app
+// ships its files inside the package.
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
-  const desktop = mode === "desktop"
-  const native = mode === "native" || desktop
-  const path = (file: string) => resolve(import.meta.dirname, file)
+  const native = mode === "native"
   return {
-    build: native ? { outDir: `dist-${mode}`, emptyOutDir: true } : undefined,
-    // Cargo writes to and locks files in src-tauri/target while the dev server runs.
-    server: desktop ? { watch: { ignored: ["**/src-tauri/**"] } } : undefined,
+    build: native ? { outDir: "dist-native", emptyOutDir: true } : undefined,
     // Replaced in place (not imported), so native-only code and its imports drop out of the website.
     define: { __NATIVE_APP__: JSON.stringify(native) },
     plugins: native
@@ -98,6 +95,37 @@ export default defineConfig(({ mode }) => {
                 },
               },
               launch_handler: { client_mode: "focus-existing" },
+              categories: ["productivity", "utilities"],
+              // Right-click menu of the installed app's icon.
+              shortcuts: [
+                { name: "Merge PDFs", url: "/merge", icon: "merge" },
+                { name: "Compress PDF", url: "/compress", icon: "compress" },
+                { name: "Sign", url: "/sign", icon: "sign" },
+                { name: "Organize pages", url: "/organize", icon: "organize" },
+              ].map(({ name, url, icon }) => ({
+                name,
+                url,
+                icons: [
+                  {
+                    src: `/shortcuts/${icon}.png`,
+                    sizes: "192x192",
+                    type: "image/png",
+                  },
+                ],
+              })),
+              // Shown in the browser's install dialog.
+              screenshots: [
+                { file: "organize", label: "Reorder, rotate and delete pages" },
+                { file: "sign", label: "Draw, type or upload your signature" },
+                { file: "compress", label: "Make a PDF smaller" },
+                { file: "annotate", label: "Add text, highlights and shapes" },
+              ].map(({ file, label }) => ({
+                src: `/screenshots/${file}.png`,
+                sizes: "1920x1080",
+                type: "image/png",
+                form_factor: "wide" as const,
+                label,
+              })),
               icons: [
                 { src: "/pwa-192.png", sizes: "192x192", type: "image/png" },
                 { src: "/pwa-512.png", sizes: "512x512", type: "image/png" },
@@ -165,17 +193,13 @@ export default defineConfig(({ mode }) => {
         ],
     resolve: {
       alias: {
-        // The desktop app has its own version of the modules that talk to the system. Before "@",
-        // since the first match wins.
-        ...(desktop && {
-          "@/components/PwaUpdate": path("src/components/DesktopUpdate.tsx"),
-          "@/lib/platform/nativeFiles": path("src/lib/platform/desktopFiles.ts"),
-          "@/lib/platform/nativeShell": path("src/lib/platform/desktopShell.ts"),
-        }),
-        "@": path("src"),
+        "@": resolve(import.meta.dirname, "./src"),
         // No service worker in the native app; the update prompt gets a stub that never fires.
         ...(native && {
-          "virtual:pwa-register/react": path("src/lib/platform/pwaRegisterStub.ts"),
+          "virtual:pwa-register/react": resolve(
+            import.meta.dirname,
+            "./src/lib/platform/pwaRegisterStub.ts"
+          ),
         }),
       },
     },

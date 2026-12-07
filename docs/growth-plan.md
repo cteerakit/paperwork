@@ -102,7 +102,7 @@ Communities & channels
 Integrations (be where people already are)
 - [ ] `[both]` Chrome extension that adds page tools to Chrome's own PDF reader. Built (reorder, rotate, delete, extract; see [extension.md](extension.md)); still to publish
 - [ ] `[claude]` Windows "Send to" / macOS share via installed PWA file handling — document it on a page
-- [ ] `[both]` Publish to Microsoft Store (PWA), and to the Chrome Web Store as an app
+- [ ] `[both]` Publish to Microsoft Store (PWA; listing and images ready, see [microsoft-store.md](microsoft-store.md)), and to the Chrome Web Store as an app
 - [ ] `[claude]` Embeddable "Powered by Paperwork" widget or API docs for developers
 - [ ] `[me]` Approach schools/NGOs/law clinics that can't upload client files to cloud tools — offer a free deployment note
 - [ ] `[claude]` Make a self-hostable Docker image (big credibility + GitHub stars + backlinks)

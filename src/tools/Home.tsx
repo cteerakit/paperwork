@@ -1,9 +1,12 @@
-import { ShieldCheck } from "lucide-react"
+import { MessageSquarePlus, ShieldCheck } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { ToolFilter, useToolFilter } from "@/components/ToolFilter"
 import { Link } from "@/lib/routing"
 import { TOOLS } from "./registry"
 import { preloadTool } from "./loaders"
+
+const toolCardClassName =
+  "rounded-xl border bg-card p-4 break-words transition-all sm:p-5 hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-md focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
 
 export function Home() {
   const { t } = useTranslation()
@@ -29,7 +32,7 @@ export function Home() {
             onPointerEnter={() => preloadTool(id)}
             onFocus={() => preloadTool(id)}
             onTouchStart={() => preloadTool(id)}
-            className="group rounded-xl border bg-card p-4 break-words transition-all sm:p-5 hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-md focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className={toolCardClassName}
           >
             <div className={`grid size-10 place-items-center rounded-lg ${accent}`}>
               <Icon className="size-5" />
@@ -38,6 +41,17 @@ export function Home() {
             <p className="mt-1 text-sm text-muted-foreground">{t(`tools.${id}.description`)}</p>
           </Link>
         ))}
+        <button
+          type="button"
+          onClick={() => window.ShippedFeedback?.open()}
+          className={`${toolCardClassName} flex cursor-pointer flex-col items-start border-dashed text-left`}
+        >
+          <span className="grid size-10 place-items-center rounded-lg bg-muted text-muted-foreground">
+            <MessageSquarePlus aria-hidden="true" className="size-5" />
+          </span>
+          <span className="mt-4 font-medium">{t("home.suggestToolTitle")}</span>
+          <span className="mt-1 text-sm text-muted-foreground">{t("home.suggestToolDescription")}</span>
+        </button>
       </div>
     </div>
   )

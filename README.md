@@ -25,9 +25,9 @@ pnpm build
 
 The same app ships to the App Store and Google Play with Capacitor. See [docs/mobile.md](docs/mobile.md).
 
-## Windows and Mac app
+## Microsoft Store
 
-The same app runs on the desktop with Tauri (not released yet). See [docs/desktop.md](docs/desktop.md).
+The Windows app is this website, packaged as a PWA. See [docs/microsoft-store.md](docs/microsoft-store.md).
 
 ## Chrome extension
 

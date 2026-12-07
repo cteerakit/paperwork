@@ -5,7 +5,7 @@ import { Link } from "@/lib/routing"
 import { Button } from "@/components/ui/button"
 import { clearLocalData } from "@/lib/storage"
 
-const SECTIONS = ["files", "stored", "analytics", "extension", "desktop", "feedback", "hosting"] as const
+const SECTIONS = ["files", "stored", "analytics", "extension", "feedback", "hosting"] as const
 
 export function Privacy() {
   const { t } = useTranslation()

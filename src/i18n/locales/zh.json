@@ -337,6 +337,8 @@
     }
   },
   "home": {
+    "suggestToolTitle": "建议添加工具",
+    "suggestToolDescription": "告诉我们你希望添加什么 PDF 工具。",
     "title": "日常 PDF 工具，就在您的浏览器里",
     "titleApp": "日常 PDF 工具，就在您的设备上",
     "subtitle": "整理、合并、拆分、压缩、签名和批注 PDF。无需注册。"
@@ -916,10 +918,6 @@
     "extension": {
       "title": "Chrome 扩展程序",
       "body": "Paperwork 扩展程序会打开您在 Chrome 中查看的 PDF，并在您的设备上显示和编辑。它仅使用 PDF 的地址来为文件命名，从不上传或保留您的 PDF 及其地址，也不收集使用统计信息。侧边栏位置、上次打开的工具和您的语言保存在此设备的 Chrome 中，移除扩展程序即会删除。只有当您使用下文所述的反馈表单时，才会发送信息。Paperwork 对数据的使用遵循 Chrome 应用商店用户数据政策，包括有限使用（Limited Use）要求。"
-    },
-    "desktop": {
-      "title": "Windows 和 Mac 应用",
-      "body": "桌面应用在您的设备上打开、编辑和保存文件，不收集使用统计信息。启动时以及打开期间每隔几小时，它会向 paperwork.tools 和 GitHub 检查是否有新版本。只有当您选择更新时，才会从 GitHub 下载更新。启动时，它还会从 Shipped（shipped.tools）加载反馈按钮。这些服务会收到 IP 地址等常规请求信息，但绝不会收到您的文件或文件名。"
     },
     "feedback": {
       "title": "反馈",
