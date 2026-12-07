@@ -387,6 +387,23 @@
     "none": "PDF を受け取っていません。ホーム画面でツールを選び、ファイルを選択してください。",
     "multiple": "{{n}} 個のファイルを開きました。結合ではすべてのファイルを使い、他のツールでは最初のファイルを使います。"
   },
+  "extension": {
+    "sidebarSide": "サイドバーの位置",
+    "side": { "left": "左", "right": "右" },
+    "openToolkit": "すべてのツールを開く",
+    "openToolkitHint": "結合、圧縮、署名など",
+    "review": "Paperwork を評価",
+    "reviewHint": "Chrome ウェブストアにレビューを書く",
+    "previewWatermark": "プレビュー",
+    "backToDocument": "文書に戻る",
+    "editPages": "ページを編集",
+    "close": "パネルを閉じる",
+    "extract": "抽出",
+    "notCarriedOver": "Chrome のビューアで追加したテキスト、描画、フォームの入力内容は、編集後のページに引き継がれません。「元に戻す」で復元できます。",
+    "notSaved": "Chrome のビューアで追加したテキスト、描画、フォームの入力内容は、このファイルに含まれていません。残すには、ビューアのツールバーにあるダウンロードボタンで保存してください。",
+    "enabled": "PDF ビューアのページツール",
+    "enabledHint": "これから開く PDF に適用されます。"
+  },
   "dropzone": {
     "title": "PDF ファイルを選択",
     "titleMultiple": "PDF ファイルを選択",

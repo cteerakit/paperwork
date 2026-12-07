@@ -387,6 +387,23 @@
     "none": "没有收到 PDF。请在首页选择一个工具，然后选取文件。",
     "multiple": "您打开了 {{n}} 个文件。合并会使用全部文件，其他工具只使用第一个文件。"
   },
+  "extension": {
+    "sidebarSide": "侧边栏位置",
+    "side": { "left": "左侧", "right": "右侧" },
+    "openToolkit": "打开全部工具",
+    "openToolkitHint": "合并、压缩、签名等",
+    "review": "为 Paperwork 评分",
+    "reviewHint": "在 Chrome 应用商店中留下评价",
+    "previewWatermark": "预览",
+    "backToDocument": "返回文档",
+    "editPages": "编辑页面",
+    "close": "关闭面板",
+    "extract": "提取",
+    "notCarriedOver": "在 Chrome 阅读器中添加的文字、绘图和表单内容不会保留到编辑后的页面中。撤销即可恢复。",
+    "notSaved": "此文件不包含在 Chrome 阅读器中添加的文字、绘图和表单内容。如需保留，请使用阅读器工具栏中的下载按钮保存。",
+    "enabled": "PDF 阅读器中的页面工具",
+    "enabledHint": "对之后打开的 PDF 生效。"
+  },
   "dropzone": {
     "title": "选择 PDF 文件",
     "titleMultiple": "选择 PDF 文件",

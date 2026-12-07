@@ -389,6 +389,23 @@
     "none": "Aucun PDF n’a été reçu. Choisissez un outil sur la page d’accueil, puis sélectionnez un fichier.",
     "multiple": "Vous avez ouvert {{n}} fichiers. Fusionner les utilise tous ; les autres outils utilisent le premier."
   },
+  "extension": {
+    "sidebarSide": "Position de la barre latérale",
+    "side": { "left": "Gauche", "right": "Droite" },
+    "openToolkit": "Ouvrir tous les outils",
+    "openToolkitHint": "Fusionner, compresser, signer et plus",
+    "review": "Noter Paperwork",
+    "reviewHint": "Donnez un avis sur le Chrome Web Store",
+    "previewWatermark": "Aperçu",
+    "backToDocument": "Retour au document",
+    "editPages": "Modifier les pages",
+    "close": "Fermer le panneau",
+    "extract": "Extraire",
+    "notCarriedOver": "Le texte, les dessins et les champs remplis dans le lecteur de Chrome ne sont pas repris dans les pages modifiées. Annulez pour les retrouver.",
+    "notSaved": "Ce fichier ne contient pas le texte, les dessins ni les champs remplis dans le lecteur de Chrome. Pour les conserver, enregistrez avec le bouton de téléchargement de la barre du lecteur.",
+    "enabled": "Outils de pages dans le lecteur PDF",
+    "enabledHint": "S’applique aux PDF ouverts à partir de maintenant."
+  },
   "dropzone": {
     "title": "Choisir un fichier PDF",
     "titleMultiple": "Choisir des fichiers PDF",

@@ -389,6 +389,23 @@
     "none": "No PDF was received. Choose a tool from the home page, then pick a file.",
     "multiple": "You opened {{n}} files. Merge uses all of them; other tools use the first one."
   },
+  "extension": {
+    "sidebarSide": "Sidebar position",
+    "side": { "left": "Left", "right": "Right" },
+    "openToolkit": "Open full toolkit",
+    "openToolkitHint": "Merge, compress, sign and more",
+    "review": "Rate Paperwork",
+    "reviewHint": "Review on the Chrome Web Store",
+    "previewWatermark": "Preview",
+    "backToDocument": "Back to document",
+    "editPages": "Edit pages",
+    "close": "Close panel",
+    "extract": "Extract",
+    "notCarriedOver": "Text, drawings and form entries added in Chrome’s reader aren’t carried over to the edited pages. Undo brings them back.",
+    "notSaved": "Text, drawings and form entries added in Chrome’s reader aren’t in this file. To keep them, save with the download button in the reader’s toolbar.",
+    "enabled": "Page tools in the PDF reader",
+    "enabledHint": "Applies to PDFs you open from now on."
+  },
   "dropzone": {
     "title": "Choose a PDF file",
     "titleMultiple": "Choose PDF files",

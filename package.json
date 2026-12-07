@@ -10,6 +10,8 @@
     "build": "tsc -b && vite build",
     "prebuild:native": "node scripts/copy-pdfjs-assets.mjs && node scripts/fetch-fonts.mjs",
     "build:native": "tsc -b && vite build --mode native && cap sync",
+    "prebuild:extension": "node scripts/copy-pdfjs-assets.mjs && node scripts/fetch-fonts.mjs",
+    "build:extension": "tsc -b && vite build --config vite.extension.config.ts",
     "android": "cap open android",
     "ios": "cap open ios",
     "icons:native": "capacitor-assets generate --ios --android --iconBackgroundColor=#f6f5ff --iconBackgroundColorDark=#0a0a0a --splashBackgroundColor=#f6f5ff --splashBackgroundColorDark=#0a0a0a",

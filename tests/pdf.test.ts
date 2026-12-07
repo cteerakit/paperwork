@@ -1,11 +1,11 @@
 import { createCanvas, loadImage } from "@napi-rs/canvas"
-import { PDFArray, PDFDict, PDFDocument, PDFHexString, PDFName } from "pdf-lib"
+import { PDFArray, PDFDict, PDFDocument, PDFHexString, PDFName, type PDFRef } from "pdf-lib"
 import { describe, expect, it } from "vitest"
 import { applyAnnotations } from "@/lib/pdf/annotate"
 import { compressPdf, type JpegRecoder } from "@/lib/pdf/compress"
 import { loadPdf, PdfError } from "@/lib/pdf/load"
 import { addPageNumbers } from "@/lib/pdf/pageNumbers"
-import { buildFromPages, keepPages, mergePdfs, rotatePages, splitPdf } from "@/lib/pdf/pages"
+import { arrangePages, buildFromPages, keepPages, mergePdfs, rotatePages, splitPdf } from "@/lib/pdf/pages"
 import { writeOutline } from "@/lib/pdf/outline"
 import { addTextWatermark } from "@/lib/pdf/watermark"
 import { makeImagePdf, makePdf, pdfOutline, pdfText } from "./helpers"
@@ -79,6 +79,54 @@ describe("page operations", () => {
     expect(doc.getForm().getFields().map((f) => f.getName())).toEqual(["name"])
     expect(await pdfOutline(out)).toEqual([{ title: "Two", page: 1, items: [] }])
     expect(await pdfText(out)).toEqual(["Page 1", "Page 2", "Page 3"])
+  })
+
+  it("reorders and rotates in place, keeping bookmarks and form fields", async () => {
+    const source = await PDFDocument.load(await makePdf(3, { rotate: { 1: 90 } }))
+    source.getForm().createTextField("name").addToPage(source.getPage(0))
+    writeOutline(source, [
+      { title: "Two", dest: source.context.obj([source.getPage(1).ref, "Fit"]), children: [] },
+    ])
+    const out = await arrangePages(await source.save(), [
+      { index: 2, rotation: 0 },
+      { index: 0, rotation: 450 },
+      { index: 1, rotation: -90 },
+    ])
+    const doc = await PDFDocument.load(out)
+    expect(await pdfText(out)).toEqual(["Page 3", "Page 1", "Page 2"])
+    expect(doc.getPages().map((p) => p.getRotation().angle)).toEqual([0, 90, 0])
+    expect(doc.getForm().getFields().map((f) => f.getName())).toEqual(["name"])
+    expect(await pdfOutline(out)).toEqual([{ title: "Two", page: 2, items: [] }])
+  })
+
+  it("keeps settings pages inherit from their group when they move", async () => {
+    const source = await PDFDocument.load(await makePdf(3))
+    const { context, catalog } = source
+    const root = catalog.get(PDFName.of("Pages")) as PDFRef
+    // Page 1 sits in a group that gives it its size and rotation.
+    const first = source.getPage(0)
+    const group = context.register(
+      context.obj({ Type: "Pages", Kids: [first.ref], Count: 1, Parent: root, MediaBox: [0, 0, 300, 800], Rotate: 90 })
+    )
+    first.node.delete(PDFName.of("MediaBox"))
+    first.node.delete(PDFName.of("Rotate"))
+    first.node.setParent(group)
+    catalog.Pages().set(PDFName.of("Kids"), context.obj([group, source.getPage(1).ref, source.getPage(2).ref]))
+
+    const out = await arrangePages(await source.save(), [1, 2, 0].map((index) => ({ index, rotation: 0 })))
+    const pages = (await PDFDocument.load(out)).getPages()
+    expect(await pdfText(out)).toEqual(["Page 2", "Page 3", "Page 1"])
+    expect(pages.map((p) => p.getWidth())).toEqual([595, 595, 300])
+    expect(pages.map((p) => p.getRotation().angle)).toEqual([0, 0, 90])
+  })
+
+  it("removes, reorders and rotates pages together", async () => {
+    const out = await arrangePages(await makePdf(4), [
+      { index: 3, rotation: 90 },
+      { index: 1, rotation: 0 },
+    ])
+    expect(await pdfText(out)).toEqual(["Page 4", "Page 2"])
+    expect((await PDFDocument.load(out)).getPages().map((p) => p.getRotation().angle)).toEqual([90, 0])
   })
 
   it("keeps only the chosen pages and their bookmarks", async () => {

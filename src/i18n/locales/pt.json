@@ -389,6 +389,23 @@
     "none": "Nenhum PDF foi recebido. Escolha uma ferramenta na página inicial e depois selecione um arquivo.",
     "multiple": "Você abriu {{n}} arquivos. Juntar PDF usa todos; as outras ferramentas usam o primeiro."
   },
+  "extension": {
+    "sidebarSide": "Posição da barra lateral",
+    "side": { "left": "Esquerda", "right": "Direita" },
+    "openToolkit": "Abrir todas as ferramentas",
+    "openToolkitHint": "Junte, comprima, assine e muito mais",
+    "review": "Avaliar o Paperwork",
+    "reviewHint": "Avalie na Chrome Web Store",
+    "previewWatermark": "Pré-visualizar",
+    "backToDocument": "Voltar ao documento",
+    "editPages": "Editar páginas",
+    "close": "Fechar painel",
+    "extract": "Extrair",
+    "notCarriedOver": "Textos, desenhos e dados de formulário adicionados no leitor do Chrome não passam para as páginas editadas. Desfaça para recuperá-los.",
+    "notSaved": "Este arquivo não inclui textos, desenhos e dados de formulário adicionados no leitor do Chrome. Para mantê-los, salve com o botão de download na barra do leitor.",
+    "enabled": "Ferramentas de página no leitor de PDF",
+    "enabledHint": "Vale para os PDFs que você abrir a partir de agora."
+  },
   "dropzone": {
     "title": "Escolha um arquivo PDF",
     "titleMultiple": "Escolha arquivos PDF",

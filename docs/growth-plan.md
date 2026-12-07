@@ -100,7 +100,7 @@ Communities & channels
 - [ ] `[me]` Contact 5 privacy/productivity YouTubers or newsletters for a mention
 
 Integrations (be where people already are)
-- [ ] `[claude]` Browser extension: "Open in Paperwork" for PDFs in the browser + right-click on links
+- [ ] `[both]` Chrome extension that adds page tools to Chrome's own PDF reader. Built (reorder, rotate, delete, extract; see [extension.md](extension.md)); still to publish
 - [ ] `[claude]` Windows "Send to" / macOS share via installed PWA file handling — document it on a page
 - [ ] `[both]` Publish to Microsoft Store (PWA), and to the Chrome Web Store as an app
 - [ ] `[claude]` Embeddable "Powered by Paperwork" widget or API docs for developers

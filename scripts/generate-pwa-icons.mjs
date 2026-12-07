@@ -86,6 +86,8 @@ for (const [file, size, fullBleed] of [
   ["pwa-512.png", 512, false],
   ["pwa-maskable-512.png", 512, true],
   ["apple-touch-icon.png", 180, true],
+  // The Chrome extension's icons.
+  ...[16, 32, 48, 128].map((size) => [`../extension/public/icons/${size}.png`, size, false]),
 ]) {
   const canvas = createCanvas(size, size)
   const ctx = canvas.getContext("2d")

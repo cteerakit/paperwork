@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Paperwork: page tools for Chrome's PDF reader",
+  "short_name": "Paperwork",
+  "description": "Reorder, rotate, delete and extract pages right inside Chrome's PDF reader. Your files never leave your device.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "151",
+  "homepage_url": "https://paperwork.tools",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": { "default_popup": "popup.html", "default_title": "Paperwork" },
+  "permissions": ["downloads", "storage"],
+  "mime_types_handler": {
+    "application/pdf": { "handler_url": "viewer.html" }
+  },
+  "web_accessible_resources": [{ "resources": ["document/*"], "extension_ids": ["*"] }],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' blob: data:; img-src 'self' blob: data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-src 'self' blob: https://shipped.tools/feedback-widget/pcgALWgkYiQB; object-src 'self'"
+  }
+}

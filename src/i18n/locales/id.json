@@ -387,6 +387,23 @@
     "none": "Tidak ada PDF yang diterima. Pilih alat dari halaman beranda, lalu pilih file.",
     "multiple": "Anda membuka {{n}} file. Gabungkan PDF menggunakan semuanya; alat lain menggunakan file pertama."
   },
+  "extension": {
+    "sidebarSide": "Posisi bilah samping",
+    "side": { "left": "Kiri", "right": "Kanan" },
+    "openToolkit": "Buka semua alat",
+    "openToolkitHint": "Gabungkan, kompres, dan lainnya",
+    "review": "Beri rating Paperwork",
+    "reviewHint": "Tulis ulasan di Chrome Web Store",
+    "previewWatermark": "Pratinjau",
+    "backToDocument": "Kembali ke dokumen",
+    "editPages": "Edit halaman",
+    "close": "Tutup panel",
+    "extract": "Ekstrak",
+    "notCarriedOver": "Teks, gambar, dan isian formulir yang ditambahkan di pembaca Chrome tidak terbawa ke halaman yang diedit. Urungkan untuk mengembalikannya.",
+    "notSaved": "File ini tidak memuat teks, gambar, dan isian formulir yang ditambahkan di pembaca Chrome. Untuk menyimpannya, gunakan tombol unduh di bilah alat pembaca.",
+    "enabled": "Alat halaman di pembaca PDF",
+    "enabledHint": "Berlaku untuk PDF yang Anda buka mulai sekarang."
+  },
   "dropzone": {
     "title": "Pilih file PDF",
     "titleMultiple": "Pilih file PDF",

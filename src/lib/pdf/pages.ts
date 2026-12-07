@@ -72,6 +72,52 @@ export async function rotatePages(bytes: PdfBytes, rotations: number[]): Promise
   return savePdf(doc)
 }
 
+export interface ArrangedPage {
+  /** 0-based index of the page in the original. */
+  index: number
+  /** Extra clockwise rotation in degrees (multiple of 90). */
+  rotation: number
+}
+
+/**
+ * Reorders, rotates and removes pages of one PDF; each page may appear once. While every page stays,
+ * the document is changed in place, which keeps bookmarks, links and form fields. Removing pages
+ * builds a new document, so nothing of them is left in the file; bookmarks are kept, form fields
+ * aren't.
+ */
+export async function arrangePages(bytes: PdfBytes, pages: ArrangedPage[]): Promise<Uint8Array> {
+  const source = await loadPdf(bytes)
+  if (pages.length < source.getPageCount()) {
+    const kept = await keepPages(bytes, pages.map(({ index }) => index))
+    return pages.some(({ rotation }) => rotation % 360) ? rotatePages(kept, pages.map(({ rotation }) => rotation)) : kept
+  }
+  const originals = source.getPages()
+  for (const { index, rotation } of pages) if (rotation % 360) rotatePage(originals[index], rotation)
+  if (pages.some(({ index }, position) => index !== position)) {
+    reorderPages(source, pages.map(({ index }) => originals[index]))
+  }
+  return savePdf(source)
+}
+
+const INHERITED = ["Resources", "MediaBox", "CropBox", "Rotate"].map((key) => PDFName.of(key))
+
+/** Puts every page directly under the root of the page tree, in the given order. */
+function reorderPages(doc: PDFDocument, pages: PDFPage[]) {
+  const rootRef = doc.catalog.get(PDFName.of("Pages")) as PDFRef
+  // Pages can inherit settings from the group they are in, so each takes its own before it moves.
+  // All of them first: moving a page changes what it inherits.
+  for (const { node } of pages) {
+    for (const key of INHERITED) {
+      const value = node.get(key) ?? node.getInheritableAttribute(key)
+      if (value) node.set(key, value)
+    }
+  }
+  for (const { node } of pages) node.setParent(rootRef)
+  const root = doc.catalog.Pages()
+  root.set(PDFName.of("Kids"), doc.context.obj(pages.map(({ ref }) => ref)))
+  root.set(PDFName.of("Count"), doc.context.obj(pages.length))
+}
+
 /** Builds a PDF from only the given 0-based pages, with the bookmarks that point at them. */
 export async function keepPages(bytes: PdfBytes, indices: number[]): Promise<Uint8Array> {
   const source = await loadPdf(bytes)

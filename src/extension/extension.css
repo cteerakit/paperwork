@@ -1,0 +1,70 @@
+@import "../theme.css";
+@source "..";
+@source "../../extension";
+
+body[data-sidebar-side="right"],
+body[data-sidebar-side="right"] > #panel {
+  flex-direction: row-reverse;
+}
+
+/*
+ * The tool slides over the reader from behind the buttons. Its negative margin takes it out of the
+ * layout meanwhile, so the reader resizes once (after opening, before closing) and not on every frame.
+ */
+#paperwork-tool {
+  --tool-width: min(20rem, 100vw - 6rem);
+  --closed-margin: 0 calc(-1 * var(--tool-width)) 0 0;
+  --closed-translate: -100%;
+  width: var(--tool-width);
+  margin: 0;
+  translate: 0;
+
+  body[data-sidebar-side="right"] & {
+    --closed-margin: 0 0 0 calc(-1 * var(--tool-width));
+    --closed-translate: 100%;
+  }
+
+  &[inert] {
+    display: none;
+    margin: var(--closed-margin);
+    translate: var(--closed-translate);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #paperwork-tool[data-animated] {
+    transition:
+      translate 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      margin 0s 220ms;
+
+    &[inert] {
+      transition:
+        translate 160ms ease-in,
+        display 160ms allow-discrete;
+    }
+
+    @starting-style {
+      margin: var(--closed-margin);
+      translate: var(--closed-translate);
+    }
+  }
+}
+
+.feedback-frame {
+  /* The hosted form's attachment control overflows below this frame width. */
+  width: max(100%, 25rem);
+  zoom: min(1, calc((100vw - 2rem) / 25rem));
+}
+
+/* Chrome's PDF reader is dark in every theme, so the panel beside it matches its colors. */
+.dark {
+  color-scheme: dark;
+  --background: #282828;
+  --card: #333333;
+  --popover: #3c3c3c;
+  --secondary: #4a4a4a;
+  --muted: #454545;
+  --primary: #34d399;
+  --primary-foreground: #022c22;
+  --ring: #34d399;
+}

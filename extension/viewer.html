@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <title>PDF</title>
+    <link rel="stylesheet" href="../src/extension/extension.css" />
+    <script type="module" src="../src/extension/viewer.ts"></script>
+  </head>
+  <body class="flex h-screen overflow-hidden">
+    <!-- Keeps its width from the start, so the reader doesn't move when the buttons appear. -->
+    <div id="panel" class="relative z-20 flex min-w-11 shrink-0"></div>
+    <div id="reader" class="relative min-w-0 flex-1"></div>
+  </body>
+</html>

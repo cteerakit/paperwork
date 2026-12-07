@@ -389,6 +389,23 @@
     "none": "Es wurde kein PDF empfangen. Wähle auf der Startseite ein Tool und dann eine Datei.",
     "multiple": "Du hast {{n}} Dateien geöffnet. Zusammenfügen verwendet alle; die anderen Tools verwenden die erste."
   },
+  "extension": {
+    "sidebarSide": "Position der Seitenleiste",
+    "side": { "left": "Links", "right": "Rechts" },
+    "openToolkit": "Alle Werkzeuge öffnen",
+    "openToolkitHint": "Zusammenfügen, komprimieren u. v. m.",
+    "review": "Paperwork bewerten",
+    "reviewHint": "Rezension im Chrome Web Store",
+    "previewWatermark": "Vorschau",
+    "backToDocument": "Zurück zum Dokument",
+    "editPages": "Seiten bearbeiten",
+    "close": "Bereich schließen",
+    "extract": "Extrahieren",
+    "notCarriedOver": "Text, Zeichnungen und Formulareingaben aus dem Chrome-Reader werden nicht in die bearbeiteten Seiten übernommen. Mit „Rückgängig“ sind sie wieder da.",
+    "notSaved": "Text, Zeichnungen und Formulareingaben aus dem Chrome-Reader sind nicht in dieser Datei enthalten. Um sie zu behalten, speichere über die Download-Schaltfläche in der Symbolleiste des Readers.",
+    "enabled": "Seitenwerkzeuge im PDF-Reader",
+    "enabledHint": "Gilt für PDFs, die du ab jetzt öffnest."
+  },
   "dropzone": {
     "title": "PDF-Datei auswählen",
     "titleMultiple": "PDF-Dateien auswählen",

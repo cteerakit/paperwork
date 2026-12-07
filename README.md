@@ -25,6 +25,10 @@ pnpm build
 
 The same app ships to the App Store and Google Play with Capacitor. See [docs/mobile.md](docs/mobile.md).
 
+## Chrome extension
+
+Adds page tools to Chrome's own PDF reader. See [docs/extension.md](docs/extension.md).
+
 ## Install and offline use
 
 On HTTPS (or localhost), use the browser's Install app action. On iOS, use

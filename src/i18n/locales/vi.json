@@ -387,6 +387,23 @@
     "none": "Chưa nhận được tệp PDF nào. Hãy chọn một công cụ từ trang chủ, rồi chọn tệp.",
     "multiple": "Bạn đã mở {{n}} tệp. Công cụ Ghép PDF dùng tất cả; các công cụ khác dùng tệp đầu tiên."
   },
+  "extension": {
+    "sidebarSide": "Vị trí thanh bên",
+    "side": { "left": "Trái", "right": "Phải" },
+    "openToolkit": "Mở tất cả công cụ",
+    "openToolkitHint": "Ghép, nén, ký và nhiều công cụ khác",
+    "review": "Đánh giá Paperwork",
+    "reviewHint": "Nhận xét trên Cửa hàng Chrome",
+    "previewWatermark": "Xem trước",
+    "backToDocument": "Quay lại tài liệu",
+    "editPages": "Chỉnh sửa trang",
+    "close": "Đóng bảng",
+    "extract": "Trích xuất",
+    "notCarriedOver": "Văn bản, hình vẽ và nội dung biểu mẫu thêm trong trình đọc của Chrome không được chuyển sang các trang đã chỉnh sửa. Hoàn tác để lấy lại.",
+    "notSaved": "Tệp này không có văn bản, hình vẽ và nội dung biểu mẫu thêm trong trình đọc của Chrome. Để giữ lại, hãy lưu bằng nút tải xuống trên thanh công cụ của trình đọc.",
+    "enabled": "Công cụ trang trong trình đọc PDF",
+    "enabledHint": "Áp dụng cho các tệp PDF bạn mở từ bây giờ."
+  },
   "dropzone": {
     "title": "Chọn tệp PDF",
     "titleMultiple": "Chọn các tệp PDF",

@@ -42,3 +42,6 @@ public/pdfjs
 
 # Native app web build (copied into android/ and ios/ by `cap sync`)
 dist-native
+
+# Chrome extension build
+dist-extension

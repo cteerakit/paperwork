@@ -171,6 +171,8 @@ export default defineConfig(({ mode }) => {
       },
     },
     optimizeDeps: {
+      // Only the website's page, not the HTML of the extension and of other builds.
+      entries: ["index.html"],
       // harfbuzzjs locates its .wasm via import.meta.url, which pre-bundling would break.
       exclude: ["harfbuzzjs"],
     },

@@ -389,6 +389,23 @@
     "none": "No se recibió ningún PDF. Elige una herramienta en la página de inicio y luego selecciona un archivo.",
     "multiple": "Abriste {{n}} archivos. Unir PDF usa todos; las demás herramientas usan el primero."
   },
+  "extension": {
+    "sidebarSide": "Posición de la barra lateral",
+    "side": { "left": "Izquierda", "right": "Derecha" },
+    "openToolkit": "Abrir todas las herramientas",
+    "openToolkitHint": "Une, comprime, firma y más",
+    "review": "Valorar Paperwork",
+    "reviewHint": "Deja una reseña en Chrome Web Store",
+    "previewWatermark": "Vista previa",
+    "backToDocument": "Volver al documento",
+    "editPages": "Editar páginas",
+    "close": "Cerrar panel",
+    "extract": "Extraer",
+    "notCarriedOver": "El texto, los dibujos y los datos de formularios añadidos en el lector de Chrome no pasan a las páginas editadas. Deshaz el cambio para recuperarlos.",
+    "notSaved": "Este archivo no incluye el texto, los dibujos ni los datos de formularios añadidos en el lector de Chrome. Para conservarlos, guarda con el botón de descarga de la barra del lector.",
+    "enabled": "Herramientas de páginas en el lector de PDF",
+    "enabledHint": "Se aplica a los PDF que abras a partir de ahora."
+  },
   "dropzone": {
     "title": "Elige un archivo PDF",
     "titleMultiple": "Elige archivos PDF",
