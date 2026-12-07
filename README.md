@@ -155,3 +155,22 @@ Workers Builds settings for the GitHub integration:
 
 Cloudflare manages repository access and deployment credentials. Do not commit
 API tokens or local environment files.
+
+## License
+
+Copyright (C) 2026 Teerakit Chantrakul.
+
+Paperwork is open source under the [GNU Affero General Public License, version 3 only](LICENSE)
+(`AGPL-3.0-only`). You may use, change and share it. If you distribute it, or let people use a
+changed version over a network, you must offer them its source code under the same license.
+
+The license doesn't grant rights to the Paperwork name or logo as trademarks. If you publish your
+own version, give it a different name and icon, and don't suggest that it's the official one.
+
+Third-party code and fonts keep their own licenses. The font licenses are in `public/fonts`.
+
+### Contributing
+
+Bug reports and ideas are welcome as GitHub issues. Please open an issue before sending code:
+Paperwork also ships through app stores and may be offered under other licenses, so code
+contributions need a contributor agreement before they can be merged.
