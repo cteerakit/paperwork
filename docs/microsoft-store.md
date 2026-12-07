@@ -1,38 +1,54 @@
 # Microsoft Store listing
 
-The Store version is the website, packaged as an installed web app (PWA) with
-[PWABuilder](https://www.pwabuilder.com). This page has everything
-[Partner Center](https://partner.microsoft.com/dashboard) asks for, ready to paste.
+The Store version is the website as an installed web app (PWA): a small package that has Microsoft Edge open
+it in its own window. This page has everything [Partner Center](https://partner.microsoft.com/dashboard)
+asks for, ready to paste.
 
 Deploying the website updates the app too. A new package is only needed when its name, icon, or the
 file types it opens change.
 
 ## Name
 
-"Paperwork" is taken, and the Store also has a "Paperwork PDF Editor" by another developer, so stay clear
-of "Paperwork PDF". Names to try, in order:
+**Paperwork: PDF Reader and Editor**, reserved in Partner Center. "Paperwork" alone was taken. The Store and the
+Start menu show the full name; the app itself still says Paperwork.
 
-1. Paperwork.tools
-2. Paperwork Tools
-
-Reserve it under **Apps and games → New product → MSIX or PWA app**. Only Partner Center can tell
-whether a name is free. The reserved name is what the Store shows; the app itself still says Paperwork.
+If the review objects to descriptive words in the name, reserve a shorter one such as Paperwork.tools, change
+`APP_NAME` in `scripts/build-store-package.mjs`, and build again.
 
 ## Package
 
-1. In Partner Center, open **Product management → Product identity** and copy the Package ID, Publisher ID
-   and publisher display name. None of them are secret.
-2. Deploy the website, so PWABuilder reads the current manifest.
-3. On [pwabuilder.com](https://www.pwabuilder.com), enter `https://paperwork.tools`, then choose
-   **Package For Stores → Windows**.
-4. Paste the three values exactly, and set the app name to the reserved name. Generate the package.
-5. Unzip the download and run `install.ps1` from it to install the app on this PC. Then check:
-   - it opens in its own window, with the right name and icon
-   - right-click a PDF → **Open with** lists it, and the PDF opens in the app
-   - right-click its taskbar icon to see Merge PDFs, Compress PDF, Sign and Organize pages
-   - after it has been open online for a minute, it starts and edits a PDF offline
-   - Save puts the file where you expect
-6. Uninstall the test copy, then upload both the `.msixbundle` and the `.classic.appxbundle`.
+On Windows, with the Windows SDK installed:
+
+```powershell
+node scripts/build-store-package.mjs 1.0.0
+```
+
+Upload `dist-store/Paperwork-1.0.0.msixbundle`. It isn't signed; the Store signs it. Each later upload needs a
+higher version.
+
+The script has the identity values from **Product management → Product identity**, and writes the same kind
+of package as [PWABuilder](https://www.pwabuilder.com), whose Windows packaging
+[broke in December 2026](https://github.com/pwa-builder/PWABuilder/issues/6698). PWABuilder also makes a
+"classic" package for Windows 10 versions older than 2004. This one needs version 2004 or newer.
+
+To try it on this PC first, turn on Developer Mode in Windows settings, then:
+
+```powershell
+Add-AppxPackage -Register dist-store/package/AppxManifest.xml
+```
+
+Check that:
+
+- it opens in its own window, with the right name and icon
+- right-click a PDF → **Open with** lists it. Edge asks before opening the file, then the app shows it
+- after it has been open online for a minute, it starts and edits a PDF offline
+- Save puts the file where you expect
+
+Remove it again before installing the Store version:
+
+```powershell
+Get-AppxPackage TeerakitChantrakul.PaperworkPDFReaderandEditor | Remove-AppxPackage
+```
 
 Keep only **Windows 10/11 Desktop** ticked under device families.
 
@@ -160,11 +176,11 @@ contain the app's name or other text. `node scripts/generate-pwa-icons.mjs` draw
 
 **Publishing:** choose "Don't publish until I select Publish now" to pick the launch moment.
 
-**Why `runFullTrust`**, if it asks. PWABuilder's packages declare it, and the upload warning about it can be
-ignored:
+**Why `runFullTrust`**, if it asks. Packages that open in Edge need it, so the upload warning about it is
+expected:
 
 ```text
-This is a Progressive Web App packaged with Microsoft's PWABuilder. The capability is used by the package's launcher to install and open the web app with Microsoft Edge. The app runs no other native code.
+This is a Progressive Web App that uses the Hosted App Model with Microsoft Edge as its host. Edge's PWA host runs with full trust, so the package has to declare this capability. The package contains only icons and a manifest, and no native code of its own.
 ```
 
 **Notes for certification**
@@ -183,11 +199,11 @@ PDFs are processed on the device and never uploaded.
 
 ## Before submitting
 
-- [ ] Reserve the name
+- [x] Reserve the name
 - [ ] Deploy the website, then check that https://paperwork.tools/manifest.webmanifest lists `shortcuts` and
       `screenshots`
-- [ ] Make the package and test it on a PC
-- [ ] Upload the packages, paste the fields above and submit
+- [ ] Build the package and test it on a PC
+- [ ] Upload the package, paste the fields above and submit
 
 Review usually takes one to two business days.
 
@@ -200,4 +216,4 @@ Review usually takes one to two business days.
 
 | Package version | Date | Changes | Status |
 | --- | --- | --- | --- |
-| | | First release | Draft |
+| 1.0.0 | | First release | Draft |

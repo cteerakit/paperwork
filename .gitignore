@@ -25,6 +25,7 @@ dist-ssr
 
 # Generated output
 tmp
+dist-store
 
 # Large CJK fonts are downloaded by `pnpm fonts` (scripts/fetch-fonts.mjs)
 public/fonts/NotoSansSC-*
