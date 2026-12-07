@@ -1,8 +1,9 @@
 import { createCanvas, loadImage } from "@napi-rs/canvas"
-import { PDFArray, PDFDict, PDFDocument, PDFHexString, PDFName, type PDFRef } from "pdf-lib"
+import { PDFArray, PDFDict, PDFDocument, PDFHexString, PDFName, PDFRawStream, type PDFRef } from "pdf-lib"
 import { describe, expect, it } from "vitest"
 import { applyAnnotations } from "@/lib/pdf/annotate"
 import { compressPdf, type JpegRecoder } from "@/lib/pdf/compress"
+import { withoutMetadata } from "@/lib/pdf/jpeg"
 import { loadPdf, PdfError } from "@/lib/pdf/load"
 import { addPageNumbers } from "@/lib/pdf/pageNumbers"
 import { arrangePages, buildFromPages, keepPages, mergePdfs, rotatePages, splitPdf } from "@/lib/pdf/pages"
@@ -408,6 +409,41 @@ describe("compression", () => {
     })
     expect(output.length).toBeLessThan(input.length * 0.8)
     expect((await PDFDocument.load(output)).getPageCount()).toBe(1)
+  })
+
+  it.each([
+    ["RGB", 3, true],
+    ["gray", 1, true],
+    ["CMYK", 4, false],
+  ])("handles JPEGs with a %s color profile", async (_, channels, shrinks) => {
+    const isImage = (obj: unknown): obj is PDFRawStream =>
+      obj instanceof PDFRawStream && obj.dict.get(PDFName.of("Subtype")) === PDFName.of("Image")
+    const images = (doc: PDFDocument) => doc.context.enumerateIndirectObjects().map(([, obj]) => obj).filter(isImage)
+
+    const doc = await PDFDocument.load(await makeImagePdf())
+    const profile = doc.context.register(doc.context.stream(new Uint8Array(128), { N: channels }))
+    images(doc)[0].dict.set(PDFName.of("ColorSpace"), doc.context.register(doc.context.obj(["ICCBased", profile])))
+    const input = await doc.save()
+
+    const output = await compressPdf(input, "medium", { recodeJpeg: nodeRecoder })
+    if (shrinks) expect(output.length).toBeLessThan(input.length * 0.8)
+    else expect(output.length).toBeGreaterThan(input.length * 0.9)
+
+    // RGB keeps its profile; gray becomes plain RGB, like the recoded picture.
+    const colorSpace = images(await PDFDocument.load(output))[0].dict.lookup(PDFName.of("ColorSpace"))
+    if (channels === 1) expect(colorSpace).toBe(PDFName.of("DeviceRGB"))
+    else expect(colorSpace).toBeInstanceOf(PDFArray)
+  })
+
+  it("ignores the rotation and color profile stored inside a JPEG", () => {
+    const jpeg = new Uint8Array(createCanvas(40, 20).toBuffer("image/jpeg"))
+    const plain = withoutMetadata(jpeg)
+    const segment = (marker: number) => [0xff, marker, 0, 6, 1, 2, 3, 4]
+    const tagged = new Uint8Array([...plain.slice(0, 2), ...segment(0xe1), 0xff, ...segment(0xe2), ...plain.slice(2)])
+    expect(withoutMetadata(tagged)).toEqual(plain)
+    // Other segments stay, such as Adobe's, which says how the colors are stored.
+    const adobe = new Uint8Array([...plain.slice(0, 2), ...segment(0xee), ...plain.slice(2)])
+    expect(withoutMetadata(adobe)).toEqual(adobe)
   })
 
   it("custom level follows the chosen image size and quality", async () => {

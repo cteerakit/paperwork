@@ -1,4 +1,4 @@
-import { PDFArray, PDFDocument, PDFName, PDFNumber, PDFRawStream, type PDFDict } from "pdf-lib"
+import { PDFArray, PDFDocument, PDFName, PDFNumber, PDFRawStream, PDFStream, type PDFDict } from "pdf-lib"
 import { dataUrlToBytes } from "./draw"
 import { loadPdf, savePdf, type PdfBytes } from "./load"
 
@@ -58,14 +58,26 @@ function compressRawStreams(doc: PDFDocument) {
   }
 }
 
+/** Number of color channels, for plain RGB or gray and for the same with a color profile. */
+function colorChannels(dict: PDFDict) {
+  const colorSpace = dict.lookup(PDFName.of("ColorSpace"))
+  if (colorSpace === PDFName.of("DeviceRGB")) return 3
+  if (colorSpace === PDFName.of("DeviceGray")) return 1
+  if (!(colorSpace instanceof PDFArray) || colorSpace.lookup(0) !== PDFName.of("ICCBased")) return undefined
+  const profile = colorSpace.lookup(1)
+  const channels = profile instanceof PDFStream ? profile.dict.lookup(PDFName.of("N")) : undefined
+  return channels instanceof PDFNumber ? channels.asNumber() : undefined
+}
+
 function isDctImage(dict: PDFDict) {
   if (dict.get(PDFName.of("Subtype")) !== PDFName.of("Image")) return false
   const filter = dict.lookup(PDFName.of("Filter"))
   const isDct =
     filter === PDFName.of("DCTDecode") ||
     (filter instanceof PDFArray && filter.size() === 1 && filter.get(0) === PDFName.of("DCTDecode"))
-  const colorSpace = dict.get(PDFName.of("ColorSpace"))
-  const simpleColor = colorSpace === PDFName.of("DeviceRGB") || colorSpace === PDFName.of("DeviceGray")
+  const channels = colorChannels(dict)
+  // CMYK (4 channels) is left alone: the recoder only writes RGB.
+  const simpleColor = channels === 3 || channels === 1
   return isDct && simpleColor && !dict.has(PDFName.of("Decode")) && !dict.has(PDFName.of("ImageMask"))
 }
 
@@ -95,7 +107,8 @@ async function recodeImages(doc: PDFDocument, deps: CompressDeps) {
     }
     replacement.dict.set(PDFName.of("Width"), PDFNumber.of(result.width))
     replacement.dict.set(PDFName.of("Height"), PDFNumber.of(result.height))
-    replacement.dict.set(PDFName.of("ColorSpace"), PDFName.of("DeviceRGB"))
+    // Recoded images are always RGB. RGB images keep their color space, so a color profile still applies.
+    if (colorChannels(stream.dict) !== 3) replacement.dict.set(PDFName.of("ColorSpace"), PDFName.of("DeviceRGB"))
     replacement.dict.set(PDFName.of("BitsPerComponent"), PDFNumber.of(8))
     replacement.dict.set(PDFName.of("Filter"), PDFName.of("DCTDecode"))
     context.assign(ref, replacement)

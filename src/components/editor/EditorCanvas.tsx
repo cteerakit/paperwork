@@ -72,12 +72,12 @@ export function EditorCanvas(props: EditorCanvasProps) {
   const pointer = () => stage.current!.getRelativePointerPosition()!
 
   const onPointerDown = (e: KonvaEventObject<MouseEvent | TouchEvent>) => {
+    // Save the text being edited, which happens on blur. Closing the editor here instead would remove it
+    // before the browser blurs it and lose the text, and a touch on the canvas doesn't blur it at all.
+    if (editingId && document.activeElement instanceof HTMLElement) document.activeElement.blur()
     const onEmpty = e.target === e.target.getStage() || e.target.name() === "background"
     if (tool === "select") {
-      if (onEmpty) {
-        setSelectedId(undefined)
-        setEditingId(undefined)
-      }
+      if (onEmpty) setSelectedId(undefined)
       return
     }
     const { x, y } = pointer()
