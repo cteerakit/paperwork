@@ -58,8 +58,6 @@ PDF processing stays local, and `analyticsStub.ts` replaces the website's usage 
 - PDFs embedded in web pages are left to Chrome.
 - If another PDF extension is installed later, Chrome uses that one.
 
-## Before publishing
+## Publishing
 
-- Bump `version` in the manifest, build, and zip the contents of `dist-extension`.
-- Store listing, screenshots, the reason for `downloads` (above), and a section on the website's privacy
-  page.
+The store listing, privacy answers, images and steps are in [chrome-web-store.md](chrome-web-store.md).

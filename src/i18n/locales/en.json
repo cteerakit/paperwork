@@ -925,9 +925,13 @@
       "title": "What's saved on this device",
       "body": "Signatures, initials and stamps you choose to keep, annotations you're working on (deleted after 7 days), your theme and language, and whether you've finished two tasks, so the offer to install the app waits until then. They're stored only in this browser."
     },
+    "extension": {
+      "title": "Chrome extension",
+      "body": "The Paperwork extension opens the PDFs you view in Chrome, and shows and edits them on your device. It uses a PDF's address only to name the file. It never uploads or keeps your PDFs or their addresses, and it doesn't collect usage statistics. It saves the sidebar position, the tool you last had open and your language in Chrome on this device; removing the extension deletes them. Information is sent only if you use the feedback form described below. Paperwork's use of data follows the Chrome Web Store User Data Policy, including the Limited Use requirements."
+    },
     "feedback": {
       "title": "Feedback",
-      "body": "If you send feedback, the form is provided by Shipped (shipped.tools) and your message goes to the developer through that service. It loads only when you open it, and it never receives your PDFs. Don't include personal information."
+      "body": "If you send feedback, the form is provided by Shipped (shipped.tools) and your message goes to the developer through that service. It loads only when you open it, and it never receives your PDFs. Your name, email address and screenshots are optional; your email address is used only to reply to you. Don't include sensitive information."
     },
     "hosting": {
       "title": "Hosting",

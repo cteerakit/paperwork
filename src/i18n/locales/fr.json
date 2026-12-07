@@ -925,9 +925,13 @@
       "title": "Ce qui est enregistré sur cet appareil",
       "body": "Les signatures, paraphes et tampons que vous choisissez de garder, les annotations en cours (supprimées au bout de 7 jours), votre thème et votre langue, et le fait d’avoir terminé deux tâches, pour que la proposition d’installer l’app attende jusque-là. Ils sont stockés uniquement dans ce navigateur."
     },
+    "extension": {
+      "title": "Extension Chrome",
+      "body": "L’extension Paperwork ouvre les PDF que vous consultez dans Chrome, les affiche et les modifie sur votre appareil. Elle n’utilise l’adresse d’un PDF que pour nommer le fichier. Elle n’envoie et ne conserve jamais vos PDF ni leurs adresses, et ne collecte aucune statistique d’utilisation. Elle enregistre la position de la barre latérale, le dernier outil ouvert et votre langue dans Chrome, sur cet appareil ; supprimer l’extension les efface. Des informations ne sont envoyées que si vous utilisez le formulaire d’avis décrit ci-dessous. L’utilisation des données par Paperwork respecte les règles du Chrome Web Store relatives aux données utilisateur, y compris les exigences d’utilisation limitée (Limited Use)."
+    },
     "feedback": {
       "title": "Votre avis",
-      "body": "Si vous envoyez un avis, le formulaire est fourni par Shipped (shipped.tools) et votre message parvient au développeur via ce service. Il ne se charge que lorsque vous l’ouvrez et ne reçoit jamais vos PDF. N’y mettez pas d’informations personnelles."
+      "body": "Si vous envoyez un avis, le formulaire est fourni par Shipped (shipped.tools) et votre message parvient au développeur via ce service. Il ne se charge que lorsque vous l’ouvrez et ne reçoit jamais vos PDF. Votre nom, votre adresse e-mail et les captures d’écran sont facultatifs ; votre adresse e-mail ne sert qu’à vous répondre. N’y mettez pas d’informations sensibles."
     },
     "hosting": {
       "title": "Hébergement",

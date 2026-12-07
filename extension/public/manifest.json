@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Paperwork: page tools for Chrome's PDF reader",
+  "name": "Paperwork: PDF page tools",
   "short_name": "Paperwork",
-  "description": "Reorder, rotate, delete and extract pages right inside Chrome's PDF reader. Your files never leave your device.",
+  "description": "Reorder, rotate, delete, extract and watermark PDF pages right where you read them. Your files never leave your device.",
   "version": "0.1.0",
   "minimum_chrome_version": "151",
   "homepage_url": "https://paperwork.tools",

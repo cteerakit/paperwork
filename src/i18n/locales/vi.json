@@ -913,9 +913,13 @@
       "title": "Những gì được lưu trên thiết bị này",
       "body": "Chữ ký, chữ viết tắt và con dấu bạn chọn lưu, chú thích đang làm dở (xóa sau 7 ngày), giao diện và ngôn ngữ, cùng việc bạn đã hoàn thành hai tác vụ hay chưa, để lời mời cài ứng dụng chờ đến lúc đó. Chúng chỉ được lưu trong trình duyệt này."
     },
+    "extension": {
+      "title": "Tiện ích Chrome",
+      "body": "Tiện ích Paperwork mở các tệp PDF bạn xem trong Chrome, rồi hiển thị và chỉnh sửa chúng trên thiết bị của bạn. Tiện ích chỉ dùng địa chỉ của PDF để đặt tên tệp. Tiện ích không bao giờ tải lên hay lưu giữ PDF hoặc địa chỉ của chúng, và không thu thập số liệu sử dụng. Vị trí thanh bên, công cụ mở gần nhất và ngôn ngữ của bạn được lưu trong Chrome trên thiết bị này; gỡ tiện ích sẽ xóa chúng. Thông tin chỉ được gửi đi nếu bạn dùng biểu mẫu góp ý mô tả bên dưới. Việc Paperwork sử dụng dữ liệu tuân thủ Chính sách dữ liệu người dùng của Cửa hàng Chrome trực tuyến, bao gồm các yêu cầu về Sử dụng hạn chế (Limited Use)."
+    },
     "feedback": {
       "title": "Góp ý",
-      "body": "Biểu mẫu góp ý do Shipped (shipped.tools) cung cấp và tin nhắn của bạn được gửi đến nhà phát triển qua dịch vụ đó. Biểu mẫu chỉ tải khi bạn mở và không bao giờ nhận tệp PDF của bạn. Đừng ghi thông tin cá nhân."
+      "body": "Biểu mẫu góp ý do Shipped (shipped.tools) cung cấp và tin nhắn của bạn được gửi đến nhà phát triển qua dịch vụ đó. Biểu mẫu chỉ tải khi bạn mở và không bao giờ nhận tệp PDF của bạn. Tên, địa chỉ email và ảnh chụp màn hình là không bắt buộc; địa chỉ email chỉ được dùng để trả lời bạn. Đừng ghi thông tin nhạy cảm."
     },
     "hosting": {
       "title": "Lưu trữ",

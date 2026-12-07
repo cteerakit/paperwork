@@ -925,9 +925,13 @@
       "title": "Qué se guarda en este dispositivo",
       "body": "Las firmas, iniciales y sellos que decidas guardar, las anotaciones en curso (se eliminan a los 7 días), tu tema e idioma, y si ya completaste dos tareas, para que la invitación a instalar la app espere hasta entonces. Solo se guardan en este navegador."
     },
+    "extension": {
+      "title": "Extensión de Chrome",
+      "body": "La extensión de Paperwork abre los PDF que ves en Chrome, y los muestra y edita en tu dispositivo. Solo usa la dirección de un PDF para dar nombre al archivo. Nunca sube ni conserva tus PDF ni sus direcciones, y no recopila estadísticas de uso. Guarda la posición de la barra lateral, la última herramienta abierta y tu idioma en Chrome, en este dispositivo; al quitar la extensión se eliminan. Solo se envía información si usas el formulario de comentarios descrito más abajo. El uso de datos por parte de Paperwork cumple la política de datos de usuario de Chrome Web Store, incluidos los requisitos de uso limitado (Limited Use)."
+    },
     "feedback": {
       "title": "Comentarios",
-      "body": "Si envías comentarios, el formulario lo proporciona Shipped (shipped.tools) y tu mensaje llega al desarrollador a través de ese servicio. Solo se carga cuando lo abres y nunca recibe tus PDF. No incluyas información personal."
+      "body": "Si envías comentarios, el formulario lo proporciona Shipped (shipped.tools) y tu mensaje llega al desarrollador a través de ese servicio. Solo se carga cuando lo abres y nunca recibe tus PDF. Tu nombre, tu correo electrónico y las capturas de pantalla son opcionales; tu correo solo se usa para responderte. No incluyas información confidencial."
     },
     "hosting": {
       "title": "Alojamiento",

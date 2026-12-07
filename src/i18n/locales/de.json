@@ -925,9 +925,13 @@
       "title": "Was auf diesem Gerät gespeichert wird",
       "body": "Unterschriften, Kürzel und Stempel, die du behalten möchtest, Anmerkungen, an denen du arbeitest (werden nach 7 Tagen gelöscht), dein Design und deine Sprache sowie, ob du schon zwei Aufgaben abgeschlossen hast, damit das Angebot zur App-Installation bis dahin wartet. Sie werden nur in diesem Browser gespeichert."
     },
+    "extension": {
+      "title": "Chrome-Erweiterung",
+      "body": "Die Paperwork-Erweiterung öffnet die PDFs, die du in Chrome ansiehst, und zeigt und bearbeitet sie auf deinem Gerät. Die Adresse eines PDFs nutzt sie nur, um die Datei zu benennen. Sie lädt deine PDFs und deren Adressen nie hoch, bewahrt sie nicht auf und erfasst keine Nutzungsstatistiken. Die Position der Seitenleiste, das zuletzt geöffnete Werkzeug und deine Sprache speichert sie in Chrome auf diesem Gerät; beim Entfernen der Erweiterung werden sie gelöscht. Informationen werden nur gesendet, wenn du das unten beschriebene Feedback-Formular nutzt. Paperwork verwendet Daten gemäß der Nutzerdatenrichtlinie des Chrome Web Store, einschließlich der Anforderungen zur eingeschränkten Nutzung (Limited Use)."
+    },
     "feedback": {
       "title": "Feedback",
-      "body": "Wenn du Feedback sendest, stellt Shipped (shipped.tools) das Formular bereit, und deine Nachricht erreicht den Entwickler über diesen Dienst. Es lädt erst, wenn du es öffnest, und erhält nie deine PDFs. Gib keine persönlichen Informationen an."
+      "body": "Wenn du Feedback sendest, stellt Shipped (shipped.tools) das Formular bereit, und deine Nachricht erreicht den Entwickler über diesen Dienst. Es lädt erst, wenn du es öffnest, und erhält nie deine PDFs. Name, E-Mail-Adresse und Screenshots sind freiwillig; deine E-Mail-Adresse wird nur verwendet, um dir zu antworten. Gib keine sensiblen Informationen an."
     },
     "hosting": {
       "title": "Hosting",
