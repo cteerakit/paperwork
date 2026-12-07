@@ -31,6 +31,12 @@
     "toolGuides": "Guides for this tool",
     "keepReading": "Keep reading",
     "landingTagline": "Free, with no account. Works right in your browser.",
+    "allGuides": "All guides",
+    "openTool": "Open {{tool}}",
+    "guidesTitle": "How-to guides",
+    "landingTitle": "Tools for a specific job",
+    "hubTagline": "Step-by-step help for everyday PDF jobs.",
+    "guideTagline": "On Windows, Mac, iPhone and Android.",
     "tools": {
       "toImages": {
         "step1": "Choose the PDF you want to convert.",
@@ -1106,6 +1112,117 @@
       "description": "Merge, split, compress, sign and protect PDFs with no internet connection. Open Paperwork once, install it if you like, and keep working offline.",
       "heading": "PDF tools that work offline",
       "name": "Offline PDF tools"
+    }
+  }
+,
+  "guides": {
+    "hub": {
+      "title": "PDF guides and how-tos — Paperwork",
+      "description": "Step-by-step guides for merging, compressing, signing and protecting PDFs on any device, plus honest comparisons with other PDF services.",
+      "heading": "PDF guides",
+      "name": "Guides"
+    },
+    "merge": {
+      "title": "How to merge PDF files on any device — Paperwork",
+      "description": "Combine PDFs into one file on Windows, Mac, iPhone or Android, including how to pick single pages and fix the order. Free, without uploading.",
+      "heading": "How to merge PDF files on Windows, Mac, iPhone and Android",
+      "name": "How to merge PDF files"
+    },
+    "split": {
+      "title": "How to split a PDF on any device — Paperwork",
+      "description": "Extract pages or break a PDF into several files on Windows, Mac, iPhone or Android. Includes page-range examples you can copy.",
+      "heading": "How to split a PDF on Windows, Mac, iPhone and Android",
+      "name": "How to split a PDF"
+    },
+    "compress": {
+      "title": "How to compress a PDF on any device — Paperwork",
+      "description": "Make a PDF smaller on Windows, Mac, iPhone or Android. Learn which compression level to choose and why some files won’t shrink.",
+      "heading": "How to compress a PDF on Windows, Mac, iPhone and Android",
+      "name": "How to compress a PDF"
+    },
+    "sign": {
+      "title": "How to sign a PDF on any device — Paperwork",
+      "description": "Add your signature to a PDF on Windows, Mac, iPhone or Android, without printing or scanning, and get a clean result every time.",
+      "heading": "How to sign a PDF on Windows, Mac, iPhone and Android",
+      "name": "How to sign a PDF"
+    },
+    "annotate": {
+      "title": "How to annotate a PDF on any device — Paperwork",
+      "description": "Highlight, type, draw and leave comments on a PDF on Windows, Mac, iPhone or Android, and make sure other people can see your notes.",
+      "heading": "How to annotate a PDF on Windows, Mac, iPhone and Android",
+      "name": "How to annotate a PDF"
+    },
+    "organize": {
+      "title": "How to reorder PDF pages on any device — Paperwork",
+      "description": "Put the pages of a PDF in the right order on Windows, Mac, iPhone or Android, and add blank pages or pages from another file.",
+      "heading": "How to reorder PDF pages on Windows, Mac, iPhone and Android",
+      "name": "How to reorder PDF pages"
+    },
+    "rotate": {
+      "title": "How to rotate a PDF and save it on any device — Paperwork",
+      "description": "Turn sideways or upside-down PDF pages on Windows, Mac, iPhone or Android, and make the change stick for everyone who opens the file.",
+      "heading": "How to rotate a PDF and save it on Windows, Mac, iPhone and Android",
+      "name": "How to rotate a PDF and save it"
+    },
+    "deletePages": {
+      "title": "How to delete pages from a PDF on any device — Paperwork",
+      "description": "Remove blank, duplicate or private pages from a PDF on Windows, Mac, iPhone or Android, and check that you send the right copy.",
+      "heading": "How to delete pages from a PDF on Windows, Mac, iPhone and Android",
+      "name": "How to delete pages from a PDF"
+    },
+    "extractPages": {
+      "title": "How to extract pages from a PDF on any device — Paperwork",
+      "description": "Save only the pages you need as a new PDF on Windows, Mac, iPhone or Android, with page-range examples you can copy.",
+      "heading": "How to extract pages from a PDF on Windows, Mac, iPhone and Android",
+      "name": "How to extract pages from a PDF"
+    },
+    "unlock": {
+      "title": "How to remove a PDF password on any device — Paperwork",
+      "description": "Save a copy of a locked PDF that opens without its password on Windows, Mac, iPhone or Android. You need to know the password.",
+      "heading": "How to remove a password from a PDF on Windows, Mac, iPhone and Android",
+      "name": "How to remove a password from a PDF"
+    },
+    "protect": {
+      "title": "How to password-protect a PDF on any device — Paperwork",
+      "description": "Require a password to open a PDF on Windows, Mac, iPhone or Android, choose a good one, and share it safely.",
+      "heading": "How to password-protect a PDF on Windows, Mac, iPhone and Android",
+      "name": "How to password-protect a PDF"
+    },
+    "removeMetadata": {
+      "title": "How to remove metadata from a PDF on any device — Paperwork",
+      "description": "Clear the author name, dates, bookmarks and attached files from a PDF on Windows, Mac, iPhone or Android before you share it.",
+      "heading": "How to remove metadata from a PDF on Windows, Mac, iPhone and Android",
+      "name": "How to remove metadata from a PDF"
+    },
+    "redact": {
+      "title": "How to redact a PDF properly on any device — Paperwork",
+      "description": "Remove sensitive text from a PDF for good on Windows, Mac, iPhone or Android, and check that it can’t be copied back out.",
+      "heading": "How to redact a PDF on Windows, Mac, iPhone and Android",
+      "name": "How to redact a PDF"
+    },
+    "watermark": {
+      "title": "How to add a watermark to a PDF on any device — Paperwork",
+      "description": "Stamp DRAFT, CONFIDENTIAL or your logo on every page of a PDF on Windows, Mac, iPhone or Android, and keep the text readable.",
+      "heading": "How to add a watermark to a PDF on Windows, Mac, iPhone and Android",
+      "name": "How to add a watermark to a PDF"
+    },
+    "pageNumbers": {
+      "title": "How to add page numbers to a PDF on any device — Paperwork",
+      "description": "Number a PDF on Windows, Mac, iPhone or Android. Skip the cover page, start from any number, and use formats like “Page 1 of 10”.",
+      "heading": "How to add page numbers to a PDF on Windows, Mac, iPhone and Android",
+      "name": "How to add page numbers to a PDF"
+    },
+    "toImages": {
+      "title": "How to convert a PDF to JPG or PNG on any device — Paperwork",
+      "description": "Turn PDF pages into pictures on Windows, Mac, iPhone or Android, and choose the right format and resolution for screen or print.",
+      "heading": "How to convert a PDF to JPG or PNG on Windows, Mac, iPhone and Android",
+      "name": "How to convert a PDF to JPG or PNG"
+    },
+    "fromImages": {
+      "title": "How to turn photos into a PDF on any device — Paperwork",
+      "description": "Combine photos and scans into one PDF on Windows, Mac, iPhone or Android, in the right order and page size, including HEIC photos.",
+      "heading": "How to turn photos into a PDF on Windows, Mac, iPhone and Android",
+      "name": "How to turn photos into a PDF"
     }
   }
 }

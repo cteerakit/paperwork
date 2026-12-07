@@ -12,7 +12,6 @@ import {
   isPublishedIn,
   type ArticleBody,
   type ArticleInfo,
-  type LandingKey,
 } from "../content/articles.ts"
 import { isGuideTool, toolGuide, type Translate } from "./toolGuide.ts"
 
@@ -31,7 +30,7 @@ function page(path: string, key: MetaKey) {
 /** A page that exists in every language. */
 export type TranslatedPage = ReturnType<typeof page>
 
-/** A page from src/content: a landing page in every language, or an English-only article. */
+/** A page from src/content: a landing page or guide in every language, or an English-only article. */
 export interface ArticlePage extends PageText {
   path: string
   key?: undefined
@@ -98,18 +97,16 @@ export const isIndexable = (page: PublicPage) =>
 /** The page's text in a language, from that language's strings; English when a string is missing. */
 export function pageText(
   page: PublicPage,
-  messages?: {
-    meta?: Partial<Record<MetaKey, Partial<PageText>>>
-    landing?: Partial<Record<LandingKey, Partial<PageText>>>
-  }
+  messages: object = {}
 ): PageText {
-  const own =
-    "article" in page
-      ? page.article.key && messages?.landing?.[page.article.key]
-      : messages?.meta?.[page.key]
+  const t = translator(messages)
+  if ("article" in page) {
+    const { title, description } = articleLabels(page.article, t)
+    return { title, description }
+  }
   return {
-    title: own?.title || page.title,
-    description: own?.description || page.description,
+    title: t(`meta.${page.key}.title`),
+    description: t(`meta.${page.key}.description`),
   }
 }
 
@@ -242,7 +239,12 @@ export function articleStructuredData(
         { name: "Paperwork", item: pageUrl(SOCIAL_PAGES[0], language) },
         // Landing pages sit next to the tools; guides and comparisons sit under the guides page.
         ...(article.kind === "guide" || article.kind === "comparison"
-          ? [{ name: "Guides", item: `${SITE_URL}${HUB_PATH}` }]
+          ? [
+              {
+                name: t("guides.hub.name"),
+                item: `${SITE_URL}${localizedPath(HUB_PATH, language)}`,
+              },
+            ]
           : []),
         { name, item: url },
       ]),

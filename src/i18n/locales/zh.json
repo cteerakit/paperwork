@@ -31,6 +31,12 @@
     "toolGuides": "此工具的指南",
     "keepReading": "继续阅读",
     "landingTagline": "免费，无需注册，在浏览器中即可使用。",
+    "allGuides": "所有指南",
+    "openTool": "打开“{{tool}}”",
+    "guidesTitle": "操作指南",
+    "landingTitle": "针对特定任务的工具",
+    "hubTagline": "日常 PDF 操作的分步指南。",
+    "guideTagline": "适用于 Windows、Mac、iPhone 和 Android。",
     "tools": {
       "toImages": {
         "step1": "选择要转换的 PDF。",
@@ -1094,6 +1100,116 @@
       "description": "无需联网即可合并、拆分、压缩、签署和保护 PDF。打开一次 Paperwork，需要的话可以安装，之后就能离线继续使用。",
       "heading": "可离线使用的 PDF 工具",
       "name": "离线 PDF 工具"
+    }
+  },
+  "guides": {
+    "hub": {
+      "title": "PDF 指南与操作方法 — Paperwork",
+      "description": "在任何设备上合并、压缩、签署和保护 PDF 的分步指南，并附上无需上传文件的免费工具。",
+      "heading": "PDF 指南",
+      "name": "指南"
+    },
+    "merge": {
+      "title": "如何在任何设备上合并 PDF 文件 — Paperwork",
+      "description": "在 Windows、Mac、iPhone 或 Android 上将多个 PDF 合并成一个文件，包括如何只选部分页面和调整顺序。免费，无需上传。",
+      "heading": "如何在 Windows、Mac、iPhone 和 Android 上合并 PDF 文件",
+      "name": "如何合并 PDF 文件"
+    },
+    "split": {
+      "title": "如何在任何设备上拆分 PDF — Paperwork",
+      "description": "在 Windows、Mac、iPhone 或 Android 上提取页面，或将 PDF 拆成多个文件。附有可直接复制的页面范围示例。",
+      "heading": "如何在 Windows、Mac、iPhone 和 Android 上拆分 PDF",
+      "name": "如何拆分 PDF"
+    },
+    "compress": {
+      "title": "如何在任何设备上压缩 PDF — Paperwork",
+      "description": "在 Windows、Mac、iPhone 或 Android 上缩小 PDF。了解该选哪个压缩级别，以及为什么有些文件无法变小。",
+      "heading": "如何在 Windows、Mac、iPhone 和 Android 上压缩 PDF",
+      "name": "如何压缩 PDF"
+    },
+    "sign": {
+      "title": "如何在任何设备上给 PDF 签名 — Paperwork",
+      "description": "在 Windows、Mac、iPhone 或 Android 上为 PDF 添加签名，无需打印或扫描，每次都能得到整洁的效果。",
+      "heading": "如何在 Windows、Mac、iPhone 和 Android 上给 PDF 签名",
+      "name": "如何给 PDF 签名"
+    },
+    "annotate": {
+      "title": "如何在任何设备上批注 PDF — Paperwork",
+      "description": "在 Windows、Mac、iPhone 或 Android 上高亮、输入文字、绘图和添加注释，并确保其他人能看到您的笔记。",
+      "heading": "如何在 Windows、Mac、iPhone 和 Android 上批注 PDF",
+      "name": "如何批注 PDF"
+    },
+    "organize": {
+      "title": "如何在任何设备上重新排列 PDF 页面 — Paperwork",
+      "description": "在 Windows、Mac、iPhone 或 Android 上将 PDF 页面调整到正确的顺序，还可以添加空白页或其他文件中的页面。",
+      "heading": "如何在 Windows、Mac、iPhone 和 Android 上重新排列 PDF 页面",
+      "name": "如何重新排列 PDF 页面"
+    },
+    "rotate": {
+      "title": "如何在任何设备上旋转 PDF 并保存 — Paperwork",
+      "description": "在 Windows、Mac、iPhone 或 Android 上旋转横向或颠倒的 PDF 页面，让每个打开文件的人都能看到正确的方向。",
+      "heading": "如何在 Windows、Mac、iPhone 和 Android 上旋转 PDF 并保存",
+      "name": "如何旋转 PDF 并保存"
+    },
+    "deletePages": {
+      "title": "如何在任何设备上从 PDF 中删除页面 — Paperwork",
+      "description": "在 Windows、Mac、iPhone 或 Android 上移除 PDF 中的空白页、重复页或私密页面，并确认发送的是正确的副本。",
+      "heading": "如何在 Windows、Mac、iPhone 和 Android 上从 PDF 中删除页面",
+      "name": "如何从 PDF 中删除页面"
+    },
+    "extractPages": {
+      "title": "如何在任何设备上从 PDF 中提取页面 — Paperwork",
+      "description": "在 Windows、Mac、iPhone 或 Android 上只把需要的页面存为新的 PDF，并附有可直接复制的页面范围示例。",
+      "heading": "如何在 Windows、Mac、iPhone 和 Android 上从 PDF 中提取页面",
+      "name": "如何从 PDF 中提取页面"
+    },
+    "unlock": {
+      "title": "如何在任何设备上移除 PDF 密码 — Paperwork",
+      "description": "在 Windows、Mac、iPhone 或 Android 上，将加锁的 PDF 另存为无需密码即可打开的副本。您需要知道密码。",
+      "heading": "如何在 Windows、Mac、iPhone 和 Android 上移除 PDF 密码",
+      "name": "如何移除 PDF 密码"
+    },
+    "protect": {
+      "title": "如何在任何设备上为 PDF 设置密码 — Paperwork",
+      "description": "在 Windows、Mac、iPhone 或 Android 上为 PDF 设置打开密码，了解如何选择好密码并安全地告诉对方。",
+      "heading": "如何在 Windows、Mac、iPhone 和 Android 上为 PDF 设置密码",
+      "name": "如何为 PDF 设置密码"
+    },
+    "removeMetadata": {
+      "title": "如何在任何设备上移除 PDF 元数据 — Paperwork",
+      "description": "在 Windows、Mac、iPhone 或 Android 上，分享之前清除 PDF 中的作者姓名、日期、书签和附件。",
+      "heading": "如何在 Windows、Mac、iPhone 和 Android 上移除 PDF 元数据",
+      "name": "如何移除 PDF 元数据"
+    },
+    "redact": {
+      "title": "如何在任何设备上正确涂黑 PDF — Paperwork",
+      "description": "在 Windows、Mac、iPhone 或 Android 上彻底移除 PDF 中的敏感文字，并确认无法再被复制出来。",
+      "heading": "如何在 Windows、Mac、iPhone 和 Android 上正确涂黑 PDF",
+      "name": "如何正确涂黑 PDF"
+    },
+    "watermark": {
+      "title": "如何在任何设备上为 PDF 添加水印 — Paperwork",
+      "description": "在 Windows、Mac、iPhone 或 Android 上为 PDF 的每一页加上“草稿”“机密”字样或徽标，同时保持文字清晰可读。",
+      "heading": "如何在 Windows、Mac、iPhone 和 Android 上为 PDF 添加水印",
+      "name": "如何为 PDF 添加水印"
+    },
+    "pageNumbers": {
+      "title": "如何在任何设备上为 PDF 添加页码 — Paperwork",
+      "description": "在 Windows、Mac、iPhone 或 Android 上为 PDF 编页码。可以跳过封面，从任意数字开始，并使用“第 1 页，共 10 页”这样的格式。",
+      "heading": "如何在 Windows、Mac、iPhone 和 Android 上为 PDF 添加页码",
+      "name": "如何为 PDF 添加页码"
+    },
+    "toImages": {
+      "title": "如何在任何设备上将 PDF 转换为 JPG 或 PNG — Paperwork",
+      "description": "在 Windows、Mac、iPhone 或 Android 上把 PDF 页面变成图片，并为屏幕显示或打印选择合适的格式和分辨率。",
+      "heading": "如何在 Windows、Mac、iPhone 和 Android 上将 PDF 转换为 JPG 或 PNG",
+      "name": "如何将 PDF 转换为 JPG 或 PNG"
+    },
+    "fromImages": {
+      "title": "如何在任何设备上将照片转换为 PDF — Paperwork",
+      "description": "在 Windows、Mac、iPhone 或 Android 上将照片和扫描件合并为一个 PDF，顺序和页面大小都正确，也包括 HEIC 照片。",
+      "heading": "如何在 Windows、Mac、iPhone 和 Android 上将照片转换为 PDF",
+      "name": "如何将照片转换为 PDF"
     }
   }
 }

@@ -1,14 +1,12 @@
 import { useTranslation } from "react-i18next"
 import { HUB_PATH } from "@/content/articles"
-import { DEFAULT_LANGUAGE } from "@/i18n/languages"
-import { Link, useRouteLanguage } from "@/lib/routing"
+import { Link } from "@/lib/routing"
 
 const linkClassName =
   "rounded-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
 
 export function AppFooter() {
   const { t } = useTranslation()
-  const { language } = useRouteLanguage()
 
   return (
     <footer className="pb-(--safe-bottom)">
@@ -28,10 +26,10 @@ export function AppFooter() {
           aria-label={t("footer.navigation")}
           className="flex flex-wrap items-center gap-x-4 gap-y-2"
         >
-          {/* English-only pages of the website. */}
-          {!__NATIVE_APP__ && language === DEFAULT_LANGUAGE && (
+          {/* The guides are part of the website only. */}
+          {!__NATIVE_APP__ && (
             <Link to={HUB_PATH} className={linkClassName}>
-              Guides
+              {t("guides.hub.name")}
             </Link>
           )}
           <Link to="/about" className={linkClassName}>

@@ -28,13 +28,15 @@ async function renderApp(location: string) {
 }
 
 describe("pages inside the app's routes", () => {
-  const article = findArticle("/jpg-to-pdf", "th")!
+  const articles = ["/jpg-to-pdf", "/guides/merge-pdf", "/guides"].map((path) => findArticle(path, "th")!)
   beforeAll(async () => {
-    await loadArticle(article)
-    await loadArticle(article, "th")
+    for (const article of articles) {
+      await loadArticle(article)
+      await loadArticle(article, "th")
+    }
   })
 
-  it.each(["/th", "/th/merge", "/th/about", "/th/jpg-to-pdf"])(
+  it.each(["/th", "/th/merge", "/th/about", "/th/jpg-to-pdf", "/th/guides", "/th/guides/merge-pdf"])(
     "keeps every link on %s in its language",
     async (location) => {
       const links = [...(await renderApp(location)).matchAll(/<a\b[^>]*href="(\/[^"]*)"/g)]
@@ -43,9 +45,9 @@ describe("pages inside the app's routes", () => {
     }
   )
 
-  it("shows a landing page's text in the language of the URL", async () => {
-    const html = await renderApp("/th/jpg-to-pdf")
-    expect(html).toContain((await loadArticle(article, "th")).steps!.title)
-    expect(html).not.toContain((await loadArticle(article)).steps!.title)
+  it.each(articles)("shows the text of $path in the language of the URL", async (article) => {
+    const html = await renderApp(`/th${article.path}`)
+    expect(html).toContain((await loadArticle(article, "th")).intro)
+    expect(html).not.toContain((await loadArticle(article)).intro)
   })
 })

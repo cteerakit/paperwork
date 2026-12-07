@@ -1,14 +1,8 @@
 import { DEFAULT_LANGUAGE, type LanguageCode } from "../i18n/languages"
 import { HUB_PATH, type ArticleBody, type ArticleInfo } from "./articles"
+import { HUB_INTRO } from "./hub"
 
 type Bodies = Record<string, ArticleBody>
-
-const HUB: ArticleBody = {
-  intro:
-    "Short, practical instructions for everyday PDF jobs. Every Paperwork tool is free, needs no account, and works on your device without uploading your files.",
-  sections: [],
-  faq: [],
-}
 
 const LANDING: Record<LanguageCode, () => Promise<{ LANDING: Bodies }>> = {
   en: () => import("./landing/en"),
@@ -24,15 +18,32 @@ const LANDING: Record<LanguageCode, () => Promise<{ LANDING: Bodies }>> = {
   ko: () => import("./landing/ko"),
 }
 
+const GUIDES: Record<LanguageCode, () => Promise<{ GUIDES: Bodies }>> = {
+  en: () => import("./guides/en"),
+  th: () => import("./guides/th"),
+  ja: () => import("./guides/ja"),
+  zh: () => import("./guides/zh"),
+  vi: () => import("./guides/vi"),
+  es: () => import("./guides/es"),
+  pt: () => import("./guides/pt"),
+  id: () => import("./guides/id"),
+  fr: () => import("./guides/fr"),
+  de: () => import("./guides/de"),
+  ko: () => import("./guides/ko"),
+}
+
 const LOADERS: Record<
   ArticleInfo["kind"],
   (language: LanguageCode) => Promise<Bodies>
 > = {
-  hub: () => Promise.resolve({ [HUB_PATH]: HUB }),
+  hub: (language) =>
+    Promise.resolve({
+      [HUB_PATH]: { intro: HUB_INTRO[language], sections: [], faq: [] },
+    }),
   landing: (language) => LANDING[language]().then((module) => module.LANDING),
   comparison: () =>
     import("./comparisons").then((module) => module.COMPARISONS),
-  guide: () => import("./guides").then((module) => module.GUIDES),
+  guide: (language) => GUIDES[language]().then((module) => module.GUIDES),
 }
 
 const loaded = new Map<string, ArticleBody>()

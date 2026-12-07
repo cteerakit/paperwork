@@ -31,6 +31,12 @@
     "toolGuides": "Hướng dẫn cho công cụ này",
     "keepReading": "Đọc tiếp",
     "landingTagline": "Miễn phí, không cần tài khoản. Dùng ngay trong trình duyệt.",
+    "allGuides": "Tất cả hướng dẫn",
+    "openTool": "Mở {{tool}}",
+    "guidesTitle": "Hướng dẫn cách làm",
+    "landingTitle": "Công cụ cho từng nhu cầu",
+    "hubTagline": "Hướng dẫn từng bước cho các việc PDF hằng ngày.",
+    "guideTagline": "Trên Windows, Mac, iPhone và Android.",
     "tools": {
       "toImages": {
         "step1": "Chọn tệp PDF bạn muốn chuyển đổi.",
@@ -1094,6 +1100,116 @@
       "description": "Ghép, tách, nén, ký và bảo vệ PDF khi không có kết nối internet. Mở Paperwork một lần, cài đặt nếu muốn, rồi tiếp tục làm việc ngoại tuyến.",
       "heading": "Công cụ PDF hoạt động ngoại tuyến",
       "name": "Công cụ PDF ngoại tuyến"
+    }
+  },
+  "guides": {
+    "hub": {
+      "title": "Hướng dẫn và mẹo dùng PDF — Paperwork",
+      "description": "Hướng dẫn từng bước để ghép, nén, ký và bảo vệ PDF trên mọi thiết bị, kèm các công cụ miễn phí không cần tải tệp lên.",
+      "heading": "Hướng dẫn PDF",
+      "name": "Hướng dẫn"
+    },
+    "merge": {
+      "title": "Cách ghép các tệp PDF trên mọi thiết bị — Paperwork",
+      "description": "Gộp nhiều PDF thành một tệp trên Windows, Mac, iPhone hoặc Android, gồm cả cách chọn riêng từng trang và sắp lại thứ tự. Miễn phí, không cần tải lên.",
+      "heading": "Cách ghép các tệp PDF trên Windows, Mac, iPhone và Android",
+      "name": "Cách ghép các tệp PDF"
+    },
+    "split": {
+      "title": "Cách tách tệp PDF trên mọi thiết bị — Paperwork",
+      "description": "Trích xuất trang hoặc chia PDF thành nhiều tệp trên Windows, Mac, iPhone hoặc Android. Có sẵn ví dụ về khoảng trang để bạn sao chép.",
+      "heading": "Cách tách tệp PDF trên Windows, Mac, iPhone và Android",
+      "name": "Cách tách tệp PDF"
+    },
+    "compress": {
+      "title": "Cách nén tệp PDF trên mọi thiết bị — Paperwork",
+      "description": "Giảm dung lượng PDF trên Windows, Mac, iPhone hoặc Android. Tìm hiểu nên chọn mức nén nào và vì sao một số tệp không nhỏ đi.",
+      "heading": "Cách nén tệp PDF trên Windows, Mac, iPhone và Android",
+      "name": "Cách nén tệp PDF"
+    },
+    "sign": {
+      "title": "Cách ký tên vào PDF trên mọi thiết bị — Paperwork",
+      "description": "Thêm chữ ký vào PDF trên Windows, Mac, iPhone hoặc Android mà không cần in hay quét, và lần nào cũng cho kết quả gọn gàng.",
+      "heading": "Cách ký tên vào PDF trên Windows, Mac, iPhone và Android",
+      "name": "Cách ký tên vào PDF"
+    },
+    "annotate": {
+      "title": "Cách chú thích PDF trên mọi thiết bị — Paperwork",
+      "description": "Đánh dấu, gõ chữ, vẽ và để lại nhận xét trên PDF trên Windows, Mac, iPhone hoặc Android, đồng thời đảm bảo người khác thấy được ghi chú của bạn.",
+      "heading": "Cách chú thích PDF trên Windows, Mac, iPhone và Android",
+      "name": "Cách chú thích PDF"
+    },
+    "organize": {
+      "title": "Cách sắp xếp lại trang PDF trên mọi thiết bị — Paperwork",
+      "description": "Đưa các trang PDF về đúng thứ tự trên Windows, Mac, iPhone hoặc Android, và thêm trang trống hoặc trang từ tệp khác.",
+      "heading": "Cách sắp xếp lại trang PDF trên Windows, Mac, iPhone và Android",
+      "name": "Cách sắp xếp lại trang PDF"
+    },
+    "rotate": {
+      "title": "Cách xoay PDF và lưu lại trên mọi thiết bị — Paperwork",
+      "description": "Xoay các trang PDF bị nằm ngang hoặc lộn ngược trên Windows, Mac, iPhone hoặc Android, và giữ đúng hướng cho mọi người mở tệp.",
+      "heading": "Cách xoay PDF và lưu lại trên Windows, Mac, iPhone và Android",
+      "name": "Cách xoay PDF và lưu lại"
+    },
+    "deletePages": {
+      "title": "Cách xóa trang khỏi PDF trên mọi thiết bị — Paperwork",
+      "description": "Bỏ trang trống, trang trùng hoặc trang riêng tư khỏi PDF trên Windows, Mac, iPhone hoặc Android, và kiểm tra để gửi đúng bản sao.",
+      "heading": "Cách xóa trang khỏi PDF trên Windows, Mac, iPhone và Android",
+      "name": "Cách xóa trang khỏi PDF"
+    },
+    "extractPages": {
+      "title": "Cách trích xuất trang từ PDF trên mọi thiết bị — Paperwork",
+      "description": "Chỉ lưu những trang bạn cần thành PDF mới trên Windows, Mac, iPhone hoặc Android, kèm ví dụ về khoảng trang để sao chép.",
+      "heading": "Cách trích xuất trang từ PDF trên Windows, Mac, iPhone và Android",
+      "name": "Cách trích xuất trang từ PDF"
+    },
+    "unlock": {
+      "title": "Cách gỡ mật khẩu khỏi PDF trên mọi thiết bị — Paperwork",
+      "description": "Lưu bản sao của PDF bị khóa để mở mà không cần mật khẩu trên Windows, Mac, iPhone hoặc Android. Bạn cần biết mật khẩu.",
+      "heading": "Cách gỡ mật khẩu khỏi PDF trên Windows, Mac, iPhone và Android",
+      "name": "Cách gỡ mật khẩu khỏi PDF"
+    },
+    "protect": {
+      "title": "Cách đặt mật khẩu cho PDF trên mọi thiết bị — Paperwork",
+      "description": "Yêu cầu mật khẩu khi mở PDF trên Windows, Mac, iPhone hoặc Android, chọn mật khẩu tốt và chia sẻ an toàn.",
+      "heading": "Cách đặt mật khẩu cho PDF trên Windows, Mac, iPhone và Android",
+      "name": "Cách đặt mật khẩu cho PDF"
+    },
+    "removeMetadata": {
+      "title": "Cách xóa siêu dữ liệu khỏi PDF trên mọi thiết bị — Paperwork",
+      "description": "Xóa tên tác giả, ngày tháng, dấu trang và tệp đính kèm khỏi PDF trên Windows, Mac, iPhone hoặc Android trước khi chia sẻ.",
+      "heading": "Cách xóa siêu dữ liệu khỏi PDF trên Windows, Mac, iPhone và Android",
+      "name": "Cách xóa siêu dữ liệu khỏi PDF"
+    },
+    "redact": {
+      "title": "Cách che thông tin trong PDF trên mọi thiết bị — Paperwork",
+      "description": "Loại bỏ vĩnh viễn chữ nhạy cảm khỏi PDF trên Windows, Mac, iPhone hoặc Android, và kiểm tra để không ai sao chép lại được.",
+      "heading": "Cách che thông tin trong PDF trên Windows, Mac, iPhone và Android",
+      "name": "Cách che thông tin trong PDF"
+    },
+    "watermark": {
+      "title": "Cách thêm hình mờ vào PDF trên mọi thiết bị — Paperwork",
+      "description": "Đóng chữ BẢN NHÁP, BẢO MẬT hoặc logo lên mọi trang PDF trên Windows, Mac, iPhone hoặc Android mà chữ vẫn dễ đọc.",
+      "heading": "Cách thêm hình mờ vào PDF trên Windows, Mac, iPhone và Android",
+      "name": "Cách thêm hình mờ vào PDF"
+    },
+    "pageNumbers": {
+      "title": "Cách đánh số trang cho PDF trên mọi thiết bị — Paperwork",
+      "description": "Đánh số trang PDF trên Windows, Mac, iPhone hoặc Android. Bỏ qua trang bìa, bắt đầu từ số bất kỳ và dùng định dạng như “Trang 1 / 10”.",
+      "heading": "Cách đánh số trang cho PDF trên Windows, Mac, iPhone và Android",
+      "name": "Cách đánh số trang cho PDF"
+    },
+    "toImages": {
+      "title": "Cách chuyển PDF sang JPG hoặc PNG trên mọi thiết bị — Paperwork",
+      "description": "Biến trang PDF thành hình ảnh trên Windows, Mac, iPhone hoặc Android, và chọn đúng định dạng, độ phân giải cho màn hình hoặc bản in.",
+      "heading": "Cách chuyển PDF sang JPG hoặc PNG trên Windows, Mac, iPhone và Android",
+      "name": "Cách chuyển PDF sang JPG hoặc PNG"
+    },
+    "fromImages": {
+      "title": "Cách chuyển ảnh thành PDF trên mọi thiết bị — Paperwork",
+      "description": "Gộp ảnh chụp và bản quét thành một PDF trên Windows, Mac, iPhone hoặc Android, đúng thứ tự và khổ trang, kể cả ảnh HEIC.",
+      "heading": "Cách chuyển ảnh thành PDF trên Windows, Mac, iPhone và Android",
+      "name": "Cách chuyển ảnh thành PDF"
     }
   }
 }

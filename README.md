@@ -78,14 +78,14 @@ When a page moves, add its old path to `src/lib/movedPages.ts` (installed app, o
 `src/content` holds the articles, which aren't part of the mobile apps. `articles.ts` lists them, and
 their text loads when an article opens. Every tool needs a guide (tests check).
 
-Landing pages show the tool itself above the text and exist in every language (`/th/jpg-to-pdf`).
-Their titles, descriptions and names are under `landing` in each locale file, and their text is in
-`src/content/landing/<language>.ts`. When you change the English text, change every translation:
-tests check that they have the same structure and numbers, and that steps name buttons the way the
-app does in that language.
+Landing pages show the tool itself above the text. They, the guides and the `/guides` page exist in
+every language (`/th/jpg-to-pdf`, `/th/guides/merge-pdf`). Their titles, descriptions and names are
+under `landing` and `guides` in each locale file. Their text is in `src/content/landing/<language>.ts`
+and `src/content/guides/<language>.ts`, and the introduction of `/guides` is in `hub.ts`. When you
+change the English text, change every translation: tests check that they have the same structure and
+numbers, and that steps name buttons the way the app does in that language.
 
-Comparisons and guides (`comparisons.ts`, `guides.ts`) are in English only, at unprefixed URLs that
-always open in English.
+Comparisons (`comparisons.ts`) are in English only, at unprefixed URLs that always open in English.
 
 Claims about other services must come from the pages listed in a comparison's `sources`. Update
 `CHECKED` after re-reading them, and update the Paperwork column when a tool is added.

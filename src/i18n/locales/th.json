@@ -31,6 +31,12 @@
     "toolGuides": "คู่มือสำหรับเครื่องมือนี้",
     "keepReading": "อ่านต่อ",
     "landingTagline": "ฟรี ไม่ต้องสมัครสมาชิก ใช้ได้ทันทีในเบราว์เซอร์",
+    "allGuides": "คู่มือทั้งหมด",
+    "openTool": "เปิด {{tool}}",
+    "guidesTitle": "คู่มือวิธีใช้",
+    "landingTitle": "เครื่องมือสำหรับงานเฉพาะ",
+    "hubTagline": "คู่มือทีละขั้นสำหรับงาน PDF ในชีวิตประจำวัน",
+    "guideTagline": "บน Windows, Mac, iPhone และ Android",
     "tools": {
       "toImages": {
         "step1": "เลือก PDF ที่ต้องการแปลง",
@@ -1094,6 +1100,116 @@
       "description": "รวม แยก บีบอัด เซ็น และป้องกัน PDF โดยไม่ต้องต่ออินเทอร์เน็ต เปิด Paperwork หนึ่งครั้ง ติดตั้งถ้าต้องการ แล้วทำงานต่อแบบออฟไลน์ได้เลย",
       "heading": "เครื่องมือ PDF ที่ใช้งานออฟไลน์ได้",
       "name": "เครื่องมือ PDF ออฟไลน์"
+    }
+  },
+  "guides": {
+    "hub": {
+      "title": "คู่มือและวิธีใช้งาน PDF — Paperwork",
+      "description": "คู่มือทีละขั้นสำหรับรวม บีบอัด เซ็น และป้องกัน PDF บนทุกอุปกรณ์ พร้อมเครื่องมือฟรีที่ไม่ต้องอัปโหลดไฟล์",
+      "heading": "คู่มือ PDF",
+      "name": "คู่มือ"
+    },
+    "merge": {
+      "title": "วิธีรวมไฟล์ PDF บนทุกอุปกรณ์ — Paperwork",
+      "description": "รวม PDF เป็นไฟล์เดียวบน Windows, Mac, iPhone หรือ Android พร้อมวิธีเลือกเฉพาะบางหน้าและจัดลำดับให้ถูกต้อง ฟรี ไม่ต้องอัปโหลด",
+      "heading": "วิธีรวมไฟล์ PDF บน Windows, Mac, iPhone และ Android",
+      "name": "วิธีรวมไฟล์ PDF"
+    },
+    "split": {
+      "title": "วิธีแยกไฟล์ PDF บนทุกอุปกรณ์ — Paperwork",
+      "description": "ดึงบางหน้าหรือแบ่ง PDF เป็นหลายไฟล์บน Windows, Mac, iPhone หรือ Android พร้อมตัวอย่างช่วงหน้าที่คัดลอกไปใช้ได้เลย",
+      "heading": "วิธีแยกไฟล์ PDF บน Windows, Mac, iPhone และ Android",
+      "name": "วิธีแยกไฟล์ PDF"
+    },
+    "compress": {
+      "title": "วิธีบีบอัดไฟล์ PDF บนทุกอุปกรณ์ — Paperwork",
+      "description": "ลดขนาด PDF บน Windows, Mac, iPhone หรือ Android เรียนรู้ว่าควรเลือกระดับการบีบอัดแบบไหน และทำไมบางไฟล์จึงไม่เล็กลง",
+      "heading": "วิธีบีบอัดไฟล์ PDF บน Windows, Mac, iPhone และ Android",
+      "name": "วิธีบีบอัดไฟล์ PDF"
+    },
+    "sign": {
+      "title": "วิธีเซ็นไฟล์ PDF บนทุกอุปกรณ์ — Paperwork",
+      "description": "ใส่ลายเซ็นลงใน PDF บน Windows, Mac, iPhone หรือ Android โดยไม่ต้องพิมพ์หรือสแกน และได้ผลลัพธ์ที่เรียบร้อยทุกครั้ง",
+      "heading": "วิธีเซ็นไฟล์ PDF บน Windows, Mac, iPhone และ Android",
+      "name": "วิธีเซ็นไฟล์ PDF"
+    },
+    "annotate": {
+      "title": "วิธีใส่คำอธิบายประกอบใน PDF บนทุกอุปกรณ์ — Paperwork",
+      "description": "ไฮไลต์ พิมพ์ วาด และใส่ความคิดเห็นใน PDF บน Windows, Mac, iPhone หรือ Android และทำให้แน่ใจว่าคนอื่นเห็นโน้ตของคุณ",
+      "heading": "วิธีใส่คำอธิบายประกอบใน PDF บน Windows, Mac, iPhone และ Android",
+      "name": "วิธีใส่คำอธิบายประกอบใน PDF"
+    },
+    "organize": {
+      "title": "วิธีเรียงหน้า PDF ใหม่บนทุกอุปกรณ์ — Paperwork",
+      "description": "เรียงหน้า PDF ให้ถูกลำดับบน Windows, Mac, iPhone หรือ Android และเพิ่มหน้าว่างหรือหน้าจากไฟล์อื่น",
+      "heading": "วิธีเรียงหน้า PDF ใหม่บน Windows, Mac, iPhone และ Android",
+      "name": "วิธีเรียงหน้า PDF ใหม่"
+    },
+    "rotate": {
+      "title": "วิธีหมุน PDF แล้วบันทึกบนทุกอุปกรณ์ — Paperwork",
+      "description": "หมุนหน้า PDF ที่ตะแคงหรือกลับหัวบน Windows, Mac, iPhone หรือ Android และให้ทุกคนที่เปิดไฟล์เห็นตรงกัน",
+      "heading": "วิธีหมุน PDF แล้วบันทึกบน Windows, Mac, iPhone และ Android",
+      "name": "วิธีหมุน PDF แล้วบันทึก"
+    },
+    "deletePages": {
+      "title": "วิธีลบหน้าออกจาก PDF บนทุกอุปกรณ์ — Paperwork",
+      "description": "เอาหน้าว่าง หน้าซ้ำ หรือหน้าส่วนตัวออกจาก PDF บน Windows, Mac, iPhone หรือ Android และตรวจว่าส่งสำเนาที่ถูกต้อง",
+      "heading": "วิธีลบหน้าออกจาก PDF บน Windows, Mac, iPhone และ Android",
+      "name": "วิธีลบหน้าออกจาก PDF"
+    },
+    "extractPages": {
+      "title": "วิธีดึงหน้าออกจาก PDF บนทุกอุปกรณ์ — Paperwork",
+      "description": "บันทึกเฉพาะหน้าที่ต้องการเป็น PDF ใหม่บน Windows, Mac, iPhone หรือ Android พร้อมตัวอย่างช่วงหน้าที่คัดลอกไปใช้ได้เลย",
+      "heading": "วิธีดึงหน้าออกจาก PDF บน Windows, Mac, iPhone และ Android",
+      "name": "วิธีดึงหน้าออกจาก PDF"
+    },
+    "unlock": {
+      "title": "วิธีลบรหัสผ่านออกจาก PDF บนทุกอุปกรณ์ — Paperwork",
+      "description": "บันทึกสำเนาของ PDF ที่ล็อกไว้ให้เปิดได้โดยไม่ต้องใช้รหัสผ่านบน Windows, Mac, iPhone หรือ Android คุณต้องรู้รหัสผ่านก่อน",
+      "heading": "วิธีลบรหัสผ่านออกจาก PDF บน Windows, Mac, iPhone และ Android",
+      "name": "วิธีลบรหัสผ่านออกจาก PDF"
+    },
+    "protect": {
+      "title": "วิธีใส่รหัสผ่านให้ PDF บนทุกอุปกรณ์ — Paperwork",
+      "description": "ตั้งรหัสผ่านสำหรับเปิด PDF บน Windows, Mac, iPhone หรือ Android พร้อมวิธีเลือกรหัสที่ดีและส่งต่ออย่างปลอดภัย",
+      "heading": "วิธีใส่รหัสผ่านให้ PDF บน Windows, Mac, iPhone และ Android",
+      "name": "วิธีใส่รหัสผ่านให้ PDF"
+    },
+    "removeMetadata": {
+      "title": "วิธีลบเมทาดาทาออกจาก PDF บนทุกอุปกรณ์ — Paperwork",
+      "description": "ล้างชื่อผู้เขียน วันที่ บุ๊กมาร์ก และไฟล์แนบออกจาก PDF บน Windows, Mac, iPhone หรือ Android ก่อนแชร์",
+      "heading": "วิธีลบเมทาดาทาออกจาก PDF บน Windows, Mac, iPhone และ Android",
+      "name": "วิธีลบเมทาดาทาออกจาก PDF"
+    },
+    "redact": {
+      "title": "วิธีปกปิดข้อมูลใน PDF บนทุกอุปกรณ์ — Paperwork",
+      "description": "เอาข้อความที่เป็นความลับออกจาก PDF อย่างถาวรบน Windows, Mac, iPhone หรือ Android และตรวจว่าไม่มีใครคัดลอกกลับมาได้",
+      "heading": "วิธีปกปิดข้อมูลใน PDF บน Windows, Mac, iPhone และ Android",
+      "name": "วิธีปกปิดข้อมูลใน PDF"
+    },
+    "watermark": {
+      "title": "วิธีใส่ลายน้ำใน PDF บนทุกอุปกรณ์ — Paperwork",
+      "description": "ประทับคำว่า ฉบับร่าง ลับเฉพาะ หรือโลโก้ลงทุกหน้าของ PDF บน Windows, Mac, iPhone หรือ Android โดยยังอ่านข้อความได้",
+      "heading": "วิธีใส่ลายน้ำใน PDF บน Windows, Mac, iPhone และ Android",
+      "name": "วิธีใส่ลายน้ำใน PDF"
+    },
+    "pageNumbers": {
+      "title": "วิธีใส่เลขหน้าใน PDF บนทุกอุปกรณ์ — Paperwork",
+      "description": "ใส่เลขหน้าให้ PDF บน Windows, Mac, iPhone หรือ Android ข้ามหน้าปก เริ่มจากเลขใดก็ได้ และใช้รูปแบบอย่าง “หน้า 1 จาก 10”",
+      "heading": "วิธีใส่เลขหน้าใน PDF บน Windows, Mac, iPhone และ Android",
+      "name": "วิธีใส่เลขหน้าใน PDF"
+    },
+    "toImages": {
+      "title": "วิธีแปลง PDF เป็น JPG หรือ PNG บนทุกอุปกรณ์ — Paperwork",
+      "description": "แปลงหน้า PDF เป็นรูปภาพบน Windows, Mac, iPhone หรือ Android และเลือกรูปแบบกับความละเอียดที่เหมาะกับหน้าจอหรืองานพิมพ์",
+      "heading": "วิธีแปลง PDF เป็น JPG หรือ PNG บน Windows, Mac, iPhone และ Android",
+      "name": "วิธีแปลง PDF เป็น JPG หรือ PNG"
+    },
+    "fromImages": {
+      "title": "วิธีแปลงรูปถ่ายเป็น PDF บนทุกอุปกรณ์ — Paperwork",
+      "description": "รวมรูปถ่ายและเอกสารสแกนเป็น PDF เดียวบน Windows, Mac, iPhone หรือ Android ให้ลำดับและขนาดหน้าถูกต้อง รวมถึงรูป HEIC",
+      "heading": "วิธีแปลงรูปถ่ายเป็น PDF บน Windows, Mac, iPhone และ Android",
+      "name": "วิธีแปลงรูปถ่ายเป็น PDF"
     }
   }
 }

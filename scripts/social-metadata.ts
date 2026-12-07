@@ -7,7 +7,8 @@ import {
   localizedPath,
   type LanguageCode,
 } from "../src/i18n/languages.ts"
-import { articleLabels, type ArticleBody } from "../src/content/articles.ts"
+import { articleLabels, type ArticleBody, type ArticleKind } from "../src/content/articles.ts"
+import type { Translate } from "../src/lib/toolGuide.ts"
 import {
   ARTICLE_PAGES,
   hasOwnImage,
@@ -65,11 +66,14 @@ export function metadata(
   ].join("\n    ")
 }
 
-const ARTICLE_SUBTITLES = {
-  hub: "Step-by-step help for everyday PDF jobs.",
-  comparison: "What each does better, with sources.",
-  guide: "On Windows, Mac, iPhone and Android.",
-}
+const articleSubtitle = (kind: ArticleKind, t: Translate) =>
+  ({
+    hub: t("seo.hubTagline"),
+    landing: t("seo.landingTagline"),
+    guide: t("seo.guideTagline"),
+    // Comparisons are in English only.
+    comparison: "What each does better, with sources.",
+  })[kind]
 
 /** What a page's link preview image says: the name of the tool or article, in the page's language. */
 function imageText(
@@ -82,10 +86,7 @@ function imageText(
     ...("article" in page
       ? {
           title: articleLabels(page.article, t).name,
-          subtitle:
-            page.article.kind === "landing"
-              ? t("seo.landingTagline")
-              : ARTICLE_SUBTITLES[page.article.kind],
+          subtitle: articleSubtitle(page.article.kind, t),
         }
       : {
           title: t(`tools.${page.key}.title`),

@@ -31,6 +31,12 @@
     "toolGuides": "Guides pour cet outil",
     "keepReading": "À lire ensuite",
     "landingTagline": "Gratuit et sans compte. Fonctionne directement dans votre navigateur.",
+    "allGuides": "Tous les guides",
+    "openTool": "Ouvrir « {{tool}} »",
+    "guidesTitle": "Guides pratiques",
+    "landingTitle": "Outils pour un besoin précis",
+    "hubTagline": "De l’aide pas à pas pour vos tâches PDF du quotidien.",
+    "guideTagline": "Sur Windows, Mac, iPhone et Android.",
     "tools": {
       "toImages": {
         "step1": "Choisissez le PDF à convertir.",
@@ -1106,6 +1112,116 @@
       "description": "Fusionnez, divisez, compressez, signez et protégez des PDF sans connexion Internet. Ouvrez Paperwork une fois, installez-le si vous voulez et travaillez hors ligne.",
       "heading": "Des outils PDF qui fonctionnent hors ligne",
       "name": "Outils PDF hors ligne"
+    }
+  },
+  "guides": {
+    "hub": {
+      "title": "Guides et tutoriels PDF — Paperwork",
+      "description": "Des guides pas à pas pour fusionner, compresser, signer et protéger des PDF sur tout appareil, avec des outils gratuits qui n’envoient pas vos fichiers.",
+      "heading": "Guides PDF",
+      "name": "Guides"
+    },
+    "merge": {
+      "title": "Comment fusionner des fichiers PDF sur tout appareil — Paperwork",
+      "description": "Réunissez plusieurs PDF en un seul fichier sur Windows, Mac, iPhone ou Android, choisissez des pages précises et corrigez l’ordre. Gratuit et sans envoi.",
+      "heading": "Comment fusionner des fichiers PDF sur Windows, Mac, iPhone et Android",
+      "name": "Comment fusionner des fichiers PDF"
+    },
+    "split": {
+      "title": "Comment diviser un PDF sur tout appareil — Paperwork",
+      "description": "Extrayez des pages ou divisez un PDF en plusieurs fichiers sur Windows, Mac, iPhone ou Android, avec des exemples de plages de pages à copier.",
+      "heading": "Comment diviser un PDF sur Windows, Mac, iPhone et Android",
+      "name": "Comment diviser un PDF"
+    },
+    "compress": {
+      "title": "Comment compresser un PDF sur tout appareil — Paperwork",
+      "description": "Allégez un PDF sur Windows, Mac, iPhone ou Android. Découvrez quel niveau de compression choisir et pourquoi certains fichiers ne diminuent pas.",
+      "heading": "Comment compresser un PDF sur Windows, Mac, iPhone et Android",
+      "name": "Comment compresser un PDF"
+    },
+    "sign": {
+      "title": "Comment signer un PDF sur tout appareil — Paperwork",
+      "description": "Ajoutez votre signature à un PDF sur Windows, Mac, iPhone ou Android, sans imprimer ni numériser, avec un résultat toujours propre.",
+      "heading": "Comment signer un PDF sur Windows, Mac, iPhone et Android",
+      "name": "Comment signer un PDF"
+    },
+    "annotate": {
+      "title": "Comment annoter un PDF sur tout appareil — Paperwork",
+      "description": "Surlignez, écrivez, dessinez et commentez un PDF sur Windows, Mac, iPhone ou Android, et assurez-vous que les autres voient vos notes.",
+      "heading": "Comment annoter un PDF sur Windows, Mac, iPhone et Android",
+      "name": "Comment annoter un PDF"
+    },
+    "organize": {
+      "title": "Comment réorganiser les pages d’un PDF sur tout appareil — Paperwork",
+      "description": "Remettez les pages d’un PDF dans le bon ordre sur Windows, Mac, iPhone ou Android, et ajoutez des pages vierges ou venant d’un autre fichier.",
+      "heading": "Comment réorganiser les pages d’un PDF sur Windows, Mac, iPhone et Android",
+      "name": "Comment réorganiser les pages d’un PDF"
+    },
+    "rotate": {
+      "title": "Comment faire pivoter un PDF et l’enregistrer sur tout appareil — Paperwork",
+      "description": "Redressez des pages PDF couchées ou à l’envers sur Windows, Mac, iPhone ou Android, et gardez le bon sens pour tous ceux qui ouvrent le fichier.",
+      "heading": "Comment faire pivoter un PDF et l’enregistrer sur Windows, Mac, iPhone et Android",
+      "name": "Comment faire pivoter un PDF et l’enregistrer"
+    },
+    "deletePages": {
+      "title": "Comment supprimer des pages d’un PDF sur tout appareil — Paperwork",
+      "description": "Retirez les pages vierges, en double ou privées d’un PDF sur Windows, Mac, iPhone ou Android, et vérifiez que vous envoyez la bonne copie.",
+      "heading": "Comment supprimer des pages d’un PDF sur Windows, Mac, iPhone et Android",
+      "name": "Comment supprimer des pages d’un PDF"
+    },
+    "extractPages": {
+      "title": "Comment extraire des pages d’un PDF sur tout appareil — Paperwork",
+      "description": "Enregistrez seulement les pages utiles dans un nouveau PDF sur Windows, Mac, iPhone ou Android, avec des exemples de plages de pages à copier.",
+      "heading": "Comment extraire des pages d’un PDF sur Windows, Mac, iPhone et Android",
+      "name": "Comment extraire des pages d’un PDF"
+    },
+    "unlock": {
+      "title": "Comment retirer le mot de passe d’un PDF sur tout appareil — Paperwork",
+      "description": "Enregistrez une copie d’un PDF verrouillé qui s’ouvre sans mot de passe sur Windows, Mac, iPhone ou Android. Vous devez connaître le mot de passe.",
+      "heading": "Comment retirer le mot de passe d’un PDF sur Windows, Mac, iPhone et Android",
+      "name": "Comment retirer le mot de passe d’un PDF"
+    },
+    "protect": {
+      "title": "Comment protéger un PDF par mot de passe sur tout appareil — Paperwork",
+      "description": "Exigez un mot de passe pour ouvrir un PDF sur Windows, Mac, iPhone ou Android, choisissez-en un bon et transmettez-le en sécurité.",
+      "heading": "Comment protéger un PDF par mot de passe sur Windows, Mac, iPhone et Android",
+      "name": "Comment protéger un PDF par mot de passe"
+    },
+    "removeMetadata": {
+      "title": "Comment supprimer les métadonnées d’un PDF sur tout appareil — Paperwork",
+      "description": "Effacez le nom de l’auteur, les dates, les signets et les pièces jointes d’un PDF sur Windows, Mac, iPhone ou Android avant de le partager.",
+      "heading": "Comment supprimer les métadonnées d’un PDF sur Windows, Mac, iPhone et Android",
+      "name": "Comment supprimer les métadonnées d’un PDF"
+    },
+    "redact": {
+      "title": "Comment bien caviarder un PDF sur tout appareil — Paperwork",
+      "description": "Retirez définitivement le texte sensible d’un PDF sur Windows, Mac, iPhone ou Android, et vérifiez qu’on ne peut plus le copier.",
+      "heading": "Comment bien caviarder un PDF sur Windows, Mac, iPhone et Android",
+      "name": "Comment bien caviarder un PDF"
+    },
+    "watermark": {
+      "title": "Comment ajouter un filigrane à un PDF sur tout appareil — Paperwork",
+      "description": "Apposez BROUILLON, CONFIDENTIEL ou votre logo sur chaque page d’un PDF sur Windows, Mac, iPhone ou Android, sans gêner la lecture.",
+      "heading": "Comment ajouter un filigrane à un PDF sur Windows, Mac, iPhone et Android",
+      "name": "Comment ajouter un filigrane à un PDF"
+    },
+    "pageNumbers": {
+      "title": "Comment numéroter les pages d’un PDF sur tout appareil — Paperwork",
+      "description": "Numérotez un PDF sur Windows, Mac, iPhone ou Android. Ignorez la couverture, commencez à n’importe quel numéro et utilisez des formats comme « Page 1 sur 10 ».",
+      "heading": "Comment numéroter les pages d’un PDF sur Windows, Mac, iPhone et Android",
+      "name": "Comment numéroter les pages d’un PDF"
+    },
+    "toImages": {
+      "title": "Comment convertir un PDF en JPG ou PNG sur tout appareil — Paperwork",
+      "description": "Transformez des pages PDF en images sur Windows, Mac, iPhone ou Android, avec le bon format et la bonne résolution pour l’écran ou l’impression.",
+      "heading": "Comment convertir un PDF en JPG ou PNG sur Windows, Mac, iPhone et Android",
+      "name": "Comment convertir un PDF en JPG ou PNG"
+    },
+    "fromImages": {
+      "title": "Comment transformer des photos en PDF sur tout appareil — Paperwork",
+      "description": "Réunissez photos et scans dans un seul PDF sur Windows, Mac, iPhone ou Android, dans le bon ordre et au bon format de page, photos HEIC comprises.",
+      "heading": "Comment transformer des photos en PDF sur Windows, Mac, iPhone et Android",
+      "name": "Comment transformer des photos en PDF"
     }
   }
 }

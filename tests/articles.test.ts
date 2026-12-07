@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest"
 import { renderPage } from "@/entry-static"
-import { ARTICLES, findArticle, relatedArticles } from "@/content/articles"
+import { articleLabels, ARTICLES, findArticle, relatedArticles } from "@/content/articles"
 import { COMPARISONS } from "@/content/comparisons"
-import { GUIDES } from "@/content/guides"
+import { GUIDES } from "@/content/guides/en"
 import { LANDING } from "@/content/landing/en"
 import { loadArticle } from "@/content/load"
 import { DEFAULT_LANGUAGE, LANGUAGES, localizedPath } from "@/i18n/languages"
@@ -15,6 +15,7 @@ import {
   SOCIAL_PAGES,
   socialImage,
   socialPage,
+  translator,
 } from "@/lib/social"
 import { translatedPath } from "@/lib/routing"
 import { TOOLS } from "@/tools/registry"
@@ -71,11 +72,11 @@ describe("articles", () => {
     }
   })
 
-  it("publishes guides and comparisons only in English", async () => {
-    const path = "/guides/merge-pdf"
+  it("publishes comparisons only in English", async () => {
+    const path = "/paperwork-vs-ilovepdf"
     const url = `https://paperwork.tools${path}`
     expect(await renderPage(path, "th")).not.toContain(findArticle(path)!.heading)
-    expect(await renderPage("/merge", "th")).not.toContain("/guides")
+    expect(await renderPage("/guides", "th")).not.toContain("paperwork-vs-")
     expect(socialPage(`${path}/`)).toMatchObject({ path })
     expect(socialPage(path, "th")).toBe(NOT_FOUND_PAGE)
     expect(findArticle(path, "th")).toBeUndefined()
@@ -86,22 +87,24 @@ describe("articles", () => {
     ])
   })
 
-  it("publishes landing pages in every language", () => {
-    expect(socialPage("/jpg-to-pdf", "th")).toMatchObject({ path: "/jpg-to-pdf" })
-    const links = pageLinks(socialPage("/jpg-to-pdf", "th"), "th")
-    expect(links[0]).toEqual({ rel: "canonical", href: "https://paperwork.tools/th/jpg-to-pdf" })
+  it.each(["/jpg-to-pdf", "/guides", "/guides/merge-pdf"])("publishes %s in every language", (path) => {
+    expect(socialPage(path, "th")).toMatchObject({ path })
+    const links = pageLinks(socialPage(path, "th"), "th")
+    expect(links[0]).toEqual({ rel: "canonical", href: `https://paperwork.tools/th${path}` })
     expect(links).toHaveLength(LANGUAGES.length + 2)
   })
 
-  it("links tools to their landing pages in the same language", async () => {
+  it("links tools to their landing pages and guides in the same language", async () => {
     const html = await renderPage("/compress", "th")
     expect(html).toContain('href="/th/compress-pdf-to-100kb"')
     expect(html).toContain(MESSAGES.th.landing.compress100kb.name)
+    expect(html).toContain('href="/th/guides/compress-pdf"')
+    expect(html).toContain(MESSAGES.th.guides.compress.name)
   })
 
-  it("switches language to the same landing page, or to the tool an English article covers", () => {
+  it("switches language to the same article, or home from an English-only one", () => {
     expect(translatedPath("/jpg-to-pdf", "th")).toBe("/jpg-to-pdf")
-    expect(translatedPath("/guides/images-to-pdf", "th")).toBe("/images-to-pdf")
+    expect(translatedPath("/guides/images-to-pdf", "th")).toBe("/guides/images-to-pdf")
     expect(translatedPath("/paperwork-vs-ilovepdf", "th")).toBe("/")
     expect(translatedPath("/jpg-to-pdf", "en")).toBe("/jpg-to-pdf")
     expect(translatedPath("/merge", "th")).toBe("/merge")
@@ -118,13 +121,17 @@ const strings = (value: unknown, at = ""): [string, string][] =>
 const numbers = (text: string) =>
   (text.replace(/(?<=\d)[.,\s](?=\d{3}(?!\d))/g, "").match(/\d+/g) ?? []).filter((n) => +n > 10).sort()
 
+/** Text in each language's quotation marks. An apostrophe ends only text that ‘ started. */
+const QUOTED = /(?<=“)[^“”]+(?=”)|(?<=„)[^“]+(?=“)|(?<=‘)[^’]+(?=’)|(?<=« )[^»]+(?= »)|(?<=«)[^\s»][^»]*(?=»)|(?<=「)[^」]+(?=」)/g
+
 describe.each(LANGUAGES.map(({ code }) => code).filter((code) => code !== DEFAULT_LANGUAGE))(
-  "landing pages in %s",
+  "articles in %s",
   (language) => {
-    const landing = ARTICLES.filter(({ kind }) => kind === "landing")
+    const articles = ARTICLES.filter(({ kind }) => kind !== "comparison")
+    const t = translator(MESSAGES[language])
 
     it("have the structure and numbers of the English text", async () => {
-      for (const article of landing) {
+      for (const article of articles) {
         const english = strings(await loadArticle(article))
         const translated = strings(await loadArticle(article, language))
         expect(translated.map(([at]) => at), article.path).toEqual(english.map(([at]) => at))
@@ -140,19 +147,18 @@ describe.each(LANGUAGES.map(({ code }) => code).filter((code) => code !== DEFAUL
     it("name buttons and tools the way the app does", async () => {
       const labels = new Set(strings(MESSAGES[language]).map(([, text]) => text))
       // Steps quote what to choose; each quoted name has to be a label people can find.
-      for (const article of landing)
-        for (const item of (await loadArticle(article, language)).steps!.items)
-          for (const [, label] of item.matchAll(/[“„‘«「]\s?(.+?)\s?[”“’»」]/g))
+      for (const article of articles)
+        for (const item of (await loadArticle(article, language)).steps?.items ?? [])
+          for (const [label] of item.matchAll(QUOTED))
             if (!/^\d/.test(label)) expect(labels, `${article.path}: ${item}`).toContain(label)
     })
 
-    it.each(landing)("render $path with valid links", async (article) => {
+    it.each(articles)("render $path with valid links", async (article) => {
       const html = await renderPage(article.path, language)
-      const { key } = article
       expect(html.match(/<h1\b/g)).toHaveLength(1)
-      expect(html).toContain(MESSAGES[language].landing[key!].heading)
+      expect(html).toContain(articleLabels(article, t).heading)
       const known = new Set(
-        [...SOCIAL_PAGES, ...landing].map(({ path }) => localizedPath(path, language))
+        [...SOCIAL_PAGES, ...articles].map(({ path }) => localizedPath(path, language))
       )
       for (const [, href] of html.matchAll(/<a\b[^>]*href="(\/[^"]*)"/g)) expect(known).toContain(href)
     })

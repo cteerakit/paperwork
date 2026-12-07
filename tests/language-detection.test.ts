@@ -54,12 +54,14 @@ describe("initial language selection", () => {
     { pathname: "/merge", saved: undefined, expected: "th" },
     { pathname: "/jpg-to-pdf", saved: undefined, expected: "th" },
     { pathname: "/ja/jpg-to-pdf", saved: "th", expected: "ja" },
+    { pathname: "/guides/merge-pdf", saved: undefined, expected: "th" },
+    { pathname: "/ja/guides", saved: "th", expected: "ja" },
   ])("on $pathname with $saved saved, selects $expected", async ({ pathname, saved, expected }) => {
     const { i18n } = await openSite(["th-TH"], saved, pathname)
     expect(i18n.resolvedLanguage).toBe(expected)
   })
 
-  it.each(["/paperwork-vs-ilovepdf", "/guides/merge-pdf", "/guides/"])(
+  it.each(["/paperwork-vs-ilovepdf", "/paperwork-vs-ilovepdf/"])(
     "opens the English-only %s in English without changing the saved language",
     async (pathname) => {
       const { i18n, localStorage } = await openSite(["th-TH"], "ja", pathname)

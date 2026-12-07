@@ -31,6 +31,12 @@
     "toolGuides": "このツールのガイド",
     "keepReading": "続けて読む",
     "landingTagline": "無料・登録不要。ブラウザーですぐに使えます。",
+    "allGuides": "すべてのガイド",
+    "openTool": "「{{tool}}」を開く",
+    "guidesTitle": "使い方ガイド",
+    "landingTitle": "目的別ツール",
+    "hubTagline": "日常の PDF 作業を手順でわかりやすく。",
+    "guideTagline": "Windows、Mac、iPhone、Android に対応。",
     "tools": {
       "toImages": {
         "step1": "変換したい PDF を選びます。",
@@ -1094,6 +1100,116 @@
       "description": "インターネットに接続せずに、PDF の結合、分割、圧縮、署名、保護ができます。Paperwork を一度開き、必要ならインストールすれば、オフラインでも作業を続けられます。",
       "heading": "オフラインで使える PDF ツール",
       "name": "オフライン PDF ツール"
+    }
+  },
+  "guides": {
+    "hub": {
+      "title": "PDF の使い方ガイド — Paperwork",
+      "description": "PDF の結合、圧縮、署名、保護などの手順をデバイス別に解説します。ファイルをアップロードせずに使える無料ツール付きです。",
+      "heading": "PDF ガイド",
+      "name": "ガイド"
+    },
+    "merge": {
+      "title": "PDF ファイルを結合する方法（PC・スマホ対応） — Paperwork",
+      "description": "Windows、Mac、iPhone、Android で複数の PDF を 1 つにまとめる方法。必要なページだけを選ぶ方法や順番の直し方も紹介します。無料、アップロード不要です。",
+      "heading": "Windows、Mac、iPhone、Android で PDF ファイルを結合する方法",
+      "name": "PDF ファイルを結合する方法"
+    },
+    "split": {
+      "title": "PDF を分割する方法（PC・スマホ対応） — Paperwork",
+      "description": "Windows、Mac、iPhone、Android で PDF からページを取り出したり、複数のファイルに分けたりする方法。そのまま使えるページ範囲の例付きです。",
+      "heading": "Windows、Mac、iPhone、Android で PDF を分割する方法",
+      "name": "PDF を分割する方法"
+    },
+    "compress": {
+      "title": "PDF を圧縮する方法（PC・スマホ対応） — Paperwork",
+      "description": "Windows、Mac、iPhone、Android で PDF のサイズを小さくする方法。圧縮レベルの選び方と、小さくならないファイルがある理由も説明します。",
+      "heading": "Windows、Mac、iPhone、Android で PDF を圧縮する方法",
+      "name": "PDF を圧縮する方法"
+    },
+    "sign": {
+      "title": "PDF に署名する方法（PC・スマホ対応） — Paperwork",
+      "description": "Windows、Mac、iPhone、Android で、印刷もスキャンもせずに PDF に署名を入れる方法。毎回きれいに仕上げるコツも紹介します。",
+      "heading": "Windows、Mac、iPhone、Android で PDF に署名する方法",
+      "name": "PDF に署名する方法"
+    },
+    "annotate": {
+      "title": "PDF に注釈を付ける方法（PC・スマホ対応） — Paperwork",
+      "description": "Windows、Mac、iPhone、Android で PDF にハイライト、文字、手書き、コメントを加える方法。ほかの人にもメモが見えるようにするコツも紹介します。",
+      "heading": "Windows、Mac、iPhone、Android で PDF に注釈を付ける方法",
+      "name": "PDF に注釈を付ける方法"
+    },
+    "organize": {
+      "title": "PDF のページを並べ替える方法（PC・スマホ対応） — Paperwork",
+      "description": "Windows、Mac、iPhone、Android で PDF のページを正しい順番に直す方法。白紙ページや別のファイルのページの追加方法も紹介します。",
+      "heading": "Windows、Mac、iPhone、Android で PDF のページを並べ替える方法",
+      "name": "PDF のページを並べ替える方法"
+    },
+    "rotate": {
+      "title": "PDF を回転して保存する方法（PC・スマホ対応） — Paperwork",
+      "description": "Windows、Mac、iPhone、Android で横向きや上下逆の PDF ページを回転する方法。開いた人全員に正しい向きで表示されるように保存します。",
+      "heading": "Windows、Mac、iPhone、Android で PDF を回転して保存する方法",
+      "name": "PDF を回転して保存する方法"
+    },
+    "deletePages": {
+      "title": "PDF からページを削除する方法（PC・スマホ対応） — Paperwork",
+      "description": "Windows、Mac、iPhone、Android で PDF から白紙、重複、非公開のページを取り除く方法。正しいコピーを送るための確認方法も紹介します。",
+      "heading": "Windows、Mac、iPhone、Android で PDF からページを削除する方法",
+      "name": "PDF からページを削除する方法"
+    },
+    "extractPages": {
+      "title": "PDF からページを抽出する方法（PC・スマホ対応） — Paperwork",
+      "description": "Windows、Mac、iPhone、Android で必要なページだけを新しい PDF として保存する方法。そのまま使えるページ範囲の例付きです。",
+      "heading": "Windows、Mac、iPhone、Android で PDF からページを抽出する方法",
+      "name": "PDF からページを抽出する方法"
+    },
+    "unlock": {
+      "title": "PDF のパスワードを解除する方法（PC・スマホ対応） — Paperwork",
+      "description": "Windows、Mac、iPhone、Android で、ロックされた PDF をパスワードなしで開けるコピーとして保存する方法。パスワードを知っている必要があります。",
+      "heading": "Windows、Mac、iPhone、Android で PDF のパスワードを解除する方法",
+      "name": "PDF のパスワードを解除する方法"
+    },
+    "protect": {
+      "title": "PDF にパスワードを設定する方法（PC・スマホ対応） — Paperwork",
+      "description": "Windows、Mac、iPhone、Android で PDF を開くためのパスワードを設定する方法。よいパスワードの選び方と安全な伝え方も紹介します。",
+      "heading": "Windows、Mac、iPhone、Android で PDF にパスワードを設定する方法",
+      "name": "PDF にパスワードを設定する方法"
+    },
+    "removeMetadata": {
+      "title": "PDF のメタデータを削除する方法（PC・スマホ対応） — Paperwork",
+      "description": "Windows、Mac、iPhone、Android で、共有する前に PDF から作成者名、日付、しおり、添付ファイルを消す方法を紹介します。",
+      "heading": "Windows、Mac、iPhone、Android で PDF のメタデータを削除する方法",
+      "name": "PDF のメタデータを削除する方法"
+    },
+    "redact": {
+      "title": "PDF を墨消しする方法（PC・スマホ対応） — Paperwork",
+      "description": "Windows、Mac、iPhone、Android で PDF から機密の文字を完全に取り除く方法。コピーして復元できないことの確認方法も紹介します。",
+      "heading": "Windows、Mac、iPhone、Android で PDF を墨消しする方法",
+      "name": "PDF を墨消しする方法"
+    },
+    "watermark": {
+      "title": "PDF に透かしを入れる方法（PC・スマホ対応） — Paperwork",
+      "description": "Windows、Mac、iPhone、Android で「下書き」「社外秘」やロゴを PDF の全ページに入れる方法。本文を読みやすく保つコツも紹介します。",
+      "heading": "Windows、Mac、iPhone、Android で PDF に透かしを入れる方法",
+      "name": "PDF に透かしを入れる方法"
+    },
+    "pageNumbers": {
+      "title": "PDF にページ番号を付ける方法（PC・スマホ対応） — Paperwork",
+      "description": "Windows、Mac、iPhone、Android で PDF に番号を付ける方法。表紙を飛ばす、好きな番号から始める、「1 / 10 ページ」の形式にするなどの設定も紹介します。",
+      "heading": "Windows、Mac、iPhone、Android で PDF にページ番号を付ける方法",
+      "name": "PDF にページ番号を付ける方法"
+    },
+    "toImages": {
+      "title": "PDF を JPG や PNG に変換する方法（PC・スマホ対応） — Paperwork",
+      "description": "Windows、Mac、iPhone、Android で PDF のページを画像にする方法。画面用と印刷用に合った形式と解像度の選び方も紹介します。",
+      "heading": "Windows、Mac、iPhone、Android で PDF を JPG や PNG に変換する方法",
+      "name": "PDF を JPG や PNG に変換する方法"
+    },
+    "fromImages": {
+      "title": "写真を PDF にする方法（PC・スマホ対応） — Paperwork",
+      "description": "Windows、Mac、iPhone、Android で写真やスキャンを正しい順番とページサイズで 1 つの PDF にまとめる方法。HEIC の写真にも触れます。",
+      "heading": "Windows、Mac、iPhone、Android で写真を PDF にする方法",
+      "name": "写真を PDF にする方法"
     }
   }
 }

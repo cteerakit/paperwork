@@ -31,6 +31,12 @@
     "toolGuides": "Panduan untuk alat ini",
     "keepReading": "Baca juga",
     "landingTagline": "Gratis, tanpa akun. Langsung berjalan di browser Anda.",
+    "allGuides": "Semua panduan",
+    "openTool": "Buka {{tool}}",
+    "guidesTitle": "Panduan langkah demi langkah",
+    "landingTitle": "Alat untuk keperluan khusus",
+    "hubTagline": "Bantuan langkah demi langkah untuk urusan PDF sehari-hari.",
+    "guideTagline": "Di Windows, Mac, iPhone, dan Android.",
     "tools": {
       "toImages": {
         "step1": "Pilih PDF yang ingin Anda konversi.",
@@ -1094,6 +1100,116 @@
       "description": "Gabungkan, pisahkan, kompres, tanda tangani, dan lindungi PDF tanpa koneksi internet. Buka Paperwork sekali, pasang jika mau, lalu terus bekerja secara offline.",
       "heading": "Alat PDF yang bekerja offline",
       "name": "Alat PDF offline"
+    }
+  },
+  "guides": {
+    "hub": {
+      "title": "Panduan dan tutorial PDF — Paperwork",
+      "description": "Panduan langkah demi langkah untuk menggabungkan, mengompres, menandatangani, dan melindungi PDF di perangkat apa pun, dengan alat gratis tanpa unggahan.",
+      "heading": "Panduan PDF",
+      "name": "Panduan"
+    },
+    "merge": {
+      "title": "Cara menggabungkan file PDF di perangkat apa pun — Paperwork",
+      "description": "Satukan beberapa PDF menjadi satu file di Windows, Mac, iPhone, atau Android, termasuk cara memilih halaman tertentu dan merapikan urutan. Gratis, tanpa unggah.",
+      "heading": "Cara menggabungkan file PDF di Windows, Mac, iPhone, dan Android",
+      "name": "Cara menggabungkan file PDF"
+    },
+    "split": {
+      "title": "Cara memisahkan PDF di perangkat apa pun — Paperwork",
+      "description": "Ekstrak halaman atau bagi PDF menjadi beberapa file di Windows, Mac, iPhone, atau Android. Dilengkapi contoh rentang halaman yang bisa disalin.",
+      "heading": "Cara memisahkan PDF di Windows, Mac, iPhone, dan Android",
+      "name": "Cara memisahkan PDF"
+    },
+    "compress": {
+      "title": "Cara mengompres PDF di perangkat apa pun — Paperwork",
+      "description": "Perkecil PDF di Windows, Mac, iPhone, atau Android. Ketahui tingkat kompresi mana yang sebaiknya dipilih dan mengapa ada file yang tidak mengecil.",
+      "heading": "Cara mengompres PDF di Windows, Mac, iPhone, dan Android",
+      "name": "Cara mengompres PDF"
+    },
+    "sign": {
+      "title": "Cara menandatangani PDF di perangkat apa pun — Paperwork",
+      "description": "Tambahkan tanda tangan ke PDF di Windows, Mac, iPhone, atau Android, tanpa mencetak atau memindai, dengan hasil yang selalu rapi.",
+      "heading": "Cara menandatangani PDF di Windows, Mac, iPhone, dan Android",
+      "name": "Cara menandatangani PDF"
+    },
+    "annotate": {
+      "title": "Cara memberi anotasi pada PDF di perangkat apa pun — Paperwork",
+      "description": "Sorot, ketik, gambar, dan beri komentar pada PDF di Windows, Mac, iPhone, atau Android, serta pastikan orang lain bisa melihat catatan Anda.",
+      "heading": "Cara memberi anotasi pada PDF di Windows, Mac, iPhone, dan Android",
+      "name": "Cara memberi anotasi pada PDF"
+    },
+    "organize": {
+      "title": "Cara menyusun ulang halaman PDF di perangkat apa pun — Paperwork",
+      "description": "Susun halaman PDF ke urutan yang benar di Windows, Mac, iPhone, atau Android, dan tambahkan halaman kosong atau halaman dari file lain.",
+      "heading": "Cara menyusun ulang halaman PDF di Windows, Mac, iPhone, dan Android",
+      "name": "Cara menyusun ulang halaman PDF"
+    },
+    "rotate": {
+      "title": "Cara memutar PDF dan menyimpannya di perangkat apa pun — Paperwork",
+      "description": "Putar halaman PDF yang miring ke samping atau terbalik di Windows, Mac, iPhone, atau Android, dan simpan agar sama bagi semua yang membukanya.",
+      "heading": "Cara memutar PDF dan menyimpannya di Windows, Mac, iPhone, dan Android",
+      "name": "Cara memutar PDF dan menyimpannya"
+    },
+    "deletePages": {
+      "title": "Cara menghapus halaman dari PDF di perangkat apa pun — Paperwork",
+      "description": "Buang halaman kosong, ganda, atau pribadi dari PDF di Windows, Mac, iPhone, atau Android, dan pastikan Anda mengirim salinan yang benar.",
+      "heading": "Cara menghapus halaman dari PDF di Windows, Mac, iPhone, dan Android",
+      "name": "Cara menghapus halaman dari PDF"
+    },
+    "extractPages": {
+      "title": "Cara mengekstrak halaman dari PDF di perangkat apa pun — Paperwork",
+      "description": "Simpan hanya halaman yang Anda perlukan sebagai PDF baru di Windows, Mac, iPhone, atau Android, dengan contoh rentang halaman yang bisa disalin.",
+      "heading": "Cara mengekstrak halaman dari PDF di Windows, Mac, iPhone, dan Android",
+      "name": "Cara mengekstrak halaman dari PDF"
+    },
+    "unlock": {
+      "title": "Cara menghapus kata sandi dari PDF di perangkat apa pun — Paperwork",
+      "description": "Simpan salinan PDF terkunci yang bisa dibuka tanpa kata sandi di Windows, Mac, iPhone, atau Android. Anda harus tahu kata sandinya.",
+      "heading": "Cara menghapus kata sandi dari PDF di Windows, Mac, iPhone, dan Android",
+      "name": "Cara menghapus kata sandi dari PDF"
+    },
+    "protect": {
+      "title": "Cara memberi kata sandi pada PDF di perangkat apa pun — Paperwork",
+      "description": "Wajibkan kata sandi untuk membuka PDF di Windows, Mac, iPhone, atau Android, pilih kata sandi yang baik, dan bagikan dengan aman.",
+      "heading": "Cara memberi kata sandi pada PDF di Windows, Mac, iPhone, dan Android",
+      "name": "Cara memberi kata sandi pada PDF"
+    },
+    "removeMetadata": {
+      "title": "Cara menghapus metadata dari PDF di perangkat apa pun — Paperwork",
+      "description": "Bersihkan nama penulis, tanggal, bookmark, dan lampiran dari PDF di Windows, Mac, iPhone, atau Android sebelum membagikannya.",
+      "heading": "Cara menghapus metadata dari PDF di Windows, Mac, iPhone, dan Android",
+      "name": "Cara menghapus metadata dari PDF"
+    },
+    "redact": {
+      "title": "Cara menyensor PDF dengan benar di perangkat apa pun — Paperwork",
+      "description": "Hapus teks sensitif dari PDF untuk selamanya di Windows, Mac, iPhone, atau Android, dan pastikan teks itu tidak bisa disalin kembali.",
+      "heading": "Cara menyensor PDF dengan benar di Windows, Mac, iPhone, dan Android",
+      "name": "Cara menyensor PDF dengan benar"
+    },
+    "watermark": {
+      "title": "Cara menambahkan watermark ke PDF di perangkat apa pun — Paperwork",
+      "description": "Bubuhkan DRAF, RAHASIA, atau logo Anda di setiap halaman PDF di Windows, Mac, iPhone, atau Android, dengan teks yang tetap terbaca.",
+      "heading": "Cara menambahkan watermark ke PDF di Windows, Mac, iPhone, dan Android",
+      "name": "Cara menambahkan watermark ke PDF"
+    },
+    "pageNumbers": {
+      "title": "Cara menambahkan nomor halaman ke PDF di perangkat apa pun — Paperwork",
+      "description": "Beri nomor pada PDF di Windows, Mac, iPhone, atau Android. Lewati sampul, mulai dari angka berapa pun, dan gunakan format seperti “Halaman 1 dari 10”.",
+      "heading": "Cara menambahkan nomor halaman ke PDF di Windows, Mac, iPhone, dan Android",
+      "name": "Cara menambahkan nomor halaman ke PDF"
+    },
+    "toImages": {
+      "title": "Cara mengonversi PDF ke JPG atau PNG di perangkat apa pun — Paperwork",
+      "description": "Ubah halaman PDF menjadi gambar di Windows, Mac, iPhone, atau Android, dan pilih format serta resolusi yang tepat untuk layar atau cetak.",
+      "heading": "Cara mengonversi PDF ke JPG atau PNG di Windows, Mac, iPhone, dan Android",
+      "name": "Cara mengonversi PDF ke JPG atau PNG"
+    },
+    "fromImages": {
+      "title": "Cara mengubah foto menjadi PDF di perangkat apa pun — Paperwork",
+      "description": "Satukan foto dan hasil pindaian menjadi satu PDF di Windows, Mac, iPhone, atau Android, dengan urutan dan ukuran halaman yang tepat, termasuk foto HEIC.",
+      "heading": "Cara mengubah foto menjadi PDF di Windows, Mac, iPhone, dan Android",
+      "name": "Cara mengubah foto menjadi PDF"
     }
   }
 }

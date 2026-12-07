@@ -8,7 +8,7 @@ import { ToolWorkspace } from "@/components/ToolWorkspace"
 import { buttonVariants } from "@/components/ui/button"
 import {
   articleLabels,
-  ARTICLES,
+  articlesIn,
   HUB_PATH,
   relatedArticles,
   type ArticleBody,
@@ -22,8 +22,8 @@ const linkClassName =
   "rounded-sm hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
 
 /**
- * A page from src/content. Landing pages are translated; the other kinds are English only, so the
- * labels that only they show are written here instead of in the locale files.
+ * A page from src/content. Comparisons are English only, so the labels that only they show are
+ * written here instead of in the locale files.
  */
 export function Article({ article }: { article: ArticleInfo }) {
   const { t } = useTranslation()
@@ -65,7 +65,7 @@ export function Article({ article }: { article: ArticleInfo }) {
         className={`inline-flex items-center gap-1.5 text-sm text-muted-foreground ${linkClassName}`}
       >
         <ArrowLeft className="size-4" aria-hidden="true" />
-        {underGuides ? "All guides" : t("common.allTools")}
+        {underGuides ? t("seo.allGuides") : t("common.allTools")}
       </Link>
       <header className="mt-8 mb-10">
         <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
@@ -90,26 +90,28 @@ function OpenTool({ tool }: { tool: NonNullable<ArticleInfo["tool"]> }) {
   const { path } = TOOLS.find(({ id }) => id === tool)!
   return (
     <Link to={path} className={buttonVariants({ className: "mt-6" })}>
-      Open {t(`tools.${tool}.title`)}
+      {t("seo.openTool", { tool: t(`tools.${tool}.title`) })}
       <ArrowRight aria-hidden="true" />
     </Link>
   )
 }
 
-const GROUPS = [
-  { kind: "guide", title: "How-to guides" },
-  { kind: "landing", title: "Tools for a specific job" },
-  { kind: "comparison", title: "Comparisons" },
-] as const
-
 function AllArticles() {
+  const { t } = useTranslation()
+  const { language } = useRouteLanguage()
+  const articles = articlesIn(language)
+  const groups = [
+    { kind: "guide", title: t("seo.guidesTitle") },
+    { kind: "landing", title: t("seo.landingTitle") },
+    { kind: "comparison", title: "Comparisons" },
+  ]
   return (
     <div className="space-y-10">
-      {GROUPS.map(({ kind, title }) => (
+      {groups.map(({ kind, title }) => (
         <ArticleLinks
           key={kind}
           title={title}
-          articles={ARTICLES.filter((article) => article.kind === kind)}
+          articles={articles.filter((article) => article.kind === kind)}
         />
       ))}
     </div>

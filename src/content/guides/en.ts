@@ -1,4 +1,4 @@
-import type { ArticleBody } from "./articles.ts"
+import type { ArticleBody } from "../articles.ts"
 
 /** How-to guides, by path. Each covers one tool on every kind of device. */
 export const GUIDES: Record<string, ArticleBody> = {
