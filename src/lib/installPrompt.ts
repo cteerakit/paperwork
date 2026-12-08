@@ -1,11 +1,11 @@
 /**
- * Offering to install the website as an app.
+ * Recommending the Microsoft Store app on Windows 10 and 11 and offering browser installation
+ * where supported on other platforms.
  *
  * Chromium browsers (Chrome, Edge, Samsung Internet) fire `beforeinstallprompt` only when the app can
  * be installed and isn't already, so that event is both the signal to offer installing and the way to
  * do it. Safari has no such event and can't tell a page whether the app is on the Home Screen or in
- * the Dock, so there we explain the steps until the visitor dismisses them. Other browsers get
- * nothing: they install from their own menu, if at all.
+ * the Dock, so there we explain the steps until the visitor dismisses them.
  */
 
 interface BeforeInstallPromptEvent extends Event {
@@ -24,7 +24,7 @@ declare global {
 }
 
 /** How this browser installs the app, or null when we have nothing to offer. */
-export type InstallMethod = "prompt" | "ios" | "macSafari"
+export type InstallMethod = "microsoftStore" | "prompt" | "ios" | "macSafari"
 
 const STORAGE_KEY = "paperwork:install-prompt"
 
@@ -70,12 +70,18 @@ export function isMacSafari(ua: string, maxTouchPoints: number) {
   return /Safari/.test(ua) && version !== null && Number(version[1]) >= 17
 }
 
+function supportsMicrosoftStoreApp() {
+  // Windows 11 still reports Windows NT 10.0. The UA doesn't expose the Windows build number.
+  return /\bWindows NT 10\.0\b/.test(navigator.userAgent)
+}
+
 /** Starts listening as soon as the app loads, since the browser may fire the event before React renders. */
 export function listenForInstallPrompt() {
   if (__NATIVE_APP__ || typeof window === "undefined") return
   window.addEventListener("beforeinstallprompt", (event) => {
     // Hold the browser's own banner so it doesn't compete with ours; ours shows it on Install.
     event.preventDefault()
+    if (supportsMicrosoftStoreApp()) return
     deferred = event
     notify()
   })
@@ -125,6 +131,7 @@ export function noteTaskCompleted() {
 export function getInstallMethod(): InstallMethod | null {
   if (__NATIVE_APP__ || isSettled() || isInstalledApp()) return null
   if (tasksCompleted() < TASKS_BEFORE_OFFER) return null
+  if (supportsMicrosoftStoreApp()) return "microsoftStore"
   if (deferred) return "prompt"
   const { userAgent, maxTouchPoints } = navigator
   if (isIos(userAgent, maxTouchPoints)) return "ios"

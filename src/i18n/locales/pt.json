@@ -352,6 +352,14 @@
     "titleApp": "Ferramentas de PDF do dia a dia, direto no seu aparelho",
     "subtitle": "Organize, junte, divida, comprima, assine e anote PDFs. Sem cadastro."
   },
+  "getApp": {
+    "title": "Paperwork no seu computador",
+    "windows": "Aplicativo para Windows",
+    "windowsDescription": "Abra PDFs direto do seu PC, em uma janela própria, mesmo offline.",
+    "chrome": "Extensão do Chrome",
+    "chromeDescription": "Reordene, gire, exclua e extraia páginas, ou adicione marca-d’água, enquanto lê um PDF no Chrome.",
+    "chromeStore": "Chrome Web Store"
+  },
   "toolFilter": {
     "label": "Filtrar ferramentas",
     "all": "Todas",

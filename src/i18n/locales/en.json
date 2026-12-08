@@ -352,6 +352,14 @@
     "titleApp": "Everyday PDF tools, right on your device",
     "subtitle": "Organize, merge, split, compress, sign and annotate PDFs. No sign-up required."
   },
+  "getApp": {
+    "title": "Get Paperwork for your computer",
+    "windows": "Windows app",
+    "windowsDescription": "Open PDFs straight from your PC, in their own window, even offline.",
+    "chrome": "Chrome extension",
+    "chromeDescription": "Reorder, rotate, delete, extract and watermark pages while you read a PDF in Chrome.",
+    "chromeStore": "Chrome Web Store"
+  },
   "toolFilter": {
     "label": "Filter tools",
     "all": "All",

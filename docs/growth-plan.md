@@ -103,9 +103,9 @@ Communities & channels
 - [ ] `[me]` Contact 5 privacy/productivity YouTubers or newsletters for a mention
 
 Integrations (be where people already are)
-- [ ] `[both]` Chrome extension that adds page tools to Chrome's own PDF reader. Built (reorder, rotate, delete, extract; see [extension.md](extension.md)); still to publish
+- [x] `[both]` Chrome extension that adds page tools to Chrome's own PDF reader. Built (reorder, rotate, delete, extract; see [extension.md](extension.md)); [published](https://chromewebstore.google.com/detail/paperwork-pdf-page-tools/fjnjdmnpfgdmgpdeaplkffdpcmmiihob)
 - [ ] `[claude]` Windows "Send to" / macOS share via installed PWA file handling — document it on a page
-- [ ] `[both]` Publish to Microsoft Store (PWA; listing and images ready, see [microsoft-store.md](microsoft-store.md)), and to the Chrome Web Store as an app
+- [x] `[both]` Publish to Microsoft Store (PWA, see [microsoft-store.md](microsoft-store.md)); [published](https://apps.microsoft.com/detail/9p2fwctf8fn8)
 - [ ] `[claude]` Embeddable "Powered by Paperwork" widget or API docs for developers
 - [ ] `[me]` Approach schools/NGOs/law clinics that can't upload client files to cloud tools — offer a free deployment note
 - [ ] `[claude]` Make a self-hostable Docker image (big credibility + GitHub stars + backlinks)

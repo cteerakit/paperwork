@@ -352,6 +352,14 @@
     "titleApp": "Des outils PDF du quotidien, directement sur votre appareil",
     "subtitle": "Organisez, fusionnez, divisez, compressez, signez et annotez vos PDF. Sans inscription."
   },
+  "getApp": {
+    "title": "Paperwork sur votre ordinateur",
+    "windows": "Application Windows",
+    "windowsDescription": "Ouvrez vos PDF directement depuis votre PC, dans une fenêtre dédiée, même hors ligne.",
+    "chrome": "Extension Chrome",
+    "chromeDescription": "Réorganisez, faites pivoter, supprimez et extrayez des pages, ou ajoutez un filigrane, pendant que vous lisez un PDF dans Chrome.",
+    "chromeStore": "Chrome Web Store"
+  },
   "toolFilter": {
     "label": "Filtrer les outils",
     "all": "Tous",

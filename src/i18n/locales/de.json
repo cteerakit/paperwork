@@ -352,6 +352,14 @@
     "titleApp": "PDF-Tools für jeden Tag, direkt auf deinem Gerät",
     "subtitle": "PDFs ordnen, zusammenfügen, teilen, komprimieren, unterschreiben und kommentieren. Ohne Anmeldung."
   },
+  "getApp": {
+    "title": "Paperwork für deinen Computer",
+    "windows": "Windows-App",
+    "windowsDescription": "Öffne PDFs direkt von deinem PC in einem eigenen Fenster, auch offline.",
+    "chrome": "Chrome-Erweiterung",
+    "chromeDescription": "Seiten neu anordnen, drehen, löschen, extrahieren und mit Wasserzeichen versehen, während du ein PDF in Chrome liest.",
+    "chromeStore": "Chrome Web Store"
+  },
   "toolFilter": {
     "label": "Tools filtern",
     "all": "Alle",

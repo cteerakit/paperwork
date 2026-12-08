@@ -1,5 +1,6 @@
 import { MessageSquarePlus, ShieldCheck } from "lucide-react"
 import { useTranslation } from "react-i18next"
+import { GetApp } from "@/components/GetApp"
 import { ToolFilter, useToolFilter } from "@/components/ToolFilter"
 import { Link } from "@/lib/routing"
 import { TOOLS } from "./registry"
@@ -53,6 +54,8 @@ export function Home() {
           <span className="mt-1 text-sm text-muted-foreground">{t("home.suggestToolDescription")}</span>
         </button>
       </div>
+
+      {!__NATIVE_APP__ && <GetApp />}
     </div>
   )
 }

@@ -352,6 +352,14 @@
     "titleApp": "매일 쓰는 PDF 도구, 기기에서 바로",
     "subtitle": "PDF 정리, 합치기, 분할, 압축, 서명, 주석까지. 가입이 필요 없습니다."
   },
+  "getApp": {
+    "title": "컴퓨터에서 Paperwork 사용하기",
+    "windows": "Windows 앱",
+    "windowsDescription": "PC에 있는 PDF를 별도 창에서 바로 여세요. 오프라인에서도 작동합니다.",
+    "chrome": "Chrome 확장 프로그램",
+    "chromeDescription": "Chrome에서 PDF를 읽으면서 페이지를 재정렬, 회전, 삭제, 추출하고 워터마크를 넣으세요.",
+    "chromeStore": "Chrome 웹 스토어"
+  },
   "toolFilter": {
     "label": "도구 필터",
     "all": "전체",

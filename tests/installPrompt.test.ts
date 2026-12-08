@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest"
-import { isIos, isMacSafari } from "@/lib/installPrompt"
+import { describe, expect, it, vi } from "vitest"
+import { getInstallMethod, isIos, isMacSafari } from "@/lib/installPrompt"
 
 const UA = {
   iphone:
@@ -18,6 +18,20 @@ const UA = {
 }
 
 describe("install offer", () => {
+  it("recommends the Microsoft Store on Windows without waiting for browser install support", () => {
+    vi.stubGlobal("navigator", { userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" })
+    vi.stubGlobal("window", { matchMedia: () => ({ matches: false }) })
+    vi.stubGlobal("localStorage", {
+      getItem: (key: string) => (key === "paperwork:tasks-completed" ? "2" : null),
+    })
+
+    try {
+      expect(getInstallMethod()).toBe("microsoftStore")
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
   it("explains Add to Home Screen on iPhone and iPad", () => {
     expect(isIos(UA.iphone, 5)).toBe(true)
     expect(isIos(UA.ipad, 5)).toBe(true)

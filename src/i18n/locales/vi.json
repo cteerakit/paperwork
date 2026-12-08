@@ -352,6 +352,14 @@
     "titleApp": "Công cụ PDF hằng ngày, ngay trên thiết bị của bạn",
     "subtitle": "Sắp xếp, ghép, tách, nén, ký và chú thích PDF. Không cần đăng ký."
   },
+  "getApp": {
+    "title": "Paperwork cho máy tính của bạn",
+    "windows": "Ứng dụng Windows",
+    "windowsDescription": "Mở PDF ngay từ máy tính trong cửa sổ riêng, kể cả khi ngoại tuyến.",
+    "chrome": "Tiện ích Chrome",
+    "chromeDescription": "Sắp xếp lại, xoay, xóa, trích xuất trang và thêm hình mờ ngay khi đọc PDF trong Chrome.",
+    "chromeStore": "Cửa hàng Chrome"
+  },
   "toolFilter": {
     "label": "Lọc công cụ",
     "all": "Tất cả",

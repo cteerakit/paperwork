@@ -352,6 +352,14 @@
     "titleApp": "毎日の PDF ツールを、この端末でそのまま",
     "subtitle": "PDF の整理、結合、分割、圧縮、署名、注釈付け。登録は不要です。"
   },
+  "getApp": {
+    "title": "パソコンで Paperwork を使う",
+    "windows": "Windows アプリ",
+    "windowsDescription": "PC の PDF を専用のウィンドウで直接開けます。オフラインでも使えます。",
+    "chrome": "Chrome 拡張機能",
+    "chromeDescription": "Chrome で PDF を読みながら、ページの並べ替え、回転、削除、抽出、透かしの追加ができます。",
+    "chromeStore": "Chrome ウェブストア"
+  },
   "toolFilter": {
     "label": "ツールを絞り込む",
     "all": "すべて",

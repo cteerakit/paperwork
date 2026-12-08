@@ -352,6 +352,14 @@
     "titleApp": "Alat PDF sehari-hari, langsung di perangkat Anda",
     "subtitle": "Atur, gabungkan, pisahkan, kompres, tanda tangani, dan beri anotasi PDF. Tanpa perlu daftar."
   },
+  "getApp": {
+    "title": "Paperwork untuk komputer Anda",
+    "windows": "Aplikasi Windows",
+    "windowsDescription": "Buka PDF langsung dari PC di jendelanya sendiri, bahkan saat offline.",
+    "chrome": "Ekstensi Chrome",
+    "chromeDescription": "Susun ulang, putar, hapus, ekstrak, dan beri watermark pada halaman sambil membaca PDF di Chrome.",
+    "chromeStore": "Chrome Web Store"
+  },
   "toolFilter": {
     "label": "Filter alat",
     "all": "Semua",

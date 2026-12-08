@@ -1,16 +1,15 @@
 import { useEffect, useState, useSyncExternalStore } from "react"
 import { useTranslation } from "react-i18next"
-import { ShareIcon, XIcon } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { ArrowUpRight, ShareIcon, XIcon } from "lucide-react"
+import { Button, buttonVariants } from "@/components/ui/button"
+import { MICROSOFT_STORE_URL } from "@/lib/appStores"
 import { dismiss, getInstallMethod, install, subscribe } from "@/lib/installPrompt"
 
 /** Waits this long after the page opens, so the offer doesn't greet the visitor before the page does. */
 const DELAY = 4000
 
 /**
- * Offers to install Paperwork as an app, once per browser and only after the visitor's second finished
- * task: dismissing it, or installing, hides it for good. It never shows in the installed app, and in
- * Chrome and Edge only while the app isn't installed.
+ * Recommends an install option after the visitor's second finished task.
  */
 export function InstallPrompt() {
   const { t } = useTranslation()
@@ -24,6 +23,7 @@ export function InstallPrompt() {
   }, [])
 
   if (!ready || !method) return null
+  const useMicrosoftStore = method === "microsoftStore"
 
   async function onInstall() {
     setBusy(true)
@@ -52,7 +52,7 @@ export function InstallPrompt() {
         <img src="/pwa-192.png" alt="" className="size-10 shrink-0 rounded-lg" />
         <div>
           <p id="install-prompt-title" className="font-semibold">
-            {t("install.title")}
+            {useMicrosoftStore ? t("getApp.windows") : t("install.title")}
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
             {method === "ios" ? (
@@ -66,17 +66,31 @@ export function InstallPrompt() {
               </>
             ) : method === "macSafari" ? (
               t("install.macSafari")
+            ) : useMicrosoftStore ? (
+              t("getApp.windowsDescription")
             ) : (
               t("install.description")
             )}
           </p>
         </div>
       </div>
-      {method === "prompt" ? (
-        <div className="mt-3 flex gap-2">
-          <Button disabled={busy} onClick={() => void onInstall()}>
-            {t("install.install")}
-          </Button>
+      {method === "prompt" || useMicrosoftStore ? (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {useMicrosoftStore ? (
+            <a
+              className={buttonVariants()}
+              href={MICROSOFT_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Microsoft Store
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          ) : (
+            <Button disabled={busy} onClick={() => void onInstall()}>
+              {t("install.install")}
+            </Button>
+          )}
           <Button variant="outline" disabled={busy} onClick={dismiss}>
             {t("install.noThanks")}
           </Button>

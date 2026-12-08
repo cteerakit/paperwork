@@ -352,6 +352,14 @@
     "titleApp": "日常 PDF 工具，就在您的设备上",
     "subtitle": "整理、合并、拆分、压缩、签名和批注 PDF。无需注册。"
   },
+  "getApp": {
+    "title": "在电脑上使用 Paperwork",
+    "windows": "Windows 应用",
+    "windowsDescription": "直接从电脑打开 PDF，在独立窗口中使用，离线也可以。",
+    "chrome": "Chrome 扩展程序",
+    "chromeDescription": "在 Chrome 中阅读 PDF 时，即可重新排序、旋转、删除、提取页面和添加水印。",
+    "chromeStore": "Chrome 应用商店"
+  },
   "toolFilter": {
     "label": "筛选工具",
     "all": "全部",
